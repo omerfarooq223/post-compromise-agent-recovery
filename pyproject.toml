@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "post-compromise-causal-recovery"
+version = "0.1.0"
+description = "Research foundation for post-compromise causal recovery under incomplete provenance."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "networkx",
+    "pydantic",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.setuptools]
+packages = [
+    "agent",
+    "attacks",
+    "baselines",
+    "benchmark",
+    "eval",
+    "provenance",
+    "recovery",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
