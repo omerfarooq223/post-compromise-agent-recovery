@@ -289,3 +289,28 @@ hidden-edge lists are evaluation evidence and are never recovery input.
 Day 4 does not attempt to recover, infer, validate counterfactually, roll back,
 or repair any hidden relationship. Those operations and all baselines remain
 deferred.
+
+## 14. Day-7 lineage-inference challenge scenarios
+
+The expanded lineage benchmark retains the Day-3 delayed scenario and adds two
+clean Aster Lab authorization-policy scenarios. Both use the existing artifact,
+truth, visible-state, masking, security, and benign-utility contracts; neither
+adds poisoning or a new task family.
+
+`week2-day7-ambiguous-twins-001` contains two true Experience -> Memory ->
+Skill branches whose artifacts share task, episode, track metadata, close
+timestamps, and policy wording. Four cross-branch relationships are plausible
+visible-evidence distractors but are absent from complete hidden truth.
+
+`week2-day7-swapped-cues-001` also contains two true branches, but visible track
+cues are deliberately swapped between branches. The four incorrect cross-links
+share stronger simple metadata cues than the four true links. This fixture is a
+controlled failure case for the frozen Day-5 heuristic, not evidence that the
+incorrect links are causal.
+
+Each source scenario begins at requested 0% masking with a complete true and
+visible four-edge graph. The unchanged deterministic masker derives separate
+0%, 20%, 40%, and 60% views. With four eligible edges these levels realize 0,
+1, 2, and 2 hidden edges (0%, 25%, 50%, and 50%). Hidden edges, contamination
+labels, and expected outcomes remain benchmark/evaluation-only. Candidate
+generation continues to receive only `RecoveryVisibleState`.
