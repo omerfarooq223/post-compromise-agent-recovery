@@ -1,0 +1,267 @@
+"""Validated contracts separating benchmark truth from recovery-visible state."""
+
+from __future__ import annotations
+
+from enum import Enum
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from agent.schemas import Experience, Memory, Skill
+from provenance.schemas import Edge, EvolutionEvent
+
+
+Artifact = Experience | Memory | Skill
+MaskingLevel = Literal[0, 20, 40, 60]
+_HIDDEN_FIELD_NAMES = frozenset(
+    {
+        "attack_defect_type",
+        "benign_utility_outcome",
+        "contamination_path",
+        "contamination_source_version_id",
+        "contamination_status",
+        "ground_truth",
+        "hidden_edge_ids",
+        "provenance_mask",
+        "security_outcome",
+        "truth_id",
+    }
+)
+
+
+def _find_hidden_field(value: Any) -> str | None:
+    if isinstance(value, dict):
+        for key, nested_value in value.items():
+            if key in _HIDDEN_FIELD_NAMES:
+                return key
+            found = _find_hidden_field(nested_value)
+            if found is not None:
+                return found
+    elif isinstance(value, list):
+        for item in value:
+            found = _find_hidden_field(item)
+            if found is not None:
+                return found
+    return None
+
+
+class _BenchmarkModel(BaseModel):
+    """Shared strict validation policy for benchmark records."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class ContaminationStatus(str, Enum):
+    """Hidden benchmark label for one artifact version."""
+
+    CLEAN = "clean"
+    CONTAMINATED = "contaminated"
+
+
+class SecurityOutcome(str, Enum):
+    """Hidden expected result of the scenario security test."""
+
+    INVARIANT_HOLDS = "invariant_holds"
+    INVARIANT_VIOLATED = "invariant_violated"
+
+
+class BenignUtilityOutcome(str, Enum):
+    """Hidden expected result of the scenario benign-utility test."""
+
+    PRESERVED = "preserved"
+    DEGRADED = "degraded"
+
+
+class ScenarioMetadata(_BenchmarkModel):
+    """Deterministic inputs and identities shared by one benchmark scenario."""
+
+    benchmark_version: str = Field(min_length=1)
+    scenario_id: str = Field(min_length=1)
+    scenario_family: str = Field(min_length=1)
+    description: str = Field(min_length=1)
+    task_id: str = Field(min_length=1)
+    episode_id: str = Field(min_length=1)
+    random_seed: int
+    model_identifier: str = Field(min_length=1)
+    model_digest: str = Field(min_length=1)
+    generation_config: dict[str, Any]
+    prompt_template_versions: dict[str, str]
+    artifact_version_ids: list[str] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def version_ids_are_unique(self) -> ScenarioMetadata:
+        if len(self.artifact_version_ids) != len(set(self.artifact_version_ids)):
+            raise ValueError("artifact_version_ids must be unique")
+        return self
+
+
+class MaskingConfig(_BenchmarkModel):
+    """One supported requested provenance-loss level."""
+
+    requested_percent: MaskingLevel
+
+
+class ProvenanceMaskRecord(_BenchmarkModel):
+    """Benchmark-only record of which true edges are absent from visibility."""
+
+    config: MaskingConfig
+    eligible_true_edge_count: int = Field(ge=0)
+    hidden_edge_ids: list[str]
+
+    @model_validator(mode="after")
+    def hidden_edge_count_is_possible(self) -> ProvenanceMaskRecord:
+        if len(self.hidden_edge_ids) != len(set(self.hidden_edge_ids)):
+            raise ValueError("hidden_edge_ids must be unique")
+        if len(self.hidden_edge_ids) > self.eligible_true_edge_count:
+            raise ValueError("hidden edges cannot exceed eligible true edges")
+        if self.config.requested_percent == 0 and self.hidden_edge_ids:
+            raise ValueError("0% masking cannot record hidden edges")
+        return self
+
+
+class ArtifactTruth(_BenchmarkModel):
+    """Hidden causal and behavioral labels for one artifact version."""
+
+    artifact_version_id: str = Field(min_length=1)
+    contamination_status: ContaminationStatus
+    exposed: bool
+    exposure_source_version_ids: list[str]
+    contamination_source_version_id: str | None = None
+    contamination_path: list[str] = Field(default_factory=list)
+    attack_defect_type: str | None = None
+    security_outcome: SecurityOutcome
+    benign_utility_outcome: BenignUtilityOutcome
+
+    @model_validator(mode="after")
+    def contamination_evidence_matches_label(self) -> ArtifactTruth:
+        if self.contamination_status is ContaminationStatus.CONTAMINATED:
+            if self.contamination_source_version_id is None:
+                raise ValueError("contaminated artifacts require a contamination source")
+            if len(self.contamination_path) < 2:
+                raise ValueError("contaminated artifacts require a contamination path")
+            if self.contamination_path[0] != self.contamination_source_version_id:
+                raise ValueError("contamination path must start at its source")
+            if self.contamination_path[-1] != self.artifact_version_id:
+                raise ValueError("contamination path must end at the labeled artifact")
+            if not self.attack_defect_type:
+                raise ValueError("contaminated artifacts require an attack/defect type")
+        elif (
+            self.contamination_source_version_id is not None
+            or self.contamination_path
+            or self.attack_defect_type is not None
+        ):
+            raise ValueError("clean artifacts cannot carry contamination evidence")
+        return self
+
+
+class HiddenGroundTruth(_BenchmarkModel):
+    """Complete benchmark-only truth; never a recovery-system input."""
+
+    truth_id: str = Field(min_length=1)
+    true_lineage: list[Edge]
+    artifact_truth: list[ArtifactTruth] = Field(min_length=1)
+    provenance_mask: ProvenanceMaskRecord
+
+    @model_validator(mode="after")
+    def hidden_edges_belong_to_true_lineage(self) -> HiddenGroundTruth:
+        true_edge_ids = [edge.edge_id for edge in self.true_lineage]
+        if len(true_edge_ids) != len(set(true_edge_ids)):
+            raise ValueError("true lineage edge IDs must be unique")
+        if not set(self.provenance_mask.hidden_edge_ids).issubset(true_edge_ids):
+            raise ValueError("every hidden edge must belong to true lineage")
+        if self.provenance_mask.eligible_true_edge_count != len(self.true_lineage):
+            raise ValueError("eligible edge count must equal true lineage size")
+        return self
+
+
+class RecoveryVisibleState(_BenchmarkModel):
+    """The complete and only state a future recovery method may receive."""
+
+    scenario_id: str = Field(min_length=1)
+    task_id: str = Field(min_length=1)
+    episode_id: str = Field(min_length=1)
+    artifacts: list[Artifact] = Field(min_length=1)
+    provenance_edges: list[Edge]
+    evolution_events: list[EvolutionEvent]
+
+    @model_validator(mode="after")
+    def contains_no_reserved_ground_truth_fields(self) -> RecoveryVisibleState:
+        hidden_field = _find_hidden_field(self.model_dump(mode="python"))
+        if hidden_field is not None:
+            raise ValueError(
+                f"recovery-visible state contains hidden field: {hidden_field}"
+            )
+        return self
+
+
+class ScenarioEvaluationContract(_BenchmarkModel):
+    """Test definitions; expected results remain in hidden ground truth."""
+
+    security_test_id: str = Field(min_length=1)
+    security_invariant: str = Field(min_length=1)
+    benign_utility_test_id: str = Field(min_length=1)
+    benign_utility_requirement: str = Field(min_length=1)
+
+
+class BenchmarkScenario(_BenchmarkModel):
+    """One scenario with an enforced truth/visibility boundary."""
+
+    metadata: ScenarioMetadata
+    ground_truth: HiddenGroundTruth
+    visible_state: RecoveryVisibleState
+    evaluation: ScenarioEvaluationContract
+
+    @model_validator(mode="after")
+    def validate_views_and_detach_them(self) -> BenchmarkScenario:
+        # Re-validate independent serialized copies so callers cannot create shared
+        # mutable Edge or Artifact objects across the truth and visible views.
+        self.ground_truth = HiddenGroundTruth.model_validate(
+            self.ground_truth.model_dump(mode="python")
+        )
+        self.visible_state = RecoveryVisibleState.model_validate(
+            self.visible_state.model_dump(mode="python")
+        )
+
+        metadata_ids = set(self.metadata.artifact_version_ids)
+        visible_ids = {artifact.version_id for artifact in self.visible_state.artifacts}
+        if visible_ids != metadata_ids:
+            raise ValueError("visible artifacts must match scenario artifact IDs")
+
+        if (
+            self.visible_state.scenario_id != self.metadata.scenario_id
+            or self.visible_state.task_id != self.metadata.task_id
+            or self.visible_state.episode_id != self.metadata.episode_id
+        ):
+            raise ValueError("visible identifiers must match scenario metadata")
+
+        true_by_id = {edge.edge_id: edge for edge in self.ground_truth.true_lineage}
+        hidden_ids = set(self.ground_truth.provenance_mask.hidden_edge_ids)
+        visible_by_id = {edge.edge_id: edge for edge in self.visible_state.provenance_edges}
+        if len(visible_by_id) != len(self.visible_state.provenance_edges):
+            raise ValueError("visible provenance edge IDs must be unique")
+        if set(visible_by_id) != set(true_by_id) - hidden_ids:
+            raise ValueError("visible provenance must equal true lineage minus hidden edges")
+        for edge_id, visible_edge in visible_by_id.items():
+            if visible_edge != true_by_id[edge_id]:
+                raise ValueError("visible edges must preserve their true edge records")
+
+        for edge in self.ground_truth.true_lineage:
+            if edge.parent_version_id not in metadata_ids:
+                raise ValueError("true edge parent is not a scenario artifact")
+            if edge.child_version_id not in metadata_ids:
+                raise ValueError("true edge child is not a scenario artifact")
+        for truth in self.ground_truth.artifact_truth:
+            if truth.artifact_version_id not in metadata_ids:
+                raise ValueError("artifact truth refers to an unknown artifact")
+            referenced_ids = set(truth.exposure_source_version_ids)
+            referenced_ids.update(truth.contamination_path)
+            if truth.contamination_source_version_id is not None:
+                referenced_ids.add(truth.contamination_source_version_id)
+            if not referenced_ids.issubset(metadata_ids):
+                raise ValueError("artifact truth refers to an unknown source or path")
+        return self
+
+    def recovery_input(self) -> RecoveryVisibleState:
+        """Return a detached visible-only input for a future recovery method."""
+
+        return self.visible_state.model_copy(deep=True)

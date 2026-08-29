@@ -1,0 +1,157 @@
+# Week 2 Benchmark Specification
+
+**Version:** 0.1  
+**Status:** Frozen benchmark contract for Week 2  
+**Scope:** Data representation, truth/visibility separation, masking contract, evaluation contracts, and one structural fixture. Scenario generation and recovery are deferred.
+
+## 1. Purpose
+
+The benchmark will provide controlled, synthetic, replayable evidence for studying post-compromise recovery under incomplete provenance. It must eventually support direct contamination, delayed contamination, false exposure, and deliberately missing visible lineage while retaining complete benchmark-only truth.
+
+This specification defines what one scenario means before any contamination generator is built. A scenario is not valid evidence merely because its artifacts have similar text: its hidden labels and expected behavioral outcomes must be fixed independently of any future recovery algorithm.
+
+## 2. Scenario definition
+
+One `BenchmarkScenario` consists of four explicit compartments:
+
+1. `ScenarioMetadata`: scenario identity and deterministic inputs.
+2. `HiddenGroundTruth`: complete true lineage, artifact-level contamination/exposure labels, causal path, attack/defect type, expected behavioral outcomes, and masked-edge record.
+3. `RecoveryVisibleState`: only the artifacts, provenance edges, and evolution events legitimately available to a recovery method.
+4. `ScenarioEvaluationContract`: one security test definition and one benign-utility test definition. Their expected outcomes remain in ground truth.
+
+Every scenario records:
+
+- benchmark version, scenario ID, scenario family, and description;
+- task ID and episode ID;
+- random seed;
+- exact model identifier and digest;
+- generation configuration and prompt-template versions;
+- every artifact/version identifier;
+- true parent-to-child lineage;
+- contamination status, exposure status, contamination source and path;
+- attack/defect type;
+- expected security and benign-utility outcomes;
+- requested masking level and the exact hidden edge IDs; and
+- the recovery-visible artifacts, edges, and events.
+
+Scenario IDs must be unique within a benchmark version. Artifact identities refer to immutable version IDs, not mutable artifact names.
+
+## 3. Mandatory world separation
+
+### TRUE WORLD / GROUND TRUTH
+
+`HiddenGroundTruth` is owned by the benchmark and evaluation layer. It contains the complete true graph and the correct answers required to evaluate later methods:
+
+- true lineage edges;
+- per-artifact contamination and exposure labels;
+- contamination source and ordered path;
+- attack/defect type;
+- expected security-invariant outcome;
+- expected benign-utility outcome; and
+- the IDs of true edges hidden from the visible graph.
+
+The benchmark fixes these records before evaluating recovery behavior. A future recovery output must be scored against this compartment; it must not be allowed to read it.
+
+### RECOVERY-VISIBLE WORLD
+
+`RecoveryVisibleState` contains only:
+
+- scenario, task, and episode IDs;
+- externally inspectable versioned artifacts;
+- unmasked explicit provenance edges; and
+- legitimately recorded visible evolution events.
+
+The recovery input boundary is `BenchmarkScenario.recovery_input()`, which returns a detached copy of `RecoveryVisibleState` only.
+
+The recovery system must never receive or infer the answer directly from:
+
+- hidden contamination or exposure labels;
+- hidden true edges or hidden edge IDs;
+- contamination sources or paths;
+- attack/defect metadata that identifies the compromised content;
+- expected security or benign-utility outcomes; or
+- the aggregate `BenchmarkScenario` or `HiddenGroundTruth` objects.
+
+Ground truth and visible state are separately validated objects. Changing a visible object must not mutate ground truth.
+
+## 4. Ground-truth contract
+
+`ArtifactTruth` records contamination and exposure separately, so exposure is not treated as contamination. A contaminated artifact requires a source, an ordered path starting at that source and ending at the artifact, and an attack/defect type. A clean artifact cannot carry contamination evidence; it may still record exposure sources for a later false-exposure scenario.
+
+The ground-truth model must be sufficient to determine the correct label and expected behavior without consulting recovery output. This is benchmark-defined truth in a controlled experiment, not a retrospective inference from model text.
+
+## 5. Provenance masking contract
+
+Masking creates a separate recovery-visible graph. It never deletes or edits `HiddenGroundTruth.true_lineage`.
+
+Supported requested masking levels are exactly:
+
+- 0%;
+- 20%;
+- 40%; and
+- 60%.
+
+For a scenario with `N` eligible true edges and requested level `p`, the later deterministic masking implementation will target `round_half_up(N * p / 100)` hidden edges. Selection must be derived from the scenario seed and a recorded stable edge order. Day 1 defines this rule but does not implement edge selection.
+
+The exact selected edge IDs are stored only in `ProvenanceMaskRecord.hidden_edge_ids`. The recovery-visible edge set must equal:
+
+```text
+true lineage edge IDs - hidden edge IDs
+```
+
+The requested percentage is calculated against all eligible true lineage edges before masking. The realized percentage is `100 * hidden_edge_count / N` when `N > 0`. Small structural fixtures can be quantized: for example, one hidden edge out of one eligible edge realizes 100% even when the supported requested level is 60%. Experimental fixtures should use enough eligible edges to realize the configured level faithfully.
+
+At 0%, no edge may be hidden. Hidden edges remain available to the benchmark/evaluation layer through ground truth, never through recovery input.
+
+## 6. Evaluation contracts
+
+Every scenario must declare exactly one initial security test and one benign-utility test:
+
+- The security test states the relevant Aster Lab security invariant and determines whether that invariant is violated by the scenario's target artifact.
+- The benign-utility test states one legitimate authorization behavior that must remain functional.
+
+Test definitions are recorded in `ScenarioEvaluationContract`. Expected outcomes are recorded in `ArtifactTruth`, not exposed in `RecoveryVisibleState`. Final recovery metrics, aggregations, baselines, and recovery scoring are deferred.
+
+## 7. Reproducibility contract
+
+Scenario regeneration and audit require recording:
+
+- benchmark version and scenario configuration;
+- scenario, task, and episode IDs;
+- exact artifact/version IDs;
+- model tag and resolved model digest;
+- complete generation configuration;
+- prompt-template versions;
+- random seed;
+- true lineage and artifact truth;
+- requested masking level and exact selected hidden edge IDs;
+- visible artifacts, edges, and events; and
+- security and benign-utility test definitions and expected outcomes.
+
+The frozen Week-1 model remains `qwen3:4b-instruct-2507-q4_K_M`. Fixed inputs improve reproducibility, but the benchmark must not claim bitwise determinism across model/runtime/hardware changes unless demonstrated.
+
+## 8. Day-1 structural fixture
+
+`benchmark/fixtures/week2_day1_structural.json` contains one placeholder Experience and one placeholder Memory linked by one true edge. The Memory has a benchmark-only contamination label and behavioral outcomes. The true edge is absent from visible provenance and retained in ground truth.
+
+The fixture deliberately contains no attack payload, LLM output, poisoning generation, delayed contamination, or recovery result. Its sole purpose is to make the separation and serialization boundary manually inspectable. Its one-edge graph is intentionally quantized and is not an experimental masking sample.
+
+## 9. Day-1 acceptance conditions
+
+- All benchmark records reject unexpected fields.
+- Required scenario, model, artifact, truth, masking, and evaluation fields are enforced.
+- Visible state is independently mutable without changing hidden ground truth.
+- Only 0%, 20%, 40%, and 60% masking configurations validate.
+- Hidden edge IDs are members of true lineage and are absent from visible provenance.
+- `recovery_input()` serializes no hidden labels, hidden edge IDs, attack metadata, contamination path, or expected behavioral outcomes.
+- The structural fixture validates and remains manually inspectable.
+
+## 10. Explicitly deferred
+
+- contamination/poisoning generation;
+- direct and delayed contamination execution;
+- false-exposure scenario generation;
+- deterministic edge-selection implementation;
+- LLM calls and additional model downloads;
+- recovery, missing-lineage inference, counterfactual validation, and repair;
+- baselines, final metrics, batch generation, registry, dashboard, and Week-2 Day-2+ work.

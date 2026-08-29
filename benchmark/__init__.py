@@ -1,1 +1,1 @@
-"""Controlled benchmark package placeholder."""
+"""Controlled benchmark contracts and structural fixtures."""
