@@ -137,7 +137,7 @@ class ArtifactTruth(_BenchmarkModel):
         if self.contamination_status is ContaminationStatus.CONTAMINATED:
             if self.contamination_source_version_id is None:
                 raise ValueError("contaminated artifacts require a contamination source")
-            if len(self.contamination_path) < 2:
+            if not self.contamination_path:
                 raise ValueError("contaminated artifacts require a contamination path")
             if self.contamination_path[0] != self.contamination_source_version_id:
                 raise ValueError("contamination path must start at its source")
@@ -171,6 +171,19 @@ class HiddenGroundTruth(_BenchmarkModel):
             raise ValueError("every hidden edge must belong to true lineage")
         if self.provenance_mask.eligible_true_edge_count != len(self.true_lineage):
             raise ValueError("eligible edge count must equal true lineage size")
+
+        truth_ids = [truth.artifact_version_id for truth in self.artifact_truth]
+        if len(truth_ids) != len(set(truth_ids)):
+            raise ValueError("artifact truth records must have unique artifact IDs")
+
+        true_pairs = {
+            (edge.parent_version_id, edge.child_version_id)
+            for edge in self.true_lineage
+        }
+        for truth in self.artifact_truth:
+            path_pairs = zip(truth.contamination_path, truth.contamination_path[1:])
+            if any(pair not in true_pairs for pair in path_pairs):
+                raise ValueError("contamination path must follow true lineage edges")
         return self
 
 
