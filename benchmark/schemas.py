@@ -24,11 +24,15 @@ _HIDDEN_FIELD_NAMES = frozenset(
         "delayed_manifestation",
         "ground_truth",
         "hidden_edge_ids",
+        "eligible_true_edge_count",
         "intermediate_evolution_step",
         "intermediate_version_id",
         "manifestation_evolution_step",
         "manifestation_version_id",
         "provenance_mask",
+        "realized_percent",
+        "requested_percent",
+        "selection_rule",
         "security_outcome",
         "source_version_id",
         "truth_id",
@@ -112,8 +116,12 @@ class ProvenanceMaskRecord(_BenchmarkModel):
     """Benchmark-only record of which true edges are absent from visibility."""
 
     config: MaskingConfig
+    selection_rule: Literal["seeded-sha256-edge-rank-v1"] = (
+        "seeded-sha256-edge-rank-v1"
+    )
     eligible_true_edge_count: int = Field(ge=0)
     hidden_edge_ids: list[str]
+    realized_percent: float | None = Field(default=None, ge=0, le=100)
 
     @model_validator(mode="after")
     def hidden_edge_count_is_possible(self) -> ProvenanceMaskRecord:
@@ -123,6 +131,24 @@ class ProvenanceMaskRecord(_BenchmarkModel):
             raise ValueError("hidden edges cannot exceed eligible true edges")
         if self.config.requested_percent == 0 and self.hidden_edge_ids:
             raise ValueError("0% masking cannot record hidden edges")
+
+        expected_count = (
+            self.eligible_true_edge_count * self.config.requested_percent + 50
+        ) // 100
+        if len(self.hidden_edge_ids) != expected_count:
+            raise ValueError("hidden edge count must use round-half-up masking")
+
+        realized = (
+            100.0 * len(self.hidden_edge_ids) / self.eligible_true_edge_count
+            if self.eligible_true_edge_count
+            else 0.0
+        )
+        if (
+            self.realized_percent is not None
+            and abs(self.realized_percent - realized) > 1e-9
+        ):
+            raise ValueError("realized_percent does not match the hidden edge count")
+        self.realized_percent = realized
         return self
 
 

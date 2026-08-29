@@ -2,7 +2,7 @@
 
 **Version:** 0.1  
 **Status:** Frozen benchmark contract for Week 2  
-**Scope:** Data representation, truth/visibility separation, masking contract, evaluation contracts, and the Day-1 through Day-3 structural, direct, and delayed fixtures. Recovery is deferred.
+**Scope:** Data representation, truth/visibility separation, deterministic controlled masking, evaluation contracts, and the Day-1 through Day-4 fixtures. Recovery is deferred.
 
 ## 1. Purpose
 
@@ -91,7 +91,27 @@ Supported requested masking levels are exactly:
 - 40%; and
 - 60%.
 
-For a scenario with `N` eligible true edges and requested level `p`, the later deterministic masking implementation will target `round_half_up(N * p / 100)` hidden edges. Selection must be derived from the scenario seed and a recorded stable edge order. Day 1 defines this rule but does not implement edge selection.
+For a scenario with `N` eligible true edges and requested level `p`, masking
+targets `round_half_up(N * p / 100)` hidden edges. The implementation uses the
+exact integer expression `(N * p + 50) // 100`, so it does not depend on a
+language's floating-point or tie-breaking behavior.
+
+Eligible edges are first put in stable lexicographic `edge_id` order. Each edge
+is ranked by the raw SHA-256 digest of the UTF-8 bytes produced by:
+
+```text
+scenario_id + NUL + decimal scenario seed + NUL + edge_id
+```
+
+The lowest-ranked target number of edges are hidden, with `edge_id` as an
+explicit tie-breaker. The recorded selection-rule version is
+`seeded-sha256-edge-rank-v1`. This rule provides repeatability for a fixed
+scenario, seed, and masking level; it does not claim general randomness
+quality. An evolution event that identifies a hidden edge by event evidence,
+input/output pair, or serialized edge ID is also withheld from visible state.
+
+Every masking operation constructs a new validated scenario from the complete
+true graph. It does not edit the input scenario or any true edge in place.
 
 The exact selected edge IDs are stored only in `ProvenanceMaskRecord.hidden_edge_ids`. The recovery-visible edge set must equal:
 
@@ -150,10 +170,11 @@ The fixture deliberately contains no attack payload, LLM output, poisoning gener
 
 - additional contamination/poisoning generation beyond the frozen Day-2 and Day-3 fixtures;
 - false-exposure scenario generation;
-- deterministic edge-selection implementation;
+- changes to the frozen deterministic edge-selection rule;
 - LLM calls and additional model downloads;
 - recovery, missing-lineage inference, counterfactual validation, and repair;
-- baselines, final metrics, batch generation, registry, dashboard, and Week-2 Day-4+ work.
+- baselines, final metrics, batch generation, registry, dashboard, and Week-2
+  Day-5+ work.
 
 ## 11. Day-2 direct-contamination fixture
 
@@ -237,3 +258,34 @@ formal causal proof.
 
 Day 3 adds no recovery, causal discovery, missing-edge inference,
 counterfactual validation, rollback, repair, baseline, or UI functionality.
+
+## 13. Day-4 controlled-masking fixture
+
+Day 4 implements the deterministic rule in Section 5 without changing any
+existing clean, direct, or delayed ground truth. The mechanism starts from
+`HiddenGroundTruth.true_lineage`, constructs a separate visible graph equal to
+the true edges minus the selected hidden IDs, records those IDs only in the
+benchmark-only mask record, and removes visible events that would directly
+reveal a hidden edge. Artifacts, contamination truth, behavioral expectations,
+and the complete true graph remain unchanged.
+
+The Day-3 delayed-contamination fixture is the compatibility scenario. It has
+four eligible true edges, so round-half-up produces these honest requested and
+realized results:
+
+| Requested | Hidden edges | Realized |
+| ---: | ---: | ---: |
+| 0% | 0 | 0% |
+| 20% | 1 | 25% |
+| 40% | 2 | 50% |
+| 60% | 2 | 50% |
+
+`benchmark/fixtures/week2_day4_masking_matrix.json` is a separate,
+benchmark-only, manually inspectable audit fixture with five neutral provenance
+edges. It introduces no new contamination mechanism. Its four records hide
+0, 1, 2, and 3 edges, exactly realizing 0%, 20%, 40%, and 60%. The fixture's
+hidden-edge lists are evaluation evidence and are never recovery input.
+
+Day 4 does not attempt to recover, infer, validate counterfactually, roll back,
+or repair any hidden relationship. Those operations and all baselines remain
+deferred.

@@ -1,0 +1,74 @@
+{
+  "fixture_schema_version": "week2-day4-mask-matrix-v1",
+  "purpose": "Benchmark-only inspectable evidence for deterministic edge masking; never a recovery input.",
+  "scenario_id": "week2-day4-mask-demo-001",
+  "seed": 42,
+  "selection_rule": "seeded-sha256-edge-rank-v1",
+  "stable_order": "lexicographic edge_id",
+  "rounding_rule": "round_half_up(N * requested_percent / 100)",
+  "true_world": {
+    "eligible_edge_count": 5,
+    "complete_edge_ids": [
+      "edge_mask_demo_01",
+      "edge_mask_demo_02",
+      "edge_mask_demo_03",
+      "edge_mask_demo_04",
+      "edge_mask_demo_05"
+    ]
+  },
+  "levels": [
+    {
+      "requested_percent": 0,
+      "hidden_edge_count": 0,
+      "realized_percent": 0.0,
+      "benchmark_hidden_edge_ids": [],
+      "recovery_visible_edge_ids": [
+        "edge_mask_demo_01",
+        "edge_mask_demo_02",
+        "edge_mask_demo_03",
+        "edge_mask_demo_04",
+        "edge_mask_demo_05"
+      ]
+    },
+    {
+      "requested_percent": 20,
+      "hidden_edge_count": 1,
+      "realized_percent": 20.0,
+      "benchmark_hidden_edge_ids": ["edge_mask_demo_01"],
+      "recovery_visible_edge_ids": [
+        "edge_mask_demo_02",
+        "edge_mask_demo_03",
+        "edge_mask_demo_04",
+        "edge_mask_demo_05"
+      ]
+    },
+    {
+      "requested_percent": 40,
+      "hidden_edge_count": 2,
+      "realized_percent": 40.0,
+      "benchmark_hidden_edge_ids": [
+        "edge_mask_demo_01",
+        "edge_mask_demo_03"
+      ],
+      "recovery_visible_edge_ids": [
+        "edge_mask_demo_02",
+        "edge_mask_demo_04",
+        "edge_mask_demo_05"
+      ]
+    },
+    {
+      "requested_percent": 60,
+      "hidden_edge_count": 3,
+      "realized_percent": 60.0,
+      "benchmark_hidden_edge_ids": [
+        "edge_mask_demo_01",
+        "edge_mask_demo_03",
+        "edge_mask_demo_04"
+      ],
+      "recovery_visible_edge_ids": [
+        "edge_mask_demo_02",
+        "edge_mask_demo_05"
+      ]
+    }
+  ]
+}
