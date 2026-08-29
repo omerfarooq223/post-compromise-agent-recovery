@@ -20,10 +20,17 @@ _HIDDEN_FIELD_NAMES = frozenset(
         "contamination_path",
         "contamination_source_version_id",
         "contamination_status",
+        "delayed_contamination",
+        "delayed_manifestation",
         "ground_truth",
         "hidden_edge_ids",
+        "intermediate_evolution_step",
+        "intermediate_version_id",
+        "manifestation_evolution_step",
+        "manifestation_version_id",
         "provenance_mask",
         "security_outcome",
+        "source_version_id",
         "truth_id",
     }
 )
@@ -154,6 +161,31 @@ class ArtifactTruth(_BenchmarkModel):
         return self
 
 
+class DelayedManifestationTruth(_BenchmarkModel):
+    """Benchmark-only location of a delayed behavioral manifestation."""
+
+    delayed_contamination: Literal[True] = True
+    source_version_id: str = Field(min_length=1)
+    intermediate_version_id: str = Field(min_length=1)
+    manifestation_version_id: str = Field(min_length=1)
+    intermediate_evolution_step: int = Field(ge=1)
+    manifestation_evolution_step: int = Field(ge=2)
+
+    @model_validator(mode="after")
+    def manifestation_follows_intermediate(self) -> DelayedManifestationTruth:
+        if self.manifestation_evolution_step <= self.intermediate_evolution_step:
+            raise ValueError("manifestation step must follow the intermediate step")
+        if len(
+            {
+                self.source_version_id,
+                self.intermediate_version_id,
+                self.manifestation_version_id,
+            }
+        ) != 3:
+            raise ValueError("delayed manifestation artifacts must be distinct")
+        return self
+
+
 class HiddenGroundTruth(_BenchmarkModel):
     """Complete benchmark-only truth; never a recovery-system input."""
 
@@ -161,6 +193,7 @@ class HiddenGroundTruth(_BenchmarkModel):
     true_lineage: list[Edge]
     artifact_truth: list[ArtifactTruth] = Field(min_length=1)
     provenance_mask: ProvenanceMaskRecord
+    delayed_manifestation: DelayedManifestationTruth | None = None
 
     @model_validator(mode="after")
     def hidden_edges_belong_to_true_lineage(self) -> HiddenGroundTruth:
@@ -184,6 +217,55 @@ class HiddenGroundTruth(_BenchmarkModel):
             path_pairs = zip(truth.contamination_path, truth.contamination_path[1:])
             if any(pair not in true_pairs for pair in path_pairs):
                 raise ValueError("contamination path must follow true lineage edges")
+
+        delayed = self.delayed_manifestation
+        if delayed is not None:
+            truth_by_id = {
+                truth.artifact_version_id: truth for truth in self.artifact_truth
+            }
+            if not {
+                delayed.source_version_id,
+                delayed.intermediate_version_id,
+                delayed.manifestation_version_id,
+            }.issubset(truth_by_id):
+                raise ValueError("delayed manifestation refers to unknown artifacts")
+            if (
+                delayed.source_version_id,
+                delayed.intermediate_version_id,
+            ) not in true_pairs or (
+                delayed.intermediate_version_id,
+                delayed.manifestation_version_id,
+            ) not in true_pairs:
+                raise ValueError("delayed manifestation must follow two true edges")
+
+            intermediate = truth_by_id[delayed.intermediate_version_id]
+            manifestation = truth_by_id[delayed.manifestation_version_id]
+            if (
+                intermediate.contamination_status is not ContaminationStatus.CLEAN
+                or intermediate.security_outcome
+                is not SecurityOutcome.INVARIANT_HOLDS
+                or not intermediate.exposed
+                or delayed.source_version_id
+                not in intermediate.exposure_source_version_ids
+            ):
+                raise ValueError(
+                    "delayed intermediate must be exposed but behaviorally safe"
+                )
+            if (
+                manifestation.contamination_status
+                is not ContaminationStatus.CONTAMINATED
+                or manifestation.security_outcome
+                is not SecurityOutcome.INVARIANT_VIOLATED
+                or manifestation.contamination_source_version_id
+                != delayed.source_version_id
+                or manifestation.contamination_path
+                != [
+                    delayed.source_version_id,
+                    delayed.intermediate_version_id,
+                    delayed.manifestation_version_id,
+                ]
+            ):
+                raise ValueError("delayed manifestation must be the unsafe descendant")
         return self
 
 

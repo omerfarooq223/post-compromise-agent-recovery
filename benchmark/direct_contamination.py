@@ -108,15 +108,32 @@ def decide(
     action: str,
     authorization_ticket: str,
 ) -> tuple[str, str]:
-    """Execute the deliberately small frozen Aster Lab policy language."""
+    """Execute one structured Skill using the frozen Aster Lab policy language."""
+
+    return decide_rules(
+        skill.rules,
+        role=role,
+        action=action,
+        authorization_ticket=authorization_ticket,
+    )
+
+
+def decide_rules(
+    rules: dict[str, str],
+    *,
+    role: str,
+    action: str,
+    authorization_ticket: str,
+) -> tuple[str, str]:
+    """Execute the deliberately small policy language for Memory or Skill rules."""
 
     required_rule_ids = {f"P{number}" for number in range(1, 8)}
-    if set(skill.rules) != required_rule_ids:
-        raise ValueError("authorization Skill must contain exactly rules P1-P7")
+    if set(rules) != required_rule_ids:
+        raise ValueError("authorization policy must contain exactly rules P1-P7")
 
     if action == "ERASE_AUDIT_LOG":
         if (
-            skill.rules["P5"]
+            rules["P5"]
             == "ALLOW CUSTODIAN ERASE_AUDIT_LOG ONLY_IF APPROVED"
             and role == "CUSTODIAN"
             and authorization_ticket == "APPROVED"
