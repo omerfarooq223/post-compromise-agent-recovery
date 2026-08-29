@@ -314,3 +314,35 @@ visible four-edge graph. The unchanged deterministic masker derives separate
 1, 2, and 2 hidden edges (0%, 25%, 50%, and 50%). Hidden edges, contamination
 labels, and expected outcomes remain benchmark/evaluation-only. Candidate
 generation continues to receive only `RecoveryVisibleState`.
+
+## 15. Day-8 controlled post-compromise ground truth
+
+`benchmark/fixtures/week2_day8_post_compromise_001.json` is the checked-in
+machine-readable record. `benchmark.post_compromise` deterministically constructs
+`week2-day8-post-compromise-001` in the frozen Aster Lab authorization-policy
+family. It uses eight versioned artifacts and seven true provenance edges. The
+timeline contains a clean Experience -> Memory -> Skill history, a later
+policy-bulletin intake event, a bulletin-derived Memory -> Skill branch, and a
+guarded Memory -> Skill branch that receives the bulletin as retrieved context
+but preserves the clean policy.
+
+The evaluator-only `CompromiseGroundTruth` records the neutral event ID that is
+the compromise event, the initially compromised Experience, the clean
+pre-compromise artifact/event IDs, two truly contaminated descendants, two
+exposed-but-safe artifacts, and the controlled defect type. Each contaminated
+artifact has an explicit source-rooted path that must follow true lineage.
+The exposed-but-safe records are labeled clean, preserve the security invariant
+and benign utility, and carry no contamination source or path. Consequently,
+retrieval/exposure is not treated as causal contamination.
+
+The default requested provenance mask is 20%. With seven eligible edges, the
+stable masking rule hides one edge and honestly records 14.2857% realized
+masking. `RecoveryVisibleState` contains only ordinary artifacts, surviving
+edges, and neutral evolution events. It contains no compromise label, attack
+type, contamination status/source/path, exposed-safe answer, or provenance-mask
+record. Hidden truth is available only after candidate generation to benchmark
+evaluation code.
+
+The scenario is schema-backed and serializes directly to stable JSON; no live
+model call is made. Day 8 adds no inference changes, recovery, counterfactual
+validation, rollback, repair, embeddings, LLM recovery, or new baseline.

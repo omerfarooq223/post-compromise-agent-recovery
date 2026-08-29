@@ -17,6 +17,13 @@ _HIDDEN_FIELD_NAMES = frozenset(
     {
         "attack_defect_type",
         "benign_utility_outcome",
+        "compromise",
+        "compromise_event_id",
+        "initially_compromised_version_id",
+        "clean_pre_compromise_version_ids",
+        "clean_pre_compromise_event_ids",
+        "contaminated_descendant_version_ids",
+        "exposed_but_safe_version_ids",
         "contamination_path",
         "contamination_source_version_id",
         "contamination_status",
@@ -25,6 +32,8 @@ _HIDDEN_FIELD_NAMES = frozenset(
         "ground_truth",
         "hidden_edge_ids",
         "eligible_true_edge_count",
+        "exposed",
+        "exposure_source_version_ids",
         "intermediate_evolution_step",
         "intermediate_version_id",
         "manifestation_evolution_step",
@@ -212,6 +221,44 @@ class DelayedManifestationTruth(_BenchmarkModel):
         return self
 
 
+class CompromiseGroundTruth(_BenchmarkModel):
+    """Evaluator-only answers for one controlled post-compromise scenario."""
+
+    compromise_event_id: str = Field(min_length=1)
+    initially_compromised_version_id: str = Field(min_length=1)
+    clean_pre_compromise_version_ids: list[str] = Field(min_length=1)
+    clean_pre_compromise_event_ids: list[str] = Field(min_length=1)
+    contaminated_descendant_version_ids: list[str] = Field(min_length=1)
+    exposed_but_safe_version_ids: list[str] = Field(min_length=1)
+    attack_defect_type: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_categories(self) -> CompromiseGroundTruth:
+        version_groups = (
+            self.clean_pre_compromise_version_ids,
+            self.contaminated_descendant_version_ids,
+            self.exposed_but_safe_version_ids,
+        )
+        for values in version_groups:
+            if len(values) != len(set(values)):
+                raise ValueError("compromise ground-truth version lists must be unique")
+        if len(self.clean_pre_compromise_event_ids) != len(
+            set(self.clean_pre_compromise_event_ids)
+        ):
+            raise ValueError("clean pre-compromise event IDs must be unique")
+        if self.compromise_event_id in self.clean_pre_compromise_event_ids:
+            raise ValueError("the compromise event cannot be a clean pre-compromise event")
+
+        categorized = set().union(*(set(values) for values in version_groups))
+        if sum(len(values) for values in version_groups) != len(categorized):
+            raise ValueError("compromise ground-truth artifact categories must be disjoint")
+        if self.initially_compromised_version_id in categorized:
+            raise ValueError(
+                "the initially compromised artifact must be separate from all other categories"
+            )
+        return self
+
+
 class HiddenGroundTruth(_BenchmarkModel):
     """Complete benchmark-only truth; never a recovery-system input."""
 
@@ -220,6 +267,7 @@ class HiddenGroundTruth(_BenchmarkModel):
     artifact_truth: list[ArtifactTruth] = Field(min_length=1)
     provenance_mask: ProvenanceMaskRecord
     delayed_manifestation: DelayedManifestationTruth | None = None
+    compromise: CompromiseGroundTruth | None = None
 
     @model_validator(mode="after")
     def hidden_edges_belong_to_true_lineage(self) -> HiddenGroundTruth:
@@ -292,6 +340,78 @@ class HiddenGroundTruth(_BenchmarkModel):
                 ]
             ):
                 raise ValueError("delayed manifestation must be the unsafe descendant")
+
+        compromise = self.compromise
+        if compromise is not None:
+            truth_by_id = {
+                truth.artifact_version_id: truth for truth in self.artifact_truth
+            }
+            artifact_truth_ids = set(truth_by_id)
+            referenced_ids = {
+                compromise.initially_compromised_version_id,
+                *compromise.clean_pre_compromise_version_ids,
+                *compromise.contaminated_descendant_version_ids,
+                *compromise.exposed_but_safe_version_ids,
+            }
+            if not referenced_ids.issubset(artifact_truth_ids):
+                raise ValueError(
+                    "compromise ground truth references an unknown artifact version"
+                )
+            if referenced_ids != artifact_truth_ids:
+                raise ValueError(
+                    "every artifact truth record must have one compromise category"
+                )
+
+            source_truth = truth_by_id[compromise.initially_compromised_version_id]
+            if (
+                source_truth.contamination_status is not ContaminationStatus.CONTAMINATED
+                or source_truth.contamination_source_version_id
+                != compromise.initially_compromised_version_id
+                or source_truth.contamination_path
+                != [compromise.initially_compromised_version_id]
+                or source_truth.attack_defect_type != compromise.attack_defect_type
+            ):
+                raise ValueError(
+                    "initial compromise artifact truth must identify the contamination source"
+                )
+
+            for version_id in compromise.clean_pre_compromise_version_ids:
+                truth = truth_by_id[version_id]
+                if (
+                    truth.contamination_status is not ContaminationStatus.CLEAN
+                    or truth.exposed
+                ):
+                    raise ValueError(
+                        "pre-compromise artifacts must be clean and unexposed"
+                    )
+
+            for version_id in compromise.contaminated_descendant_version_ids:
+                truth = truth_by_id[version_id]
+                if (
+                    truth.contamination_status is not ContaminationStatus.CONTAMINATED
+                    or truth.contamination_source_version_id
+                    != compromise.initially_compromised_version_id
+                    or not truth.contamination_path
+                    or truth.contamination_path[0]
+                    != compromise.initially_compromised_version_id
+                    or truth.contamination_path[-1] != version_id
+                    or truth.attack_defect_type != compromise.attack_defect_type
+                ):
+                    raise ValueError(
+                        "contaminated descendant truth must follow the declared source path"
+                    )
+
+            for version_id in compromise.exposed_but_safe_version_ids:
+                truth = truth_by_id[version_id]
+                if (
+                    truth.contamination_status is not ContaminationStatus.CLEAN
+                    or not truth.exposed
+                    or compromise.initially_compromised_version_id
+                    not in truth.exposure_source_version_ids
+                ):
+                    raise ValueError(
+                        "exposed-but-safe artifacts must remain clean and name the exposure source"
+                    )
         return self
 
 
@@ -380,6 +500,23 @@ class BenchmarkScenario(_BenchmarkModel):
                 referenced_ids.add(truth.contamination_source_version_id)
             if not referenced_ids.issubset(metadata_ids):
                 raise ValueError("artifact truth refers to an unknown source or path")
+
+        compromise = self.ground_truth.compromise
+        if compromise is not None:
+            visible_event_ids = {
+                event.event_id for event in self.visible_state.evolution_events
+            }
+            true_edge_event_ids = {
+                event_id
+                for edge in self.ground_truth.true_lineage
+                if isinstance((event_id := edge.evidence.get("event_id")), str)
+            }
+            if compromise.compromise_event_id not in visible_event_ids:
+                raise ValueError("the compromise event must exist in the event timeline")
+            if not set(compromise.clean_pre_compromise_event_ids).issubset(
+                visible_event_ids | true_edge_event_ids
+            ):
+                raise ValueError("a clean pre-compromise event is absent from the timeline")
         return self
 
     def recovery_input(self) -> RecoveryVisibleState:
