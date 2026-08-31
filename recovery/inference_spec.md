@@ -1,0 +1,196 @@
+# Missing-Lineage Inference Contract
+
+**Contract version:** `week4-step1-missing-lineage-v1`
+
+**Status:** Frozen evidence and candidate-record contract; scoring is deferred
+
+**Benchmark input:** canonical Benchmark v0.1 `VisibleBenchmarkState`
+
+## 1. Scope
+
+This contract defines recovery-facing hypotheses for provenance relationships
+that may be missing from the visible graph. A candidate is a directional
+hypothesis:
+
+```text
+parent_version_id -> child_version_id
+```
+
+A candidate is not an asserted `provenance.schemas.Edge`, is not inserted into
+the visible provenance store, and is not a contamination decision. This step
+defines candidate eligibility, four independently inspectable evidence
+features, and their serialized record. It does not combine, threshold, rank,
+validate counterfactually, or act on candidates.
+
+The historical pre-v0.1 heuristic in `recovery/inference.py` is outside this
+canonical contract. New Week-4 inference must accept only a detached
+`VisibleBenchmarkState`, not `BenchmarkScenarioV01` or hidden benchmark state.
+
+## 2. Candidate-edge eligibility
+
+Candidate generation must enumerate ordered pairs. For a proposed
+`parent_version_id -> child_version_id`, every rule below must hold using only
+the recovery-visible input:
+
+1. Both IDs occur in `visible_artifact_version_ids`, and both corresponding
+   artifacts occur in `visible_artifacts`.
+2. The IDs identify distinct immutable artifact versions. Self-edges are
+   invalid.
+3. The parent's `created_at` is strictly earlier than the child's `created_at`.
+   Equal timestamps are insufficient to establish that the parent existed
+   first.
+4. No visible provenance edge already has the same ordered
+   `(parent_version_id, child_version_id)` pair, regardless of edge type.
+5. Adding the ordered pair would not create an obvious cycle in the surviving
+   visible graph. In particular, the child must not already have a visible path
+   to the parent.
+
+The core contract does not add an artifact-kind transition rule beyond these
+requirements. This avoids silently excluding version-level or later
+Skill-to-Skill relationships. A future experiment may define a versioned,
+recovery-visible transition policy as configuration, but it must be reported
+and ablated rather than inferred from hidden lineage.
+
+Direction is part of candidate identity. `A -> B` and `B -> A` are different
+hypotheses. Under strict temporal eligibility, at most one can be eligible.
+
+Candidate IDs must be stable for the same ordered pair, contract version, and
+candidate-generation configuration. They must not reuse or encode a hidden
+edge ID. The exact ID encoding is deferred until candidate generation is
+implemented; it may use only recovery-visible values and frozen configuration.
+
+## 3. Frozen evidence features
+
+Every eligible candidate has four separate floating-point features in
+`[0.0, 1.0]`. Absence of positive visible evidence produces `0.0`; it is not
+proof that a relationship is false. Feature calculation must not read hidden
+labels, true lineage, mask metadata, hidden edge IDs, contamination paths, or
+expected outcomes.
+
+### 3.1 Semantic score
+
+The initial deterministic proxy is normalized term-frequency cosine
+similarity over the parent and child `content` fields. Tokenization is
+case-folded matching of `[a-z0-9_]+`; repeated terms retain their counts. Empty
+input on either side yields `0.0`. Cosine similarity naturally lies in
+`[0.0, 1.0]` for these non-negative vectors.
+
+This proxy is intentionally interpretable and shares the already audited
+primitive used by the Week-3 semantic-only baseline. It is evidence of content
+relatedness, not entailment, ancestry, influence, or contamination. No live LLM
+or embedding service is permitted in the first implementation.
+
+### 3.2 Temporal score
+
+Eligibility first enforces `parent.created_at < child.created_at`. The initial
+normalized proximity proxy is:
+
+```text
+gap_seconds = (child.created_at - parent.created_at).total_seconds()
+temporal_score = 1 / (1 + gap_seconds / temporal_scale_seconds)
+```
+
+`temporal_scale_seconds` must be finite, positive, versioned in inference
+configuration, and defaults to `3600.0` for the first implementation. The
+score is monotone: a nearer valid predecessor receives at least as much
+temporal support as a much older predecessor. A timestamp that is equal to or
+later than the child's makes the pair ineligible rather than merely assigning
+a low score.
+
+### 3.3 Retrieval-evidence score
+
+The initial proxy is binary:
+
+- `1.0` when at least one surviving visible evolution event both lists the
+  parent in `retrieved_context_ids` and the child in `output_version_ids`;
+- `0.0` otherwise.
+
+Only events present in `visible_evolution_events` and intentionally exposed by
+`allowed_evidence_references` may qualify. A visible event's direct input list
+is not silently reinterpreted as retrieval evidence. If later work adds graded
+retrieval strength, it requires a new versioned feature definition.
+
+### 3.4 Shared-context score
+
+Task and episode membership are derived only from visible artifact fields and
+qualifying visible evolution events. For an artifact without a direct
+`episode_id` field, its visible episode set is the set of episode IDs from
+qualifying events that list it as an input, output, or retrieved context.
+
+The initial score is:
+
+- `1.0` when parent and child share at least one visible episode;
+- `0.5` when they share a visible task but no visible episode can be matched;
+- `0.0` otherwise.
+
+Shared context supplies supporting evidence only. It does not establish
+lineage, exposure, influence, or contamination.
+
+## 4. Candidate record
+
+`recovery.schemas.CandidateEdgeRecord` is the canonical recovery-facing record.
+It contains:
+
+- contract version;
+- candidate edge ID;
+- directional parent and child version IDs;
+- semantic, temporal, retrieval-evidence, and shared-context scores;
+- a non-empty tuple of human-readable evidence explanations derived only from
+  visible facts;
+- `combined_score`, fixed to `null` in this step; and
+- `rank`, fixed to `null` in this step.
+
+Keeping the four values separate is mandatory so later evidence-removal
+ablations can recompute results without parsing a combined score. Explanations
+must state the visible basis for each feature, including when evidence is
+absent, and must not contain benchmark truth verdicts or masked-edge metadata.
+
+Candidate records are immutable, reject unknown fields, reject non-finite or
+out-of-range feature values, and reject self-edges. They preserve the supplied
+direction and do not canonicalize endpoint order.
+
+## 5. Hidden-ground-truth isolation and evaluation
+
+Candidate generation and feature extraction receive only
+`VisibleBenchmarkState`. They must reject aggregate `BenchmarkScenarioV01`
+objects rather than accepting and ignoring their hidden fields. The output
+schema has no fields for hidden labels, true lineage, hidden edge IDs, masking
+metadata, exposure truth, contamination paths, or expected outcomes.
+
+After candidate production is complete, a structurally separate evaluation
+harness may compare the directional predicted pairs with benchmark-owned
+hidden true edges and calculate precision, recall, and F1. Ground truth must
+not alter which pairs were eligible, any feature value, explanations, future
+combined scores, or future ranks.
+
+## 6. Determinism and reproducibility
+
+For the same serialized visible scenario, artifacts, visible provenance mask,
+contract version, and feature configuration, feature extraction and candidate
+serialization must be identical. Implementations must use stable ordering and
+must not use Python's process-dependent `hash()`, ambient time, network state,
+stochastic sampling, or live LLM calls.
+
+## 7. Uncertainty and recoverability
+
+A later stage may use candidate confidence as one input, alongside explicit
+lineage and later counterfactual behavioral-dependence evidence, when choosing
+among `SAFE`, `CONTAMINATED`, and `UNCERTAIN`. Candidate confidence alone does
+not imply causal contamination, and exposure or retrieval alone must not force
+a contaminated decision.
+
+This contract defines no combined-score formula, confidence calibration,
+classification threshold, abstention threshold, or recoverability boundary.
+Those remain empirical later-stage decisions.
+
+## 8. Explicitly deferred work
+
+This step does not implement:
+
+- weighted or learned feature combination;
+- candidate filtering by a score threshold;
+- missing-edge ranking;
+- threshold calibration;
+- counterfactual validation;
+- `SAFE` / `CONTAMINATED` / `UNCERTAIN` decisions; or
+- preserve, quarantine, regenerate, or rollback actions.
