@@ -1,4 +1,4 @@
-"""Deterministic clean Aster Lab scenarios that challenge lineage heuristics."""
+"""Deprecated pre-v0.1 lineage-challenge fixture compatibility helpers."""
 
 from __future__ import annotations
 

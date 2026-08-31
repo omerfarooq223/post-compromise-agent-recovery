@@ -1,4 +1,4 @@
-"""Deterministic Day-8 post-compromise truth and recovery-visible scenario."""
+"""Deprecated pre-v0.1 post-compromise fixture compatibility helpers."""
 
 from __future__ import annotations
 

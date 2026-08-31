@@ -1,4 +1,4 @@
-"""Deterministic validation for the Week-2 direct-contamination fixture."""
+"""Deprecated pre-v0.1 direct-contamination fixture compatibility helpers."""
 
 from __future__ import annotations
 

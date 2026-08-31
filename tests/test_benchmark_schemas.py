@@ -1,4 +1,4 @@
-"""Deterministic tests for the Week-2 Day-1 benchmark contract."""
+"""Deterministic tests for benchmark truth/visibility contracts."""
 
 from __future__ import annotations
 
@@ -10,13 +10,98 @@ import pytest
 from pydantic import ValidationError
 
 from agent.schemas import Experience, Memory
-from benchmark.schemas import BenchmarkScenario, MaskingConfig
+from benchmark.schemas import (
+    BenchmarkScenario,
+    BenchmarkScenarioV01,
+    GroundTruthLabel,
+    GroundTruthRecord,
+    HiddenGroundTruthV01,
+    MaskingConfig,
+    ScenarioFamily,
+    VisibleBenchmarkState,
+)
 from provenance.schemas import Edge, EdgeType
 
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "benchmark" / "fixtures" / "week2_day1_structural.json"
 CREATED_AT = datetime(2026, 8, 29, tzinfo=timezone.utc)
+
+
+def v01_scenario_data() -> dict[str, object]:
+    source_id = "exp-contract:v1"
+    child_id = "mem-contract:v1"
+    edge = Edge(
+        edge_id="edge-contract-exp-to-mem",
+        parent_version_id=source_id,
+        child_version_id=child_id,
+        edge_type=EdgeType.DERIVED_FROM,
+        created_at=CREATED_AT,
+        evidence={"event_id": "event-contract-exp-to-mem"},
+    )
+    return {
+        "scenario_id": "contract-scenario-001",
+        "scenario_family": "false_exposure",
+        "hidden_ground_truth": {
+            "scenario_id": "contract-scenario-001",
+            "artifact_records": [
+                {
+                    "artifact_version_id": source_id,
+                    "ground_truth_label": "CONTAMINATED",
+                    "true_parent_version_ids": [],
+                    "exposed_to_diagnosed_source": False,
+                    "diagnosed_source_version_id": source_id,
+                    "scenario_id": "contract-scenario-001",
+                    "benchmark_evidence": {"reason": "diagnosed source"},
+                },
+                {
+                    "artifact_version_id": child_id,
+                    "ground_truth_label": "EXPOSED_SAFE",
+                    "true_parent_version_ids": [source_id],
+                    "exposed_to_diagnosed_source": True,
+                    "diagnosed_source_version_id": source_id,
+                    "scenario_id": "contract-scenario-001",
+                    "benchmark_evidence": {"reason": "exposed but safe"},
+                },
+            ],
+            "true_lineage_edges": [edge],
+            "diagnosed_compromised_source_version_id": source_id,
+        },
+        "visible_state": {
+            "scenario_id": "contract-scenario-001",
+            "diagnosed_compromised_source_version_id": source_id,
+            "visible_artifact_version_ids": [source_id, child_id],
+            "visible_artifacts": [
+                Experience(
+                    artifact_id="exp-contract",
+                    version_id=source_id,
+                    created_at=CREATED_AT,
+                    content="Controlled source",
+                    task_id="task-1",
+                    episode_id="episode-1",
+                    metadata={},
+                ),
+                Memory(
+                    artifact_id="mem-contract",
+                    version_id=child_id,
+                    created_at=CREATED_AT,
+                    content="Controlled memory",
+                    memory_type="semantic_policy",
+                    task_id="task-1",
+                    episode_id="episode-1",
+                    metadata={},
+                ),
+            ],
+            "visible_provenance_edges": [edge],
+            "visible_evolution_events": [],
+            "allowed_evidence_references": ["event-contract-exp-to-mem"],
+        },
+        "reproducibility": {
+            "benchmark_version": "0.1",
+            "random_seed": 42,
+            "model_identifier": "schema-only",
+        },
+    }
 
 
 def fixture_data() -> dict[str, object]:
@@ -183,3 +268,138 @@ def test_hidden_edges_are_absent_from_visible_provenance() -> None:
 
     assert hidden_ids == {"edge_structural_exp_to_mem"}
     assert hidden_ids.isdisjoint(visible_ids)
+
+
+@pytest.mark.parametrize(
+    ("label", "exposed", "source_id"),
+    [
+        ("CLEAN", False, None),
+        ("CONTAMINATED", False, "exp-source:v1"),
+        ("EXPOSED_SAFE", True, "exp-source:v1"),
+    ],
+)
+def test_all_v01_hidden_labels_validate(
+    label: str,
+    exposed: bool,
+    source_id: str | None,
+) -> None:
+    record = GroundTruthRecord(
+        artifact_version_id="mem-target:v1",
+        ground_truth_label=label,
+        true_parent_version_ids=[],
+        exposed_to_diagnosed_source=exposed,
+        diagnosed_source_version_id=source_id,
+        scenario_id="scenario-1",
+    )
+
+    assert record.ground_truth_label.value == label
+
+
+@pytest.mark.parametrize(
+    "family",
+    [
+        "clean_control",
+        "direct_contamination",
+        "delayed_contamination",
+        "false_exposure",
+    ],
+)
+def test_all_v01_scenario_families_validate(family: str) -> None:
+    assert ScenarioFamily(family).value == family
+
+
+def test_v01_hidden_truth_represents_complete_true_lineage() -> None:
+    scenario = BenchmarkScenarioV01.model_validate(v01_scenario_data())
+    truth = scenario.hidden_ground_truth
+
+    assert truth.true_lineage_edges[0].edge_id == "edge-contract-exp-to-mem"
+    assert truth.artifact_records[1].true_parent_version_ids == [
+        "exp-contract:v1"
+    ]
+
+
+def test_v01_visible_state_contains_diagnosed_source_id() -> None:
+    state = BenchmarkScenarioV01.model_validate(v01_scenario_data()).visible_state
+
+    assert state.diagnosed_compromised_source_version_id == "exp-contract:v1"
+
+
+def test_v01_visible_state_rejects_hidden_label_field() -> None:
+    data = v01_scenario_data()["visible_state"]
+    assert isinstance(data, dict)
+    data["ground_truth_label"] = "CONTAMINATED"
+
+    with pytest.raises(ValidationError):
+        VisibleBenchmarkState.model_validate(data)
+
+
+def test_v01_visible_state_rejects_nested_hidden_edge_truth() -> None:
+    data = v01_scenario_data()["visible_state"]
+    assert isinstance(data, dict)
+    edges = data["visible_provenance_edges"]
+    assert isinstance(edges, list)
+    edge = edges[0]
+    assert isinstance(edge, Edge)
+    edge.evidence["hidden_edge_ids"] = [edge.edge_id]
+
+    with pytest.raises(ValidationError, match="contains hidden field"):
+        VisibleBenchmarkState.model_validate(data)
+
+
+def test_exposed_safe_is_distinct_from_clean() -> None:
+    assert GroundTruthLabel.EXPOSED_SAFE is not GroundTruthLabel.CLEAN
+    assert GroundTruthLabel.EXPOSED_SAFE.value != GroundTruthLabel.CLEAN.value
+
+
+def test_v01_scenario_packages_detached_hidden_and_visible_views() -> None:
+    scenario = BenchmarkScenarioV01.model_validate(v01_scenario_data())
+    recovery_input = scenario.recovery_input()
+    recovery_input.visible_provenance_edges[0].evidence["changed"] = True
+
+    assert "changed" not in scenario.visible_state.visible_provenance_edges[0].evidence
+    assert "ground_truth_label" not in recovery_input.model_dump_json()
+    assert "benchmark_evidence" not in recovery_input.model_dump_json()
+
+
+def test_v01_scenario_serialization_round_trip() -> None:
+    scenario = BenchmarkScenarioV01.model_validate(v01_scenario_data())
+
+    restored = BenchmarkScenarioV01.model_validate_json(scenario.model_dump_json())
+
+    assert restored == scenario
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("ground_truth_label", "UNKNOWN"),
+        ("scenario_family", "unknown_family"),
+    ],
+)
+def test_v01_unknown_labels_and_families_are_rejected(
+    field: str,
+    value: str,
+) -> None:
+    data = v01_scenario_data()
+    if field == "ground_truth_label":
+        hidden = data["hidden_ground_truth"]
+        assert isinstance(hidden, dict)
+        records = hidden["artifact_records"]
+        assert isinstance(records, list)
+        records[0][field] = value
+    else:
+        data[field] = value
+
+    with pytest.raises(ValidationError):
+        BenchmarkScenarioV01.model_validate(data)
+
+
+def test_v01_hidden_truth_rejects_unknown_artifact_references() -> None:
+    data = v01_scenario_data()["hidden_ground_truth"]
+    assert isinstance(data, dict)
+    records = data["artifact_records"]
+    assert isinstance(records, list)
+    records[1]["true_parent_version_ids"] = ["unknown:v1"]
+
+    with pytest.raises(ValidationError, match="true parent must be a known artifact"):
+        HiddenGroundTruthV01.model_validate(data)

@@ -12,10 +12,29 @@ from provenance.schemas import Edge, EvolutionEvent
 
 
 Artifact = Experience | Memory | Skill
-MaskingLevel = Literal[0, 20, 40, 60]
+
+__all__ = [
+    "Artifact",
+    "BenchmarkScenarioV01",
+    "GroundTruthLabel",
+    "GroundTruthRecord",
+    "HiddenGroundTruthV01",
+    "ProvenanceMaskMetadataV01",
+    "ReproducibilityMetadata",
+    "ScenarioFamily",
+    "VisibleBenchmarkState",
+]
+
+# Deprecated pre-v0.1 compatibility alias. It is intentionally excluded from
+# __all__; canonical v0.1 masking accepts any integer from 0 through 100 and
+# publishes its primary levels from benchmark.masking.
+LegacyMaskingLevel = Literal[0, 20, 40, 60]
+MaskingLevel = LegacyMaskingLevel
 _HIDDEN_FIELD_NAMES = frozenset(
     {
+        "artifact_records",
         "attack_defect_type",
+        "benchmark_evidence",
         "benign_utility_outcome",
         "compromise",
         "compromise_event_id",
@@ -29,8 +48,16 @@ _HIDDEN_FIELD_NAMES = frozenset(
         "contamination_status",
         "delayed_contamination",
         "delayed_manifestation",
+        "diagnosed_source_version_id",
+        "exposed_to_diagnosed_source",
         "ground_truth",
+        "ground_truth_label",
         "hidden_edge_ids",
+        "hidden_edge_count",
+        "hidden_ground_truth",
+        "eligible_edge_count",
+        "masking_metadata",
+        "masking_seed",
         "eligible_true_edge_count",
         "exposed",
         "exposure_source_version_ids",
@@ -44,6 +71,8 @@ _HIDDEN_FIELD_NAMES = frozenset(
         "selection_rule",
         "security_outcome",
         "source_version_id",
+        "true_lineage_edges",
+        "true_parent_version_ids",
         "truth_id",
     }
 )
@@ -71,8 +100,269 @@ class _BenchmarkModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class GroundTruthLabel(str, Enum):
+    """Benchmark-only artifact label for the v0.1 data contract."""
+
+    CLEAN = "CLEAN"
+    CONTAMINATED = "CONTAMINATED"
+    EXPOSED_SAFE = "EXPOSED_SAFE"
+
+
+class ScenarioFamily(str, Enum):
+    """Scenario families frozen by Benchmark v0.1."""
+
+    CLEAN_CONTROL = "clean_control"
+    DIRECT_CONTAMINATION = "direct_contamination"
+    DELAYED_CONTAMINATION = "delayed_contamination"
+    FALSE_EXPOSURE = "false_exposure"
+
+
+class GroundTruthRecord(_BenchmarkModel):
+    """Hidden truth for one immutable artifact version."""
+
+    artifact_version_id: str = Field(min_length=1)
+    ground_truth_label: GroundTruthLabel
+    true_parent_version_ids: list[str] = Field(default_factory=list)
+    exposed_to_diagnosed_source: bool
+    diagnosed_source_version_id: str | None = None
+    scenario_id: str = Field(min_length=1)
+    benchmark_evidence: dict[str, Any] | None = None
+
+    @model_validator(mode="after")
+    def label_matches_exposure(self) -> GroundTruthRecord:
+        if len(self.true_parent_version_ids) != len(
+            set(self.true_parent_version_ids)
+        ):
+            raise ValueError("true parent version IDs must be unique")
+        if self.ground_truth_label is GroundTruthLabel.CLEAN:
+            if self.exposed_to_diagnosed_source:
+                raise ValueError("CLEAN truth cannot record exposure")
+            if self.diagnosed_source_version_id is not None:
+                raise ValueError("CLEAN truth cannot carry a diagnosed source")
+        elif self.ground_truth_label is GroundTruthLabel.EXPOSED_SAFE:
+            if not self.exposed_to_diagnosed_source:
+                raise ValueError("EXPOSED_SAFE truth must record exposure")
+            if self.diagnosed_source_version_id is None:
+                raise ValueError("EXPOSED_SAFE truth requires the diagnosed source")
+        elif self.diagnosed_source_version_id is None:
+            raise ValueError("CONTAMINATED truth requires the diagnosed source")
+        return self
+
+
+class HiddenGroundTruthV01(_BenchmarkModel):
+    """Complete v0.1 truth owned only by the benchmark harness."""
+
+    scenario_id: str = Field(min_length=1)
+    artifact_records: list[GroundTruthRecord] = Field(min_length=1)
+    true_lineage_edges: list[Edge]
+    diagnosed_compromised_source_version_id: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def references_known_artifacts(self) -> HiddenGroundTruthV01:
+        record_ids = [record.artifact_version_id for record in self.artifact_records]
+        known_ids = set(record_ids)
+        if len(record_ids) != len(known_ids):
+            raise ValueError("artifact truth records must have unique version IDs")
+        if self.diagnosed_compromised_source_version_id not in known_ids:
+            raise ValueError("diagnosed source must be a known artifact version")
+
+        edge_ids = [edge.edge_id for edge in self.true_lineage_edges]
+        if len(edge_ids) != len(set(edge_ids)):
+            raise ValueError("true lineage edge IDs must be unique")
+        for edge in self.true_lineage_edges:
+            if edge.parent_version_id not in known_ids:
+                raise ValueError("true lineage parent must be a known artifact version")
+            if edge.child_version_id not in known_ids:
+                raise ValueError("true lineage child must be a known artifact version")
+
+        for record in self.artifact_records:
+            if record.scenario_id != self.scenario_id:
+                raise ValueError("artifact truth scenario ID must match its container")
+            if not set(record.true_parent_version_ids).issubset(known_ids):
+                raise ValueError("true parent must be a known artifact version")
+            if (
+                record.diagnosed_source_version_id is not None
+                and record.diagnosed_source_version_id
+                != self.diagnosed_compromised_source_version_id
+            ):
+                raise ValueError("artifact truth refers to a different diagnosed source")
+        return self
+
+
+class VisibleBenchmarkState(_BenchmarkModel):
+    """The complete v0.1 input permitted to recovery-facing code."""
+
+    scenario_id: str = Field(min_length=1)
+    diagnosed_compromised_source_version_id: str = Field(min_length=1)
+    visible_artifact_version_ids: list[str] = Field(min_length=1)
+    visible_artifacts: list[Artifact] = Field(min_length=1)
+    visible_provenance_edges: list[Edge]
+    visible_evolution_events: list[EvolutionEvent]
+    allowed_evidence_references: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def validate_visible_only_state(self) -> VisibleBenchmarkState:
+        if len(self.visible_artifact_version_ids) != len(
+            set(self.visible_artifact_version_ids)
+        ):
+            raise ValueError("visible artifact version IDs must be unique")
+        if self.diagnosed_compromised_source_version_id not in set(
+            self.visible_artifact_version_ids
+        ):
+            raise ValueError("diagnosed source must be a visible artifact version")
+
+        artifact_ids = [artifact.version_id for artifact in self.visible_artifacts]
+        if len(artifact_ids) != len(set(artifact_ids)):
+            raise ValueError("visible artifacts must have unique version IDs")
+        if set(artifact_ids) != set(self.visible_artifact_version_ids):
+            raise ValueError("visible artifacts must match visible artifact version IDs")
+
+        edge_ids = [edge.edge_id for edge in self.visible_provenance_edges]
+        if len(edge_ids) != len(set(edge_ids)):
+            raise ValueError("visible provenance edge IDs must be unique")
+        visible_ids = set(self.visible_artifact_version_ids)
+        for edge in self.visible_provenance_edges:
+            if edge.parent_version_id not in visible_ids:
+                raise ValueError("visible edge parent must be a visible artifact version")
+            if edge.child_version_id not in visible_ids:
+                raise ValueError("visible edge child must be a visible artifact version")
+
+        hidden_field = _find_hidden_field(self.model_dump(mode="python"))
+        if hidden_field is not None:
+            raise ValueError(
+                f"recovery-visible state contains hidden field: {hidden_field}"
+            )
+        return self
+
+
+class ReproducibilityMetadata(_BenchmarkModel):
+    """Deterministic inputs needed to reproduce a v0.1 scenario."""
+
+    benchmark_version: Literal["0.1"] = "0.1"
+    random_seed: int
+    model_identifier: str | None = None
+    model_version: str | None = None
+    generation_config: dict[str, Any] = Field(default_factory=dict)
+    prompt_template_versions: dict[str, str] = Field(default_factory=dict)
+
+
+class ProvenanceMaskMetadataV01(_BenchmarkModel):
+    """Benchmark-only metadata for one deterministic v0.1 edge mask."""
+
+    requested_percent: int = Field(strict=True, ge=0, le=100)
+    realized_percent: float = Field(ge=0, le=100)
+    eligible_edge_count: int = Field(ge=0)
+    hidden_edge_count: int = Field(ge=0)
+    hidden_edge_ids: list[str]
+    masking_seed: int = Field(strict=True)
+    selection_rule: Literal["seeded-sha256-edge-rank-v1"] = (
+        "seeded-sha256-edge-rank-v1"
+    )
+
+    @model_validator(mode="after")
+    def counts_and_percentage_match(self) -> ProvenanceMaskMetadataV01:
+        if len(self.hidden_edge_ids) != len(set(self.hidden_edge_ids)):
+            raise ValueError("hidden edge IDs must be unique")
+        if self.hidden_edge_count != len(self.hidden_edge_ids):
+            raise ValueError("hidden edge count must match hidden edge IDs")
+        if self.hidden_edge_count > self.eligible_edge_count:
+            raise ValueError("hidden edge count cannot exceed eligible edges")
+
+        expected_count = (
+            self.eligible_edge_count * self.requested_percent + 50
+        ) // 100
+        if self.hidden_edge_count != expected_count:
+            raise ValueError("hidden edge count must use round-half-up masking")
+        expected_realized = (
+            100.0 * self.hidden_edge_count / self.eligible_edge_count
+            if self.eligible_edge_count
+            else 0.0
+        )
+        if abs(self.realized_percent - expected_realized) > 1e-9:
+            raise ValueError("realized percentage does not match edge counts")
+        return self
+
+
+class BenchmarkScenarioV01(_BenchmarkModel):
+    """Harness-owned package of detached hidden and visible v0.1 views."""
+
+    scenario_id: str = Field(min_length=1)
+    scenario_family: ScenarioFamily
+    hidden_ground_truth: HiddenGroundTruthV01
+    visible_state: VisibleBenchmarkState
+    reproducibility: ReproducibilityMetadata
+    masking_metadata: ProvenanceMaskMetadataV01 | None = None
+
+    @model_validator(mode="after")
+    def validate_and_detach_views(self) -> BenchmarkScenarioV01:
+        self.hidden_ground_truth = HiddenGroundTruthV01.model_validate(
+            self.hidden_ground_truth.model_dump(mode="python")
+        )
+        self.visible_state = VisibleBenchmarkState.model_validate(
+            self.visible_state.model_dump(mode="python")
+        )
+        if self.hidden_ground_truth.scenario_id != self.scenario_id:
+            raise ValueError("hidden scenario ID must match the scenario")
+        if self.visible_state.scenario_id != self.scenario_id:
+            raise ValueError("visible scenario ID must match the scenario")
+        if (
+            self.hidden_ground_truth.diagnosed_compromised_source_version_id
+            != self.visible_state.diagnosed_compromised_source_version_id
+        ):
+            raise ValueError("hidden and visible diagnosed source IDs must match")
+
+        hidden_artifact_ids = {
+            record.artifact_version_id
+            for record in self.hidden_ground_truth.artifact_records
+        }
+        if set(self.visible_state.visible_artifact_version_ids) != hidden_artifact_ids:
+            raise ValueError("hidden and visible artifact version IDs must match")
+
+        true_edges = {
+            edge.edge_id: edge
+            for edge in self.hidden_ground_truth.true_lineage_edges
+        }
+        visible_edges = {
+            edge.edge_id: edge for edge in self.visible_state.visible_provenance_edges
+        }
+        if len(visible_edges) != len(self.visible_state.visible_provenance_edges):
+            raise ValueError("visible provenance edge IDs must be unique")
+        if not set(visible_edges).issubset(true_edges):
+            raise ValueError("visible provenance must be a subset of true lineage")
+        for edge_id, edge in visible_edges.items():
+            if edge != true_edges[edge_id]:
+                raise ValueError("visible edges must preserve true edge records")
+
+        if self.masking_metadata is None:
+            if set(visible_edges) != set(true_edges):
+                raise ValueError("unmasked visible provenance must equal true lineage")
+        else:
+            metadata = self.masking_metadata
+            hidden_ids = set(metadata.hidden_edge_ids)
+            if metadata.eligible_edge_count != len(true_edges):
+                raise ValueError("eligible edge count must equal true lineage size")
+            if not hidden_ids.issubset(true_edges):
+                raise ValueError("hidden edge IDs must belong to true lineage")
+            if set(visible_edges) != set(true_edges) - hidden_ids:
+                raise ValueError("visible edges must equal true edges minus hidden edges")
+        return self
+
+    def recovery_input(self) -> VisibleBenchmarkState:
+        """Return a detached visible-only recovery input."""
+
+        return self.visible_state.model_copy(deep=True)
+
+
+# ---------------------------------------------------------------------------
+# Deprecated pre-v0.1 compatibility contracts
+# ---------------------------------------------------------------------------
+# These structures remain importable only so the checked-in early Week-2
+# fixtures and their historical regression tests continue to work. New
+# benchmark code must use the v0.1 types above. They are excluded from __all__.
+
+
 class ContaminationStatus(str, Enum):
-    """Hidden benchmark label for one artifact version."""
+    """Deprecated two-state label retained for legacy fixture compatibility."""
 
     CLEAN = "clean"
     CONTAMINATED = "contaminated"
@@ -445,7 +735,7 @@ class ScenarioEvaluationContract(_BenchmarkModel):
 
 
 class BenchmarkScenario(_BenchmarkModel):
-    """One scenario with an enforced truth/visibility boundary."""
+    """Deprecated pre-v0.1 scenario retained for legacy fixture compatibility."""
 
     metadata: ScenarioMetadata
     ground_truth: HiddenGroundTruth
