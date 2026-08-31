@@ -54,10 +54,15 @@ and ablated rather than inferred from hidden lineage.
 Direction is part of candidate identity. `A -> B` and `B -> A` are different
 hypotheses. Under strict temporal eligibility, at most one can be eligible.
 
-Candidate IDs must be stable for the same ordered pair, contract version, and
-candidate-generation configuration. They must not reuse or encode a hidden
-edge ID. The exact ID encoding is deferred until candidate generation is
-implemented; it may use only recovery-visible values and frozen configuration.
+Candidate IDs use the frozen identifier rule `candidate-edge-sha256-v1`:
+
+```text
+material = UTF-8(parent_version_id + NUL + child_version_id)
+candidate_edge_id = "candidate-edge-v1:" + lowercase_hex(SHA-256(material))
+```
+
+The ordered endpoint IDs are recovery-visible, direction is preserved, and no
+hidden edge ID, Python `hash()`, score, or rank contributes to the identifier.
 
 ## 3. Frozen evidence features
 
