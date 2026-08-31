@@ -12,7 +12,7 @@ from recovery.schemas import CandidateEdgeRecord
 
 
 SCORING_VERSION = "week4-step3-linear-scoring-v1"
-DEFAULT_CANDIDATE_THRESHOLD = 0.5
+DEFAULT_CANDIDATE_THRESHOLD = 0.55
 WEIGHT_SUM_TOLERANCE = 1e-9
 
 
@@ -54,9 +54,22 @@ class CandidateScoringConfig(_ScoringModel):
         ge=0.0,
         le=1.0,
     )
-    threshold_policy: Literal["provisional-not-calibrated"] = (
-        "provisional-not-calibrated"
-    )
+    threshold_policy: Literal[
+        "development-calibrated-v1",
+        "development-sweep",
+        "explicit-override",
+    ] = "development-calibrated-v1"
+
+    @model_validator(mode="after")
+    def calibrated_policy_matches_threshold(self) -> CandidateScoringConfig:
+        if (
+            self.threshold_policy == "development-calibrated-v1"
+            and self.candidate_threshold != DEFAULT_CANDIDATE_THRESHOLD
+        ):
+            raise ValueError(
+                "development-calibrated policy requires the calibrated threshold"
+            )
+        return self
 
 
 class CandidateScoringResult(_ScoringModel):

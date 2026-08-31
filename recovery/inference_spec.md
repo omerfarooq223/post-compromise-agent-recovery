@@ -174,10 +174,22 @@ All candidates remain in the ranked output. Ordering is combined score
 descending, then candidate edge ID ascending as the deterministic tie-breaker.
 Ranks are consecutive integers starting at `1`.
 
-The provisional candidate threshold is `0.5`, applied inclusively
+The candidate threshold is applied inclusively
 (`combined_score >= threshold`) only when producing plausible edge
-predictions. It is recorded in configuration, does not remove candidates from
-the ranking, and is not calibrated or claimed as final.
+predictions. It is recorded in configuration and does not remove candidates
+from the ranking. The development-only calibration protocol in
+`configs/missing_edge_inference_v01.json` selected `0.55`, replacing the
+earlier provisional `0.5` default. This is a development result, not final-test
+or paper evidence.
+
+Calibration uses the fixed equal weights and the grid `0.00, 0.05, ..., 1.00`.
+It maximizes micro-aggregated development F1, then breaks ties by higher
+precision, higher recall, and finally higher threshold. Canonical scenarios
+`aster-v01-scenario-001` and `aster-v01-scenario-002`, masking seeds `4401`,
+`4402`, and `4403`, and masking levels `10`, `25`, `40`, and `60` are reserved
+for development. Scenarios `aster-v01-scenario-003` and
+`aster-v01-scenario-004` and masking seeds `4701`, `4702`, and `4703` are
+excluded from threshold selection and reserved for later final testing.
 
 ## 5. Hidden-ground-truth isolation and evaluation
 
@@ -214,10 +226,10 @@ among `SAFE`, `CONTAMINATED`, and `UNCERTAIN`. Candidate confidence alone does
 not imply causal contamination, and exposure or retrieval alone must not force
 a contaminated decision.
 
-This contract defines an interpretable missing-edge score and a provisional
-prediction threshold, but no calibrated confidence, contamination decision,
-abstention threshold, or recoverability boundary. Those remain empirical
-later-stage decisions.
+This contract defines an interpretable missing-edge score and a
+development-calibrated prediction threshold, but no calibrated causal
+confidence, contamination decision, abstention threshold, or recoverability
+boundary. Those remain empirical later-stage decisions.
 
 ## 8. Explicitly deferred work
 

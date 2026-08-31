@@ -59,6 +59,7 @@ def _unscored_candidate(
 
 def test_valid_default_and_custom_weight_configurations() -> None:
     default = CandidateScoreWeights()
+    default_config = CandidateScoringConfig()
     custom = CandidateScoreWeights(
         semantic=0.4,
         temporal=0.3,
@@ -73,6 +74,8 @@ def test_valid_default_and_custom_weight_configurations() -> None:
         "shared_context": 0.25,
     }
     assert sum(custom.model_dump().values()) == pytest.approx(1.0)
+    assert default_config.candidate_threshold == 0.55
+    assert default_config.threshold_policy == "development-calibrated-v1"
 
 
 def test_negative_weights_are_rejected() -> None:
@@ -166,20 +169,29 @@ def test_equal_score_ties_use_candidate_id_ascending() -> None:
 
 def test_thresholding_is_configurable_and_does_not_remove_ranking() -> None:
     candidates = generate_missing_edge_candidates(_masked_direct().recovery_input())
-    config = CandidateScoringConfig(candidate_threshold=0.6)
+    config = CandidateScoringConfig(
+        candidate_threshold=0.6,
+        threshold_policy="explicit-override",
+    )
 
     result = score_and_rank_candidates(candidates, config=config)
 
     assert len(result.ranked_candidates) == 2
     assert plausible_missing_edges(result) == ()
-    assert result.config.threshold_policy == "provisional-not-calibrated"
+    assert result.config.threshold_policy == "explicit-override"
 
     exact_threshold_candidate = _unscored_candidate(
         candidate_id="candidate-at-threshold",
         parent_id="parent-threshold:v1",
         child_id="child-threshold:v1",
     )
-    default_result = score_and_rank_candidates((exact_threshold_candidate,))
+    default_result = score_and_rank_candidates(
+        (exact_threshold_candidate,),
+        config=CandidateScoringConfig(
+            candidate_threshold=0.5,
+            threshold_policy="explicit-override",
+        ),
+    )
     assert default_result.ranked_candidates[0].combined_score == 0.5
     assert plausible_missing_edges(default_result) == (
         default_result.ranked_candidates[0],
@@ -206,7 +218,10 @@ def test_rankings_are_reproducible() -> None:
 def test_evaluation_helper_computes_precision_recall_and_f1() -> None:
     scenario = _masked_direct()
     candidates = generate_missing_edge_candidates(scenario.recovery_input())
-    config = CandidateScoringConfig(candidate_threshold=0.0)
+    config = CandidateScoringConfig(
+        candidate_threshold=0.0,
+        threshold_policy="explicit-override",
+    )
     scoring = score_and_rank_candidates(candidates, config=config)
 
     evaluation = evaluate_missing_edge_predictions(scenario, scoring)
@@ -226,7 +241,10 @@ def test_zero_denominators_are_explicit() -> None:
     candidates = generate_missing_edge_candidates(unmasked.recovery_input())
     scoring = score_and_rank_candidates(
         candidates,
-        config=CandidateScoringConfig(candidate_threshold=1.0),
+        config=CandidateScoringConfig(
+            candidate_threshold=1.0,
+            threshold_policy="explicit-override",
+        ),
     )
 
     evaluation = evaluate_missing_edge_predictions(unmasked, scoring)
@@ -240,7 +258,10 @@ def test_zero_denominators_are_explicit() -> None:
     masked = _masked_direct()
     masked_scoring = score_and_rank_candidates(
         generate_missing_edge_candidates(masked.recovery_input()),
-        config=CandidateScoringConfig(candidate_threshold=1.0),
+        config=CandidateScoringConfig(
+            candidate_threshold=1.0,
+            threshold_policy="explicit-override",
+        ),
     )
     missing_predictions = evaluate_missing_edge_predictions(
         masked,
@@ -259,7 +280,10 @@ def test_hidden_truth_changes_evaluation_only_never_scores() -> None:
     candidates = generate_missing_edge_candidates(masked.recovery_input())
     scoring = score_and_rank_candidates(
         candidates,
-        config=CandidateScoringConfig(candidate_threshold=0.0),
+        config=CandidateScoringConfig(
+            candidate_threshold=0.0,
+            threshold_policy="explicit-override",
+        ),
     )
     scoring_before = scoring.model_dump_json()
 
