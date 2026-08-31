@@ -2,7 +2,9 @@
 
 **Contract version:** `week4-step1-missing-lineage-v1`
 
-**Status:** Frozen evidence, candidate, scoring, and ranking contract
+**Inference version:** `0.1`
+
+**Status:** Inference v0.1 frozen
 
 **Benchmark input:** canonical Benchmark v0.1 `VisibleBenchmarkState`
 
@@ -246,7 +248,32 @@ development-calibrated prediction threshold, but no calibrated causal
 confidence, contamination decision, abstention threshold, or recoverability
 boundary. Those remain empirical later-stage decisions.
 
-## 8. Explicitly deferred work
+## 8. Held-out reliability and recoverability boundary
+
+Inference v0.1 is frozen with semantic, temporal, retrieval, and shared-context
+features; equal weights of `0.25`; threshold `0.55`; canonical deterministic
+candidate generation; directional SHA-256 candidate IDs; and score-descending
+ranking with candidate ID as the tie-breaker. Held-out results must not change
+this configuration.
+
+On the reserved held-out benchmark, the full model achieved precision `0.264`,
+recall `0.889`, and F1 `0.407`. Semantic-only F1 was `0.320`, while
+temporal-only F1 was `0.419`. The combined system therefore outperformed the
+semantic-only baseline but did not outperform temporal-only. There is
+currently no evidence that all four evidence sources jointly provide the best
+lineage reconstruction. The system is high-recall but low-precision;
+candidate over-generation is its principal limitation, and retrieval evidence
+is weak in the current synthetic benchmark. These limitations must remain
+visible in later paper claims.
+
+Inference quality depends strongly on surviving evidence. Requested masking
+does not always equal realized masking on small graphs, and precision/recall
+behavior varies with realized provenance loss. The current benchmark does not
+justify a universal provenance-loss cutoff or numeric recoverability boundary.
+Uncertainty and recoverability remain empirical questions for later integrated
+experiments.
+
+## 9. Explicitly deferred work
 
 This step does not implement:
 

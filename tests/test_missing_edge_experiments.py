@@ -27,11 +27,16 @@ from eval.missing_edge_experiments import (
     save_experiment_result,
     save_failure_cases,
 )
+from recovery import INFERENCE_VERSION
 
 
 @pytest.fixture(scope="module")
 def result() -> HeldOutExperimentResult:
     return run_held_out_lineage_experiments()
+
+
+def test_inference_version_is_frozen() -> None:
+    assert INFERENCE_VERSION == "0.1"
 
 
 def test_held_out_matrix_uses_only_frozen_final_identifiers(result) -> None:
