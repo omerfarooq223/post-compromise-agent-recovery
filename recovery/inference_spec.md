@@ -191,6 +191,21 @@ for development. Scenarios `aster-v01-scenario-003` and
 `aster-v01-scenario-004` and masking seeds `4701`, `4702`, and `4703` are
 excluded from threshold selection and reserved for later final testing.
 
+### 4.2 Held-out evaluation and evidence ablations
+
+The frozen held-out protocol evaluates scenarios `aster-v01-scenario-003` and
+`aster-v01-scenario-004` with seeds `4701`, `4702`, and `4703` at requested
+masking levels `0`, `10`, `25`, `40`, and `60`. Requested and realized masking
+are both retained because discrete small graphs need not realize the requested
+percentage exactly. Development identifiers remain excluded.
+
+The full model retains the equal weights and inclusive threshold `0.55`.
+Single-feature and leave-one-out ablations set excluded weights to zero and
+renormalize active weights uniformly. Every ablation keeps threshold `0.55`;
+held-out data is not used to recalibrate any configuration. These ablations
+measure observed evidence contribution under the frozen threshold, not optimal
+performance for each feature set and not statistical significance.
+
 ## 5. Hidden-ground-truth isolation and evaluation
 
 Candidate generation and feature extraction receive only
@@ -235,8 +250,7 @@ boundary. Those remain empirical later-stage decisions.
 
 This step does not implement:
 
-- threshold calibration;
-- evidence-weight tuning or ablations;
+- held-out threshold recalibration or evidence-weight tuning;
 - counterfactual validation;
 - `SAFE` / `CONTAMINATED` / `UNCERTAIN` decisions; or
 - preserve, quarantine, regenerate, or rollback actions.
