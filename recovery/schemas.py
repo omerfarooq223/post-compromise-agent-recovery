@@ -11,7 +11,7 @@ INFERENCE_CONTRACT_VERSION = "week4-step1-missing-lineage-v1"
 
 
 class CandidateEdgeRecord(BaseModel):
-    """Directional candidate edge with uncombined visible-evidence features."""
+    """Directional candidate edge with transparent visible-evidence features."""
 
     model_config = ConfigDict(
         extra="forbid",
@@ -30,8 +30,13 @@ class CandidateEdgeRecord(BaseModel):
     retrieval_evidence_score: float = Field(strict=True, ge=0.0, le=1.0)
     shared_context_score: float = Field(strict=True, ge=0.0, le=1.0)
     evidence_explanation: tuple[str, ...] = Field(min_length=1)
-    combined_score: None = None
-    rank: None = None
+    combined_score: float | None = Field(
+        default=None,
+        strict=True,
+        ge=0.0,
+        le=1.0,
+    )
+    rank: int | None = Field(default=None, strict=True, ge=1)
 
     @model_validator(mode="after")
     def reject_self_edge(self) -> CandidateEdgeRecord:
@@ -39,4 +44,6 @@ class CandidateEdgeRecord(BaseModel):
             raise ValueError("candidate parent and child must be different versions")
         if any(not explanation.strip() for explanation in self.evidence_explanation):
             raise ValueError("evidence explanations must be non-empty")
+        if (self.combined_score is None) != (self.rank is None):
+            raise ValueError("combined score and rank must be populated together")
         return self

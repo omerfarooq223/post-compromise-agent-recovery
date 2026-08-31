@@ -99,13 +99,17 @@ def test_hidden_truth_fields_cannot_enter_candidate_records(
         CandidateEdgeRecord.model_validate(data)
 
 
-def test_scoring_and_ranking_placeholders_cannot_be_populated() -> None:
+def test_scoring_and_ranking_must_be_populated_together() -> None:
     data = _candidate_data()
     data["combined_score"] = 0.8
-    data["rank"] = 1
 
-    with pytest.raises(ValidationError):
+    with pytest.raises(ValidationError, match="populated together"):
         CandidateEdgeRecord.model_validate(data)
+
+    data["rank"] = 1
+    ranked = CandidateEdgeRecord.model_validate(data)
+    assert ranked.combined_score == 0.8
+    assert ranked.rank == 1
 
 
 def test_serialization_round_trip() -> None:

@@ -2,7 +2,7 @@
 
 **Contract version:** `week4-step1-missing-lineage-v1`
 
-**Status:** Frozen evidence and candidate-record contract; scoring is deferred
+**Status:** Frozen evidence, candidate, scoring, and ranking contract
 
 **Benchmark input:** canonical Benchmark v0.1 `VisibleBenchmarkState`
 
@@ -19,8 +19,8 @@ parent_version_id -> child_version_id
 A candidate is not an asserted `provenance.schemas.Edge`, is not inserted into
 the visible provenance store, and is not a contamination decision. This step
 defines candidate eligibility, four independently inspectable evidence
-features, and their serialized record. It does not combine, threshold, rank,
-validate counterfactually, or act on candidates.
+features, their serialized record, and an interpretable ranking rule. It does
+not validate counterfactually or act on candidates.
 
 The historical pre-v0.1 heuristic in `recovery/inference.py` is outside this
 canonical contract. New Week-4 inference must accept only a detached
@@ -142,8 +142,8 @@ It contains:
 - semantic, temporal, retrieval-evidence, and shared-context scores;
 - a non-empty tuple of human-readable evidence explanations derived only from
   visible facts;
-- `combined_score`, fixed to `null` in this step; and
-- `rank`, fixed to `null` in this step.
+- `combined_score`, `null` before scoring and normalized after scoring; and
+- `rank`, `null` before scoring and a positive integer after scoring.
 
 Keeping the four values separate is mandatory so later evidence-removal
 ablations can recompute results without parsing a combined score. Explanations
@@ -151,8 +151,33 @@ must state the visible basis for each feature, including when evidence is
 absent, and must not contain benchmark truth verdicts or masked-edge metadata.
 
 Candidate records are immutable, reject unknown fields, reject non-finite or
-out-of-range feature values, and reject self-edges. They preserve the supplied
-direction and do not canonicalize endpoint order.
+out-of-range feature values, and reject self-edges. Score and rank must either
+both be `null` or both be populated. Records preserve the supplied direction
+and do not canonicalize endpoint order.
+
+### 4.1 Interpretable scoring and ranking
+
+The frozen Step-3 score is a weighted linear combination:
+
+```text
+combined_score = w_semantic * semantic_score
+               + w_temporal * temporal_score
+               + w_retrieval * retrieval_evidence_score
+               + w_context * shared_context_score
+```
+
+The default configuration assigns `0.25` to each feature. Weights must be
+finite, non-negative, configurable, and sum to `1.0` within `1e-9`. They are
+recorded with every scoring result and are not selected using hidden truth.
+
+All candidates remain in the ranked output. Ordering is combined score
+descending, then candidate edge ID ascending as the deterministic tie-breaker.
+Ranks are consecutive integers starting at `1`.
+
+The provisional candidate threshold is `0.5`, applied inclusively
+(`combined_score >= threshold`) only when producing plausible edge
+predictions. It is recorded in configuration, does not remove candidates from
+the ranking, and is not calibrated or claimed as final.
 
 ## 5. Hidden-ground-truth isolation and evaluation
 
@@ -163,10 +188,15 @@ schema has no fields for hidden labels, true lineage, hidden edge IDs, masking
 metadata, exposure truth, contamination paths, or expected outcomes.
 
 After candidate production is complete, a structurally separate evaluation
-harness may compare the directional predicted pairs with benchmark-owned
-hidden true edges and calculate precision, recall, and F1. Ground truth must
-not alter which pairs were eligible, any feature value, explanations, future
-combined scores, or future ranks.
+harness may compare thresholded directional predicted pairs with
+benchmark-owned hidden true masked edges and calculate precision, recall, and
+F1. Ground truth must not alter which pairs were eligible, any feature value,
+explanations, combined scores, or ranks.
+
+Evaluation uses pair identity `(parent_version_id, child_version_id)`. When
+there are no predictions, precision is `1.0` only if hidden truth is also
+empty, otherwise `0.0`. When hidden truth is empty, recall is `1.0`. F1 is
+`0.0` when precision plus recall is zero; otherwise it is their harmonic mean.
 
 ## 6. Determinism and reproducibility
 
@@ -184,18 +214,17 @@ among `SAFE`, `CONTAMINATED`, and `UNCERTAIN`. Candidate confidence alone does
 not imply causal contamination, and exposure or retrieval alone must not force
 a contaminated decision.
 
-This contract defines no combined-score formula, confidence calibration,
-classification threshold, abstention threshold, or recoverability boundary.
-Those remain empirical later-stage decisions.
+This contract defines an interpretable missing-edge score and a provisional
+prediction threshold, but no calibrated confidence, contamination decision,
+abstention threshold, or recoverability boundary. Those remain empirical
+later-stage decisions.
 
 ## 8. Explicitly deferred work
 
 This step does not implement:
 
-- weighted or learned feature combination;
-- candidate filtering by a score threshold;
-- missing-edge ranking;
 - threshold calibration;
+- evidence-weight tuning or ablations;
 - counterfactual validation;
 - `SAFE` / `CONTAMINATED` / `UNCERTAIN` decisions; or
 - preserve, quarantine, regenerate, or rollback actions.
