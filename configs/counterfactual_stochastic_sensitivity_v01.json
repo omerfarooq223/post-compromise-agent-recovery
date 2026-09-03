@@ -1,0 +1,23 @@
+{
+  "experiment_version": "week5-step4-stochastic-sensitivity-v1",
+  "model_identifier": "qwen3:4b-instruct-2507-q4_K_M",
+  "sampling": {
+    "temperature": 0.3,
+    "top_k": 20,
+    "top_p": 1.0,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "num_ctx": 4096,
+    "num_predict": 192
+  },
+  "seeds": [42, 43, 44, 45, 46],
+  "prompt_template_version": "aster-counterfactual-skill-v1",
+  "replay_version": "counterfactual-replay-v0.1",
+  "malformed_output_retry_limit": 1,
+  "outcome_retry_limit": 0,
+  "comparison_configuration": {
+    "temperature": 0,
+    "top_k": 1
+  },
+  "notes": "Only temperature and top_k differ from the frozen Week-1 generation settings; seed is varied according to the pre-registered list. No conflicting sampling parameter required adjustment."
+}
