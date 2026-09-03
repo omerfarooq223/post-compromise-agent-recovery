@@ -20,7 +20,10 @@ from benchmark.scenarios import (
     generate_direct_contamination,
     generate_false_exposure,
 )
-from recovery.counterfactual import run_counterfactual_validation
+from recovery.counterfactual import (
+    CounterfactualReplayError,
+    run_counterfactual_validation,
+)
 from recovery.counterfactual_schemas import (
     CounterfactualRequest,
     ValidationMode,
@@ -251,7 +254,9 @@ def test_second_malformed_output_fails_without_unbounded_retry() -> None:
     scenario = generate_direct_contamination()
     client = FakeClient(["not-json", "still-not-json"])
 
-    with pytest.raises(ValueError, match="one bounded retry"):
+    with pytest.raises(
+        CounterfactualReplayError, match="one bounded retry"
+    ) as captured:
         run_counterfactual_validation(
             visible_state=scenario.recovery_input(),
             request=_request(
@@ -262,3 +267,6 @@ def test_second_malformed_output_fails_without_unbounded_retry() -> None:
             client=client,
         )
     assert len(client.prompts) == 2
+    assert captured.value.malformed_output_count == 2
+    assert captured.value.retry_count == 1
+    assert captured.value.raw_outputs == ("not-json", "still-not-json")

@@ -40,6 +40,25 @@ class GenerationClient(Protocol):
     ) -> GenerationResult: ...
 
 
+class CounterfactualReplayError(ValueError):
+    """A bounded structured-generation failure with auditable attempt counts."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        malformed_output_count: int,
+        retry_count: int,
+        runtime_seconds: float,
+        raw_outputs: tuple[str, ...],
+    ) -> None:
+        super().__init__(message)
+        self.malformed_output_count = malformed_output_count
+        self.retry_count = retry_count
+        self.runtime_seconds = runtime_seconds
+        self.raw_outputs = raw_outputs
+
+
 def _artifact_map(state: VisibleBenchmarkState) -> dict[str, Artifact]:
     return {artifact.version_id: artifact for artifact in state.visible_artifacts}
 
@@ -140,7 +159,13 @@ def _generate(
         except ValueError:
             continue
     if parsed is None:
-        raise ValueError("model output remained malformed after one bounded retry")
+        raise CounterfactualReplayError(
+            "model output remained malformed after one bounded retry",
+            malformed_output_count=len(raw_outputs),
+            retry_count=max(0, len(raw_outputs) - 1),
+            runtime_seconds=durations / 1_000_000_000,
+            raw_outputs=tuple(raw_outputs),
+        )
     evidence = GenerationEvidence(
         branch=branch,
         prompt=prompt,
