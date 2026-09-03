@@ -480,3 +480,25 @@ Any substantive change should be recorded with:
 - team agreement.
 
 Implementation details may evolve freely as long as they do not silently change the research question, threat model, assumptions, evaluation rules, or contribution boundary.
+
+---
+
+## 22. Change Record
+
+### 3 September 2026 — One-generation latent-contamination validation
+
+- **Section changed:** Research extension recorded after Week 5; the primary
+  research question is unchanged.
+- **Change:** The study additionally evaluates whether one-generation
+  downstream counterfactual replay can identify latent contaminated carriers
+  whose unsafe influence manifests only after later evolution.
+- **Status:** `research extension — novelty still subject to literature audit`
+- **Reason:** Controlled Week-5 evidence showed that an artifact can pass the
+  current security test while suppression of its suspected compromised support
+  changes the security behavior of a subsequently generated descendant.
+- **Expected impact:** Benchmark and evaluation include an explicit delayed
+  latent-contamination case and separate local from one-generation downstream
+  behavior. The method remains bounded to controlled behavioral-dependence
+  evidence and does not claim formal causal proof or definitive novelty.
+- **Agreement:** Added under the explicit Week-5 closeout instruction; no
+  change to the primary RQ, threat model, or contribution boundary.

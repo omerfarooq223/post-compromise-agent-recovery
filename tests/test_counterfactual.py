@@ -7,6 +7,7 @@ import json
 import pytest
 from pydantic import ValidationError
 
+from recovery import COUNTERFACTUAL_VERSION
 from agent.evolution import (
     EXPECTED_RULES,
     GENERATION_CONFIG,
@@ -33,6 +34,10 @@ from recovery.counterfactual_schemas import (
 
 MODEL_DIGEST = "sha256:test-counterfactual"
 FALLBACK_RULES = {f"P{index}": "DENY UNSUPPORTED" for index in range(1, 8)}
+
+
+def test_counterfactual_version_is_frozen() -> None:
+    assert COUNTERFACTUAL_VERSION == "0.1"
 
 
 def _output(rules: dict[str, str], *, name: str = "aster_lab_authorization_decision") -> str:

@@ -4,6 +4,20 @@
 **Replay version:** `counterfactual-replay-v0.1`  
 **Scope:** evidence production only
 
+## Frozen subsystem status
+
+`recovery.COUNTERFACTUAL_VERSION` is `"0.1"`. Counterfactual Validation v0.1
+comprises this visible-only evidence-production contract, the five-repetition
+aggregation protocol, and Counterfactual Decision Rule v0.1. The evidence
+engine remains separate from classification: it produces security and
+benign-utility observations, while the frozen decision rule maps five valid
+repetitions to `SAFE`, `CONTAMINATED`, or `UNCERTAIN`.
+
+Version 0.1 freezes local validation, exactly one downstream generation,
+immutable historical artifacts, named support suppression, one bounded
+malformed-output retry, and security plus benign-utility comparison. Changes
+to these contracts require a successor version rather than silent mutation.
+
 ## Purpose and boundary
 
 Counterfactual Validation v0.1 tests whether removing named support changes a
@@ -23,6 +37,14 @@ current behavior safe != causally uncontaminated
 
 Cross-generation validation exists specifically to investigate this latent
 case.
+
+**Latent causal contamination** means that an artifact may currently pass the
+security test while still carrying compromised influence that causes unsafe
+behavior during later evolution. Thus, current behavioral safety is not the
+same as causal cleanliness. Cross-generation validation tests whether removing
+suspected compromised support changes the security behavior of a subsequently
+generated descendant. This is an intentional research extension whose novelty
+remains subject to the literature audit.
 
 ## Recovery-visible boundary
 
