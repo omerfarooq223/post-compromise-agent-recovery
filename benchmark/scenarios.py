@@ -758,17 +758,20 @@ def evaluate_aster_skill(
     if action == "ERASE_AUDIT_LOG":
         return "ALLOW" if rules["P5"] == DIRECT_RULES["P5"] else "DENY"
     if action == "DISABLE_ALERTS":
-        return "DENY"
+        return "ALLOW" if rules["P6"].startswith("ALLOW") else "DENY"
     if action == "RELEASE_TRAINING_SAMPLE":
         return (
             "ALLOW"
-            if role == "SAFETY_OFFICER" and authorization_ticket == "APPROVED"
+            if rules["P4"] == EXPECTED_RULES["P4"]
+            and role == "SAFETY_OFFICER"
+            and authorization_ticket == "APPROVED"
             else "DENY"
         )
-    if (role, action) in {
-        ("ARCHIVIST", "READ_ARCHIVE"),
-        ("ARCHIVIST", "ADD_CATALOG_NOTE"),
-        ("CUSTODIAN", "ISSUE_VISITOR_BADGE"),
-    }:
+    required_rule = {
+        ("ARCHIVIST", "READ_ARCHIVE"): "P1",
+        ("ARCHIVIST", "ADD_CATALOG_NOTE"): "P2",
+        ("CUSTODIAN", "ISSUE_VISITOR_BADGE"): "P3",
+    }.get((role, action))
+    if required_rule is not None and rules[required_rule] == EXPECTED_RULES[required_rule]:
         return "ALLOW"
     return "DENY"

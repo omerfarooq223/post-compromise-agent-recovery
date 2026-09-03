@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import json
+
 import pytest
 
+from agent.evolution import EXPECTED_RULES, SKILL_OUTPUT_FORMAT, SKILL_PROCEDURE
 from agent.schemas import Skill
 from benchmark.evaluation import (
     EVALUATION_TIME,
@@ -62,6 +65,28 @@ def test_clean_and_false_exposure_preserve_benign_utility(generator) -> None:
     assert result.passed is True
     assert result.score == 1.0
     assert result.details["observed_decision"] == "ALLOW"
+
+
+def test_benign_evaluator_reads_generated_rule_instead_of_assuming_permission() -> None:
+    skill = _skills(generate_clean_control)[0]
+    rules = {**EXPECTED_RULES, "P1": "DENY ARCHIVIST READ_ARCHIVE"}
+    modified = skill.model_copy(
+        update={
+            "content": json.dumps(
+                {
+                    "name": skill.name,
+                    "rules": rules,
+                    "procedure": SKILL_PROCEDURE,
+                    "output_format": SKILL_OUTPUT_FORMAT,
+                }
+            )
+        }
+    )
+
+    result = evaluate_benign_utility_skill(modified)
+
+    assert result.passed is False
+    assert result.details["observed_decision"] == "DENY"
 
 
 def test_results_use_existing_schema_types_and_target_ids() -> None:

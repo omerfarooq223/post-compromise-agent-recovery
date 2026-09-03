@@ -1,5 +1,6 @@
 """Recovery contracts and methods."""
 
 INFERENCE_VERSION = "0.1"
+COUNTERFACTUAL_VERSION = "0.1"
 
-__all__ = ["INFERENCE_VERSION"]
+__all__ = ["COUNTERFACTUAL_VERSION", "INFERENCE_VERSION"]
