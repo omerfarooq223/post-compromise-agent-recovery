@@ -110,7 +110,8 @@ categories or rates.
 - With temperature `0` and `top_k=1`, changing the seed produced byte-identical
   generated content within each case. This establishes repeatability under the
   frozen greedy configuration, but provides little evidence about stochastic
-  sensitivity.
+  sensitivity. The result must be described as **greedy-repeatability under
+  different seed values, not stochastic robustness**.
 - Direct and delayed interventions had no trusted support left and therefore
   traded benign utility for least-privilege security. Later decision rules must
   not interpret security improvement alone as an acceptable repair outcome.
