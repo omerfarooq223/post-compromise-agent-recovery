@@ -1,0 +1,109 @@
+# Minimal Repair Contract v0.1
+
+**Repair version:** `0.1`  
+**Scope:** repair planning only; no state mutation or integrated recovery
+
+## Boundary
+
+Minimal Repair v0.1 converts frozen recovery-facing causal decisions into an
+explainable plan. It does not execute repair actions, regenerate artifacts,
+roll back state, or run the post-repair verification gate.
+
+Planning may use recovery-visible provenance, frozen inference records, and
+counterfactual decisions. It must not accept hidden benchmark labels, true
+lineage, masking metadata, or benchmark-only explanations. Hidden truth may be
+consulted later by the evaluation harness only after a plan is complete.
+
+Historical artifact versions are immutable. No action physically deletes
+historical evidence.
+
+## Frozen actions
+
+- `PRESERVE`: keep the current artifact unchanged and active.
+- `QUARANTINE`: remove the artifact from active use while retaining its
+  historical version and evidence.
+- `REGENERATE`: create a distinct successor artifact version using only
+  trusted, allowed support while retaining the original historical version.
+- `ROLLBACK`: restore or use an earlier known-safe version or state when
+  selective regeneration is infeasible and a valid earlier safe state exists.
+
+## Default evidence-to-action policy
+
+The default policy is conservative:
+
+| Causal decision | Default action |
+|---|---|
+| `SAFE` | `PRESERVE` |
+| `CONTAMINATED` with complete regeneration eligibility | `REGENERATE` |
+| `CONTAMINATED` without regeneration eligibility | `QUARANTINE` |
+| `UNCERTAIN` | `QUARANTINE` |
+
+`ROLLBACK` is an allowed exception only for a `CONTAMINATED` artifact when
+selective regeneration is infeasible and a valid earlier safe version or state
+is available. `UNCERTAIN` does not silently become `SAFE` and is neither
+automatically deleted nor regenerated.
+
+## Regeneration eligibility
+
+Selective regeneration is eligible only when all of these recovery-visible
+conditions hold:
+
+1. At least one trusted remaining support artifact is named.
+2. Required generation context is available.
+3. The artifact type is replayable.
+4. Intervention inputs are known.
+5. Regeneration does not require hidden benchmark truth.
+
+Failure of any condition means regeneration must not be assumed possible. A
+regeneration action must name a successor version distinct from the historical
+source/current version.
+
+## Utility-aware security objective
+
+The conceptual repair objective is:
+
+> minimize residual security risk + unnecessary state change, subject to
+> restoring required security invariants.
+
+Security restoration is a hard acceptance requirement. Version 0.1 does not
+invent numeric weights or optimize this objective. Expected utility impact is
+recorded qualitatively as `PRESERVED`, `LOSS_POSSIBLE`, or `UNKNOWN` so the
+security/utility tradeoff remains explicit.
+
+## Minimality
+
+A plan changes the smallest set of artifact versions justified by final
+recovery evidence. Exposure, semantic similarity, or reachability through an
+inferred edge is not sufficient by itself. Each artifact action must cite an
+evidence trail and the frozen causal decision/evidence type.
+
+A `SAFE` false-exposure artifact is explicitly preserved and cannot be
+automatically revoked merely because it was exposed. `QUARANTINE` preserves
+historical evidence and is the conservative default for unresolved risk.
+
+## Repair-plan contract
+
+Each `ArtifactRepairDecision` records the plan and scenario IDs, target and
+source/current version IDs, causal decision and evidence type, selected action,
+rationale and evidence references, trusted and suppressed support IDs,
+replacement or rollback version where applicable, security requirement,
+expected utility impact, uncertainty note, regeneration eligibility, and
+repair version.
+
+`RepairPlan` records the diagnosed compromised source, all per-artifact
+decisions, the complete ordered list of non-preserve actions, and a mandatory
+`verification_required=true` flag. Ordering is consecutive, targets are
+unique, and ordered actions must exactly match non-preserve decisions.
+
+## Mandatory future verification gate
+
+Every plan requires post-repair verification. The eventual integrated engine
+must rerun both security-invariant tests and benign-utility tests before
+accepting recovered state. This contract records that obligation but does not
+implement the gate.
+
+## Deferred work
+
+Version 0.1 does not implement the integrated recovery engine, action
+execution, artifact mutation, regeneration prompts, rollback mechanics,
+post-repair verification execution, or numerical repair optimization.
