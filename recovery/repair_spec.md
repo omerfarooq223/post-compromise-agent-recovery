@@ -1,13 +1,15 @@
 # Minimal Repair Contract v0.1
 
 **Repair version:** `0.1`  
-**Scope:** repair planning only; no state mutation or integrated recovery
+**Scope:** deterministic repair planning and detached-state action execution; no
+integrated recovery or final acceptance verification
 
 ## Boundary
 
 Minimal Repair v0.1 converts frozen recovery-facing causal decisions into an
-explainable plan. It does not execute repair actions, regenerate artifacts,
-roll back state, or run the post-repair verification gate.
+explainable plan and can execute that already-validated plan into a detached
+recovered-state result. It does not rewrite the supplied visible state or run
+the post-repair verification gate.
 
 Planning may use recovery-visible provenance, frozen inference records, and
 counterfactual decisions. It must not accept hidden benchmark labels, true
@@ -125,8 +127,33 @@ must rerun both security-invariant tests and benign-utility tests before
 accepting recovered state. This contract records that obligation but does not
 implement the gate.
 
+## Repair execution
+
+`execute_repair_plan` accepts only a validated `RepairPlan` and a
+`VisibleBenchmarkState`. It rehydrates a detached `ArtifactLifecycle`, copies
+visible provenance, and applies non-preserve actions in the plan's frozen
+order. `PRESERVE` makes no model call or mutation. `QUARANTINE` removes a
+version from the returned active set while retaining the artifact and its old
+evidence. `ROLLBACK` activates only the explicit visible rollback ID in the
+plan. `REGENERATE` currently supports Skill successors and uses the exact
+frozen model/configuration with one bounded malformed-output retry.
+
+Regeneration uses only active trusted support IDs named by the plan. The new
+event and `DERIVED_FROM` edges record precisely those inputs; suppressed IDs
+remain audit metadata and receive no new edge. The historical target and old
+provenance remain in the result, while the lifecycle assigns a distinct next
+version ID. Raw and parsed generations, settings, seed, prompt version, model
+identity, mappings, active/quarantined/preserved IDs, failures, and runtime are
+returned in `RepairExecutionResult`.
+
+Execution fails safe per action. Missing support, invalid model identity,
+malformed or unsupported output, and rollback unavailability isolate the
+target and record a failure instead of leaving it active. Structurally invalid
+plans are rejected before action execution. The result always records
+`verification_required=true` and `verification_performed=false`.
+
 ## Deferred work
 
-Version 0.1 does not implement the integrated recovery engine, action
-execution, artifact mutation, regeneration prompts, rollback mechanics,
-post-repair verification execution, or numerical repair optimization.
+Version 0.1 does not implement the integrated recovery engine, post-repair
+verification execution, or numerical repair optimization. Regeneration beyond
+the frozen Skill artifact shape remains deferred.

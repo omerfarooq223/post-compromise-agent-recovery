@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from typing import Any, TypeVar, cast
 
@@ -25,6 +26,41 @@ class ArtifactLifecycle:
     def __init__(self) -> None:
         self._counters = {artifact_type: 0 for artifact_type in self._PREFIXES}
         self._versions: dict[str, list[Artifact]] = {}
+
+    @classmethod
+    def from_artifacts(cls, artifacts: tuple[Artifact, ...]) -> ArtifactLifecycle:
+        """Rehydrate detached immutable histories for successor creation."""
+
+        lifecycle = cls()
+        grouped: dict[str, list[Artifact]] = {}
+        for artifact in artifacts:
+            if type(artifact) not in cls._PREFIXES:
+                raise TypeError("artifacts must be Experience, Memory, or Skill")
+            grouped.setdefault(artifact.artifact_id, []).append(artifact)
+        for artifact_id, history in grouped.items():
+            typed_history = sorted(
+                history,
+                key=lambda item: cls._parsed_version(item, artifact_id),
+            )
+            numbers = [cls._parsed_version(item, artifact_id) for item in typed_history]
+            if numbers != list(range(1, len(numbers) + 1)):
+                raise ValueError(
+                    "artifact history must contain consecutive versions from v1"
+                )
+            if len({type(item) for item in typed_history}) != 1:
+                raise ValueError("artifact history cannot change artifact type")
+            lifecycle._versions[artifact_id] = [
+                item.model_copy(deep=True) for item in typed_history
+            ]
+        for artifact_type, prefix in cls._PREFIXES.items():
+            sequences = [
+                int(match.group(1))
+                for artifact_id, history in lifecycle._versions.items()
+                if isinstance(history[0], artifact_type)
+                and (match := re.fullmatch(rf"{prefix}_(\d+)", artifact_id))
+            ]
+            lifecycle._counters[artifact_type] = max(sequences, default=0)
+        return lifecycle
 
     def create_experience(
         self,
@@ -165,6 +201,15 @@ class ArtifactLifecycle:
     @staticmethod
     def _version_id(artifact_id: str, version_number: int) -> str:
         return f"{artifact_id}:v{version_number}"
+
+    @staticmethod
+    def _parsed_version(artifact: Artifact, artifact_id: str) -> int:
+        match = re.fullmatch(
+            re.escape(artifact_id) + r":v([1-9]\d*)", artifact.version_id
+        )
+        if match is None:
+            raise ValueError("version ID must match artifact ID and positive version")
+        return int(match.group(1))
 
     @staticmethod
     def _timestamp(created_at: datetime | None) -> datetime:

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import heapq
+import re
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -58,7 +59,9 @@ class ArtifactSelectionEvidence(BaseModel):
             if self.causal_decision is not CounterfactualDecisionLabel.CONTAMINATED:
                 raise ValueError("rollback applies only to CONTAMINATED artifacts")
             if self.regeneration.eligible:
-                raise ValueError("rollback applies only when regeneration is unavailable")
+                raise ValueError(
+                    "rollback applies only when regeneration is unavailable"
+                )
             if self.valid_earlier_safe_version_id is None:
                 raise ValueError("rollback requires an earlier safe version")
         return self
@@ -97,9 +100,21 @@ class RepairSelectorInput(BaseModel):
         ):
             raise ValueError("visible predecessors must be visible artifacts")
         for item in self.artifact_evidence:
+            if not set(item.trusted_support_ids).issubset(visible):
+                raise ValueError("trusted support must be a visible artifact")
+            if not set(item.suppressed_support_ids).issubset(visible):
+                raise ValueError("suppressed support must be a visible artifact")
+            if source in item.trusted_support_ids:
+                raise ValueError("diagnosed source cannot be trusted support")
             earlier = item.valid_earlier_safe_version_id
-            if earlier is not None and (earlier not in visible or earlier == item.target_version_id):
-                raise ValueError("earlier safe version must be a distinct visible artifact")
+            if earlier is not None and (
+                earlier not in visible or earlier == item.target_version_id
+            ):
+                raise ValueError(
+                    "earlier safe version must be a distinct visible artifact"
+                )
+            if earlier == source:
+                raise ValueError("rollback cannot reactivate the diagnosed source")
         source_evidence = [
             item for item in self.artifact_evidence if item.target_version_id == source
         ]
@@ -120,6 +135,26 @@ def _action_for(evidence: ArtifactSelectionEvidence) -> RepairAction:
     ):
         return RepairAction.ROLLBACK
     return select_default_action(evidence.causal_decision, evidence.regeneration)
+
+
+def _successor_placeholder(target: str, visible_ids: tuple[str, ...]) -> str:
+    match = re.fullmatch(r"(.+):v([1-9]\d*)", target)
+    if match is None:
+        raise ValueError("regeneration target must use a versioned artifact ID")
+    artifact_id, number_text = match.groups()
+    number = int(number_text)
+    existing_numbers = [
+        int(candidate.group(1))
+        for version_id in visible_ids
+        if (
+            candidate := re.fullmatch(
+                re.escape(artifact_id) + r":v([1-9]\d*)", version_id
+            )
+        )
+    ]
+    if number != max(existing_numbers, default=number):
+        raise ValueError("regeneration target must be the latest visible version")
+    return f"{artifact_id}:v{number + 1}"
 
 
 def _rationale(
@@ -215,7 +250,9 @@ def select_minimal_repair_plan(selection: RepairSelectorInput) -> RepairPlan:
         source_replacement = None
         source_rollback = None
         if source_action is RepairAction.REGENERATE:
-            source_replacement = f"{source_id}:successor:repair-v0.1"
+            source_replacement = _successor_placeholder(
+                source_id, selection.visible_artifact_version_ids
+            )
             if source_replacement in set(selection.visible_artifact_version_ids):
                 raise ValueError("generated successor placeholder already exists")
         elif source_action is RepairAction.ROLLBACK:
@@ -252,7 +289,9 @@ def select_minimal_repair_plan(selection: RepairSelectorInput) -> RepairPlan:
         replacement = None
         rollback = None
         if action is RepairAction.REGENERATE:
-            replacement = f"{target}:successor:repair-v0.1"
+            replacement = _successor_placeholder(
+                target, selection.visible_artifact_version_ids
+            )
             if replacement in set(selection.visible_artifact_version_ids):
                 raise ValueError("generated successor placeholder already exists")
         elif action is RepairAction.ROLLBACK:

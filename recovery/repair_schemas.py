@@ -235,6 +235,17 @@ class RepairPlan(BaseModel):
             for item in decisions
         ):
             raise ValueError("DIAGNOSED_SOURCE evidence is reserved for the source")
+        if any(
+            self.diagnosed_compromised_source_version_id in item.trusted_support_ids
+            for item in decisions
+        ):
+            raise ValueError("diagnosed source cannot be trusted regeneration support")
+        if any(
+            item.valid_rollback_version_id
+            == self.diagnosed_compromised_source_version_id
+            for item in decisions
+        ):
+            raise ValueError("rollback cannot reactivate the diagnosed source")
 
         steps = self.ordered_repair_actions
         if tuple(item.order for item in steps) != tuple(range(1, len(steps) + 1)):
