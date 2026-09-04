@@ -1,0 +1,47 @@
+{
+  "pipeline_version": "0.1",
+  "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+  "inference_feature_config": {
+    "temporal_scale_seconds": 3600.0,
+    "version": "week4-step2-visible-features-v1"
+  },
+  "inference_scoring_config": {
+    "scoring_version": "week4-step3-linear-scoring-v1",
+    "weights": {
+      "semantic": 0.25,
+      "temporal": 0.25,
+      "retrieval": 0.25,
+      "shared_context": 0.25
+    },
+    "candidate_threshold": 0.55,
+    "threshold_policy": "development-calibrated-v1"
+  },
+  "counterfactual_generation_settings": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 192,
+    "num_ctx": 4096,
+    "top_k": 1,
+    "top_p": 1.0,
+    "min_p": 0,
+    "repeat_penalty": 1.0
+  },
+  "counterfactual_seeds": [42, 43, 44, 45, 46],
+  "counterfactual_prompt_template_version": "aster-counterfactual-skill-v1",
+  "counterfactual_replay_version": "counterfactual-replay-v0.1",
+  "malformed_output_retry_limit": 1,
+  "decision_required_valid_repetitions": 5,
+  "decision_requires_unanimity": true,
+  "trusted_support_metadata_key": "trust_basis",
+  "repair_generation_settings": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 192,
+    "num_ctx": 4096,
+    "top_k": 1,
+    "top_p": 1.0,
+    "min_p": 0,
+    "repeat_penalty": 1.0
+  },
+  "maximum_feedback_repair_passes": 1
+}
