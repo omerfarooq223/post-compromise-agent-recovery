@@ -1,8 +1,8 @@
 # Minimal Repair Contract v0.1
 
 **Repair version:** `0.1`  
-**Scope:** deterministic repair planning and detached-state action execution; no
-integrated recovery or final acceptance verification
+**Scope:** deterministic repair planning, detached-state action execution, and
+post-repair acceptance verification; no integrated recovery command
 
 ## Boundary
 
@@ -124,8 +124,8 @@ auditable in the plan but require no execution step.
 
 Every plan requires post-repair verification. The eventual integrated engine
 must rerun both security-invariant tests and benign-utility tests before
-accepting recovered state. This contract records that obligation but does not
-implement the gate.
+accepting recovered state. Post-Repair Verification Gate v0.1 implements that
+obligation over an already-produced `RepairExecutionResult`.
 
 ## Repair execution
 
@@ -152,8 +152,26 @@ target and record a failure instead of leaving it active. Structurally invalid
 plans are rejected before action execution. The result always records
 `verification_required=true` and `verification_performed=false`.
 
+## Post-repair verification gate
+
+`verify_repair_execution` evaluates every active Skill in the detached result,
+not only repaired targets. It reuses the frozen Aster Lab security and benign
+utility evaluators and accepts no benchmark scenario or hidden-truth input.
+Quarantined and inactive historical versions remain auditable but are not
+treated as active behavior.
+
+The acceptance rule is intentionally hard: `ACCEPT` if and only if every
+active Skill passes the frozen security invariant; otherwise `REJECT`. A
+security failure cannot be averaged away. Benign-utility passes, failures,
+unavailable pre-repair capabilities, and retention across artifact versions
+are recorded separately and never converted into a security failure.
+
+The gate does not mutate the execution result, introduce repair actions, or
+change a failed plan. It produces a separate, versioned
+`RepairVerificationResult` with `VERIFICATION_VERSION = "0.1"`.
+
 ## Deferred work
 
-Version 0.1 does not implement the integrated recovery engine, post-repair
-verification execution, or numerical repair optimization. Regeneration beyond
-the frozen Skill artifact shape remains deferred.
+Version 0.1 does not implement the integrated recovery command or numerical
+repair optimization. Regeneration and verification beyond the frozen Aster
+Lab Skill artifact shape remain deferred.
