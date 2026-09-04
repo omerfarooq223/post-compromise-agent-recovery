@@ -170,8 +170,30 @@ The gate does not mutate the execution result, introduce repair actions, or
 change a failed plan. It produces a separate, versioned
 `RepairVerificationResult` with `VERIFICATION_VERSION = "0.1"`.
 
+## Verification-guided completion
+
+A rejected verification may produce a second, incremental `RepairPlan` from
+observable failed security tests. `POST_REPAIR_SECURITY_FAILURE` identifies
+these targets without consulting hidden labels. Accepted states produce no
+follow-up plan. Rejected states add only the residual active Skills reported by
+verification; visible neighbors and descendants are not expanded
+automatically.
+
+When a failed downstream Skill has a currently active, security-passing
+successor for its recorded predecessor, that repaired successor is eligible
+trusted support. The incremental plan retains the mandatory diagnosed-source
+quarantine record idempotently and regenerates only the newly discovered
+target. Incremental execution begins from the previous active and quarantined
+sets, so earlier isolation is retained and already-safe repaired artifacts are
+not recreated.
+
+Every incremental plan requires immediate re-verification. A failed generation
+leaves the target quarantined and still re-runs the same gate; acceptance is
+never forced. The feedback pass neither changes the frozen selector mapping nor
+weakens Verification Rule v0.1.
+
 ## Deferred work
 
-Version 0.1 does not implement the integrated recovery command or numerical
-repair optimization. Regeneration and verification beyond the frozen Aster
-Lab Skill artifact shape remain deferred.
+Version 0.1 does not implement the integrated recovery command, an unbounded
+repair loop, or numerical repair optimization. Regeneration and verification
+beyond the frozen Aster Lab Skill artifact shape remain deferred.

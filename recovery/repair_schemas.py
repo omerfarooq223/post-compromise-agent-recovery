@@ -14,7 +14,10 @@ from recovery.decision_schemas import (
 
 
 REPAIR_VERSION = "0.1"
-RepairEvidenceType = DecisionEvidenceType | Literal["DIAGNOSED_SOURCE"]
+RepairEvidenceType = DecisionEvidenceType | Literal[
+    "DIAGNOSED_SOURCE",
+    "POST_REPAIR_SECURITY_FAILURE",
+]
 
 
 class RepairAction(str, Enum):
@@ -127,6 +130,7 @@ class ArtifactRepairDecision(BaseModel):
                 DecisionEvidenceType.LOCAL_SECURITY_DEPENDENCE,
                 DecisionEvidenceType.CROSS_GENERATION_SECURITY_DEPENDENCE,
                 "DIAGNOSED_SOURCE",
+                "POST_REPAIR_SECURITY_FAILURE",
             },
             CounterfactualDecisionLabel.UNCERTAIN: {
                 DecisionEvidenceType.MIXED_OR_INSUFFICIENT
@@ -235,6 +239,15 @@ class RepairPlan(BaseModel):
             for item in decisions
         ):
             raise ValueError("DIAGNOSED_SOURCE evidence is reserved for the source")
+        if any(
+            item.evidence_type == "POST_REPAIR_SECURITY_FAILURE"
+            and item.target_version_id
+            == self.diagnosed_compromised_source_version_id
+            for item in decisions
+        ):
+            raise ValueError(
+                "POST_REPAIR_SECURITY_FAILURE is reserved for residual targets"
+            )
         if any(
             self.diagnosed_compromised_source_version_id in item.trusted_support_ids
             for item in decisions

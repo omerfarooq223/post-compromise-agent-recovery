@@ -264,6 +264,8 @@ def execute_repair_plan(
     plan: RepairPlan,
     visible_state: VisibleBenchmarkState,
     client: GenerationClient | None = None,
+    initial_active_artifact_version_ids: tuple[str, ...] | None = None,
+    initial_quarantined_version_ids: tuple[str, ...] = (),
     clock: Callable[[], float] = monotonic,
     timestamp_factory: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
 ) -> RepairExecutionResult:
@@ -280,6 +282,23 @@ def execute_repair_plan(
         != visible_state.diagnosed_compromised_source_version_id
     ):
         raise ValueError("plan and visible state diagnosed sources must match")
+
+    visible_ids = set(visible_state.visible_artifact_version_ids)
+    initial_active = (
+        tuple(visible_state.visible_artifact_version_ids)
+        if initial_active_artifact_version_ids is None
+        else initial_active_artifact_version_ids
+    )
+    for name, values in (
+        ("initial active IDs", initial_active),
+        ("initial quarantined IDs", initial_quarantined_version_ids),
+    ):
+        if len(values) != len(set(values)):
+            raise ValueError(f"{name} must be unique")
+        if not set(values).issubset(visible_ids):
+            raise ValueError(f"{name} must identify visible artifacts")
+    if set(initial_active) & set(initial_quarantined_version_ids):
+        raise ValueError("initial active and quarantined IDs must be disjoint")
 
     started = clock()
     original_artifacts = tuple(
@@ -302,8 +321,8 @@ def execute_repair_plan(
     decision_by_target = {
         item.target_version_id: item for item in plan.artifact_decisions
     }
-    active = set(visible_state.visible_artifact_version_ids)
-    quarantined: set[str] = set()
+    active = set(initial_active)
+    quarantined: set[str] = set(initial_quarantined_version_ids)
     created: list[Artifact] = []
     new_edges: list[Edge] = []
     new_events: list[EvolutionEvent] = []
@@ -526,7 +545,7 @@ def execute_repair_plan(
     return RepairExecutionResult(
         scenario_id=plan.scenario_id,
         repair_plan_id=plan.repair_plan_id,
-        input_artifact_version_ids=tuple(visible_state.visible_artifact_version_ids),
+        input_artifact_version_ids=tuple(initial_active),
         active_artifact_version_ids=tuple(sorted(active)),
         quarantined_version_ids=tuple(sorted(quarantined)),
         regenerated_version_mappings=tuple(regenerated),
