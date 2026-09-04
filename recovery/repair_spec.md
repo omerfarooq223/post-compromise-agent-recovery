@@ -17,6 +17,11 @@ consulted later by the evaluation harness only after a plan is complete.
 Historical artifact versions are immutable. No action physically deletes
 historical evidence.
 
+The already-diagnosed compromised source is a recovery-visible starting
+condition, not hidden truth and not counterfactual evidence. Repair records use
+the explicit repair evidence type `DIAGNOSED_SOURCE` for mandatory source
+isolation; Counterfactual Decision Rule v0.1 remains unchanged.
+
 ## Frozen actions
 
 - `PRESERVE`: keep the current artifact unchanged and active.
@@ -93,7 +98,25 @@ repair version.
 `RepairPlan` records the diagnosed compromised source, all per-artifact
 decisions, the complete ordered list of non-preserve actions, and a mandatory
 `verification_required=true` flag. Ordering is consecutive, targets are
-unique, and ordered actions must exactly match non-preserve decisions.
+unique, ordered actions must exactly match non-preserve decisions, and exactly
+one non-preserve decision must isolate the diagnosed source.
+
+## Deterministic selector
+
+The v0.1 selector accepts a scenario and plan ID, the visible artifact IDs, the
+diagnosed source and its recovery-visible diagnosis reference, and only those
+per-artifact decision/evidence records justified for planning. Unrelated
+visible artifacts receive no synthetic decision or action.
+
+The default diagnosed-source action is quarantine. A supplied, independently
+justified `CONTAMINATED` record may instead select regeneration or rollback
+under the same eligibility rules, but the source can never remain active.
+Non-preserve actions are ordered deterministically: diagnosed source first,
+then uncertain quarantines, then other contaminated quarantines, followed by
+regeneration and rollback in topological order using only supplied visible
+predecessor evidence. Lexicographic target IDs break ties. Visible cycles are
+rejected rather than resolved from hidden lineage. Preserve decisions remain
+auditable in the plan but require no execution step.
 
 ## Mandatory future verification gate
 

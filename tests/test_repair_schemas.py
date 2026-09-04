@@ -78,7 +78,7 @@ def _plan(decisions: tuple[ArtifactRepairDecision, ...]) -> RepairPlan:
     return RepairPlan(
         repair_plan_id="repair-plan-001",
         scenario_id="scenario-001",
-        diagnosed_compromised_source_version_id="mem_compromised:v1",
+        diagnosed_compromised_source_version_id=decisions[0].target_version_id,
         artifact_decisions=decisions,
         ordered_repair_actions=tuple(
             OrderedRepairAction(
@@ -182,7 +182,7 @@ def test_repair_plan_serializes_deterministically() -> None:
 
     assert first.model_dump_json() == second.model_dump_json()
     assert first.ordered_repair_actions[0].action is RepairAction.REGENERATE
-    assert first.model_dump()["artifact_decisions"][0]["regeneration"]["eligible"] is True
+    assert first.artifact_decisions[0].regeneration.eligible is True
 
 
 def test_verification_required_flag_is_enforced() -> None:

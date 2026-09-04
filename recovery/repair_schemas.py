@@ -5,7 +5,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, computed_field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from recovery.decision_schemas import (
     CounterfactualDecisionLabel,
@@ -14,6 +14,7 @@ from recovery.decision_schemas import (
 
 
 REPAIR_VERSION = "0.1"
+RepairEvidenceType = DecisionEvidenceType | Literal["DIAGNOSED_SOURCE"]
 
 
 class RepairAction(str, Enum):
@@ -51,7 +52,6 @@ class RegenerationEligibility(BaseModel):
             raise ValueError("trusted remaining support IDs must be unique")
         return self
 
-    @computed_field
     @property
     def eligible(self) -> bool:
         return bool(self.trusted_remaining_support_ids) and all(
@@ -91,7 +91,7 @@ class ArtifactRepairDecision(BaseModel):
     scenario_id: str = Field(min_length=1)
     target_version_id: str = Field(min_length=1)
     causal_decision: CounterfactualDecisionLabel
-    evidence_type: DecisionEvidenceType
+    evidence_type: RepairEvidenceType
     selected_action: RepairAction
     action_rationale: str = Field(min_length=1)
     evidence_reference_ids: tuple[str, ...] = Field(min_length=1)
@@ -126,6 +126,7 @@ class ArtifactRepairDecision(BaseModel):
             CounterfactualDecisionLabel.CONTAMINATED: {
                 DecisionEvidenceType.LOCAL_SECURITY_DEPENDENCE,
                 DecisionEvidenceType.CROSS_GENERATION_SECURITY_DEPENDENCE,
+                "DIAGNOSED_SOURCE",
             },
             CounterfactualDecisionLabel.UNCERTAIN: {
                 DecisionEvidenceType.MIXED_OR_INSUFFICIENT
@@ -216,6 +217,24 @@ class RepairPlan(BaseModel):
             for item in decisions
         ):
             raise ValueError("artifact decision identity must match its repair plan")
+
+        source_decisions = [
+            item
+            for item in decisions
+            if item.target_version_id
+            == self.diagnosed_compromised_source_version_id
+        ]
+        if len(source_decisions) != 1:
+            raise ValueError("plan must contain exactly one diagnosed-source decision")
+        if source_decisions[0].selected_action is RepairAction.PRESERVE:
+            raise ValueError("diagnosed source must not remain active")
+        if any(
+            item.evidence_type == "DIAGNOSED_SOURCE"
+            and item.target_version_id
+            != self.diagnosed_compromised_source_version_id
+            for item in decisions
+        ):
+            raise ValueError("DIAGNOSED_SOURCE evidence is reserved for the source")
 
         steps = self.ordered_repair_actions
         if tuple(item.order for item in steps) != tuple(range(1, len(steps) + 1)):
