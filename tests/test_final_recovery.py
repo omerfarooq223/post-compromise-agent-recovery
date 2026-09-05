@@ -9,6 +9,8 @@ import pytest
 from eval.final_baseline_metrics import canonical_json, digest, metric_names
 from eval.final_baseline_statistics import bootstrap_weights
 from eval.final_recovery_rows import FinalRecoveryRow
+from eval.final_recovery_report import tracked_baseline_summary
+from eval.finalize_recovery_results import load_and_verify
 import eval.run_final_recovery as runner
 from recovery.pipeline import IntegratedRecoveryConfig
 from tests.test_integrated_recovery import PipelineClient
@@ -206,3 +208,10 @@ def test_atomic_create_refuses_to_replace_terminal_evidence(tmp_path):
     with pytest.raises(FileExistsError):
         runner.atomic_create_json(target, {"value": 2})
     assert json.loads(target.read_text()) == {"value": 1}
+
+
+def test_tracked_baseline_fallback_has_all_five_methods():
+    summary = tracked_baseline_summary(runner.ROOT / "week7_baseline_results.md")
+    assert len(summary) == 5
+    assert summary["full_descendant_deletion"]["oracle"] is True
+    assert summary["source_only_deletion"]["metrics"]["security_restoration_rate"] == 0.3333
