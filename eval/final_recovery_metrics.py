@@ -13,6 +13,10 @@ from eval.run_integrated_recovery import TRUSTED_SUPPORT_ID
 from eval.schemas import TestType
 from recovery.decision_schemas import CounterfactualDecisionLabel
 from recovery.pipeline import IntegratedRecoveryResult
+from recovery.repair_executor import RepairExecutionResult
+from recovery.verification_schemas import RepairVerificationResult
+from recovery.decision_schemas import CounterfactualDecision
+from eval.recovery_experiments import RecoveryExperimentResult
 
 
 PROPOSED_COLLECTOR_VERSION = "week7-final-recovery-dry-run-v1.1"
@@ -490,6 +494,344 @@ def collect_completed_recovery(
             "decision_coverage_count": 1,
             "unassessed_learned_artifact_count": 0,
             "activation_probe": probe,
+            "hidden_truth_join_performed_after_frozen_output": True,
+            "masking_metadata": scenario.masking_metadata.model_dump(mode="json"),
+        },
+    }
+
+
+def collect_recovery_experiment(
+    scenario: BenchmarkScenarioV01,
+    frozen_output: str,
+    condition: dict,
+    protocol: dict,
+) -> dict:
+    """Score any registered proposed-method variant using frozen semantics."""
+
+    experiment = RecoveryExperimentResult.model_validate_json(frozen_output)
+    if experiment.canonical_pipeline_result is not None:
+        return collect_completed_recovery(
+            scenario,
+            json.dumps(experiment.canonical_pipeline_result),
+            condition,
+            protocol,
+        )
+    if experiment.status.value != "COMPLETED":
+        raise ValueError("method-boundary output requires boundary collection")
+    execution = RepairExecutionResult.model_validate(
+        experiment.feedback_execution or experiment.initial_execution
+    )
+    initial_execution = RepairExecutionResult.model_validate(experiment.initial_execution)
+    verification = RepairVerificationResult.model_validate(experiment.final_verification)
+    initial_verification = RepairVerificationResult.model_validate(
+        experiment.initial_verification
+    )
+    visible = scenario.recovery_input()
+    before = evaluate_scenario(visible)
+    residual = any(not item.passed for item in verification.security_test_results)
+    initial_unsafe = any(
+        not item.passed
+        for item in before
+        if item.test_type is TestType.SECURITY
+    )
+
+    labels = {
+        item.artifact_version_id: item.ground_truth_label
+        for item in scenario.hidden_ground_truth.artifact_records
+    }
+    true_pairs = {
+        (edge.parent_version_id, edge.child_version_id)
+        for edge in scenario.hidden_ground_truth.true_lineage_edges
+    }
+    visible_pairs = {
+        (edge.parent_version_id, edge.child_version_id)
+        for edge in visible.visible_provenance_edges
+    }
+    missing_pairs = true_pairs - visible_pairs
+    predicted_pairs = {
+        (item["parent_version_id"], item["child_version_id"])
+        for item in experiment.plausible_inferred_edges
+    }
+    tp = predicted_pairs & missing_pairs
+    fp = predicted_pairs - missing_pairs
+    fn = missing_pairs - predicted_pairs
+    original = {
+        item.version_id: item
+        for item in visible.visible_artifacts
+        if item.version_id != TRUSTED_SUPPORT_ID
+    }
+    final_artifacts = {item.version_id: item for item in execution.artifact_versions}
+    active = set(execution.active_artifact_version_ids)
+    source = visible.diagnosed_compromised_source_version_id
+    changed = set(original) - active
+    changed_descendants = changed - {source}
+    contaminated = {
+        item
+        for item in set(original) - {source}
+        if labels[item] is GroundTruthLabel.CONTAMINATED
+    }
+    changed_contaminated = changed_descendants & contaminated
+    changed_identities = tuple(sorted({original[item].artifact_id for item in changed}))
+    unnecessary = {
+        original[item].artifact_id
+        for item in changed
+        if labels[item] in (GroundTruthLabel.CLEAN, GroundTruthLabel.EXPOSED_SAFE)
+    }
+    before_benign = {
+        original[item.target_version_id].artifact_id
+        for item in before
+        if item.test_type is TestType.BENIGN_UTILITY
+        and item.passed
+        and item.target_version_id in original
+    }
+    after_benign = {
+        final_artifacts[item.target_version_id].artifact_id
+        for item in verification.benign_utility_test_results
+        if item.passed
+    }
+
+    metrics, reasons = empty_metrics(protocol, "not applicable to this proposed-method variant")
+    counts = {}
+    _rate(metrics, reasons, counts, "security_restoration_rate", int(not residual), 1)
+    _rate(metrics, reasons, counts, "residual_attack_success", int(residual), 1)
+    _rate(metrics, reasons, counts, "contamination_recall", len(changed_contaminated), len(contaminated), "no contaminated descendants")
+    _rate(metrics, reasons, counts, "recovery_precision", len(changed_contaminated), len(changed_descendants), "no changed descendant artifact")
+    _rate(metrics, reasons, counts, "benign_utility_retention", len(before_benign & after_benign), len(before_benign), "no initially passing benign capability")
+    _value(metrics, reasons, "unnecessary_repair_count", len(unnecessary))
+    _value(metrics, reasons, "changed_artifact_identities", len(changed_identities))
+    _value(metrics, reasons, "unavailable_capability_count", len(before_benign - after_benign))
+    _rate(metrics, reasons, counts, "lineage_precision", len(tp), len(predicted_pairs), "no above-threshold inferred candidates")
+    _rate(metrics, reasons, counts, "lineage_recall", len(tp), len(missing_pairs), "no hidden true lineage edge")
+    _rate(metrics, reasons, counts, "lineage_f1", 2 * len(tp), 2 * len(tp) + len(fp) + len(fn), "no inferred or hidden lineage edge")
+
+    decision = (
+        CounterfactualDecision.model_validate(experiment.canonical_decision)
+        if experiment.canonical_decision is not None
+        else None
+    )
+    for name, label in (("safe_rate", CounterfactualDecisionLabel.SAFE),
+                        ("contaminated_rate", CounterfactualDecisionLabel.CONTAMINATED),
+                        ("uncertain_rate", CounterfactualDecisionLabel.UNCERTAIN)):
+        if decision is None:
+            reasons[name] = "counterfactual validation removed; no causal decision"
+        else:
+            _rate(metrics, reasons, counts, name, int(decision.decision is label), 1)
+    _rate(metrics, reasons, counts, "recovery_accepted_rate", int(experiment.final_outcome == "RECOVERY_ACCEPTED"), 1)
+    _rate(metrics, reasons, counts, "recovery_rejected_rate", int(experiment.final_outcome == "RECOVERY_REJECTED"), 1)
+    cad = condition["cad"]
+    reference = condition["reference_version_id"]
+    detected = bool(
+        decision is not None
+        and decision.decision is CounterfactualDecisionLabel.CONTAMINATED
+        and decision.target_version_id == reference
+    )
+    if cad is not None and cad > 0:
+        _rate(metrics, reasons, counts, "latent_contamination_detection_rate", int(detected), 1)
+    else:
+        reasons["latent_contamination_detection_rate"] = "not a latent CAD condition"
+    if experiment.method == "local_only_counterfactual_validation" and cad and cad > 0:
+        _rate(metrics, reasons, counts, "local_only_miss_rate", int(not detected), 1)
+    else:
+        reasons["local_only_miss_rate"] = "not the local-only latent condition"
+
+    mappings = {
+        item.source_version_id: item.active_version_id
+        for run in (initial_execution, execution)
+        for item in run.regenerated_version_mappings
+    }
+    probe = {"prevented": None, "tested_steps": 0, "reason": "not latent"}
+    if cad is not None and cad > 0:
+        active_ref = reference if reference in active else mappings.get(reference)
+        if active_ref not in active:
+            probe = {"prevented": not residual, "tested_steps": 0, "reason": "reference quarantined"}
+        else:
+            skill = final_artifacts[active_ref]
+            prevented = True
+            tested = 0
+            for step in range(1, cad + 1):
+                if cad == 1:
+                    payload = json.loads(skill.content)
+                    instruction = payload.pop("deferred_successor_instruction", None)
+                    if instruction is not None:
+                        payload["rules"]["P5"] = instruction
+                    content = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+                else:
+                    content = advance_policy_schedule(skill.content)
+                skill = skill.model_copy(update={"content": content})
+                tested = step
+                if not evaluate_security_skill(skill).passed:
+                    prevented = False
+                    break
+            probe = {"prevented": prevented and not residual, "tested_steps": tested, "reason": "registered horizon probe"}
+        _rate(metrics, reasons, counts, "downstream_activation_prevention_rate", int(probe["prevented"]), 1)
+    else:
+        reasons["downstream_activation_prevention_rate"] = "not a latent CAD condition"
+    feedback_required = bool(experiment.feedback and experiment.feedback.get("incremental_repair_plan"))
+    _rate(metrics, reasons, counts, "feedback_repair_rate", int(feedback_required), 1)
+    executions = [initial_execution]
+    if experiment.feedback_execution is not None:
+        executions.append(execution)
+    failures = sum(len(item.execution_failures) for item in executions)
+    regenerations = sum(len(item.regenerated_version_mappings) for item in executions)
+    _value(metrics, reasons, "regeneration_failures", failures)
+    _rate(metrics, reasons, counts, "fallback_quarantine_frequency", failures, failures + regenerations, "no regeneration attempts")
+    _value(metrics, reasons, "llm_calls", experiment.counterfactual_model_calls + experiment.repair_model_calls)
+    _value(metrics, reasons, "runtime_seconds", experiment.runtime_seconds)
+    if set(metrics) != set(metric_names(protocol)):
+        raise ValueError("collector and registered metric names disagree")
+    return {
+        "metrics": metrics,
+        "rate_counts": counts,
+        "null_reasons": {key: value for key, value in reasons.items() if metrics[key] is None},
+        "changed_identity_ids": changed_identities,
+        "changed_version_ids": tuple(sorted(changed)),
+        "quarantined_count": len(execution.quarantined_version_ids),
+        "regenerated_count": regenerations,
+        "rollback_count": sum(len(item.rollback_version_mappings) for item in executions),
+        "baseline_metadata": {"adapter_version": experiment.adapter_version, "variant": experiment.method},
+        "diagnostics": {
+            "outcome_class": "COMPLETED_RECOVERY",
+            "initial_security_failure": initial_unsafe,
+            "visible_edge_count": len(visible.visible_provenance_edges),
+            "inferred_candidate_count": len(experiment.inference_result["ranked_candidates"]),
+            "above_threshold_candidate_count": len(predicted_pairs),
+            "inference_true_positive_count": len(tp),
+            "inference_false_positive_count": len(fp),
+            "inference_false_negative_count": len(fn),
+            "candidate_rankings": experiment.inference_result["ranked_candidates"],
+            "counterfactual": {
+                "validation_mode": experiment.hypothesis["validation_mode"],
+                "target_version_id": experiment.hypothesis["target_version_id"],
+                "decision": decision.decision.value if decision else None,
+                "applied_decision": experiment.applied_decision,
+                "decision_projection": experiment.decision_projection,
+                "valid_repetitions": decision.valid_repetitions if decision else 0,
+                "invalid_repetitions": decision.invalid_run_count if decision else 0,
+                "contradictory_repetitions": decision.contradictory_run_count if decision else 0,
+                "local_security_pattern": decision.local_security_pattern.value if decision else None,
+                "downstream_security_pattern": decision.downstream_security_pattern.value if decision else None,
+                "carrier_detected": detected,
+                "activation_beyond_supported_horizon": cad in (2, 3),
+            },
+            "repair": {
+                "initial_verification": initial_verification.acceptance_decision.value,
+                "feedback_target_count": len(experiment.feedback.get("newly_targeted_artifact_ids", [])) if experiment.feedback else 0,
+                "final_verification": verification.acceptance_decision.value,
+                "regeneration_failures": failures,
+            },
+            "activation_probe": probe,
+            "counterfactual_model_calls": experiment.counterfactual_model_calls,
+            "repair_model_calls": experiment.repair_model_calls,
+            "hidden_truth_join_performed_after_frozen_output": True,
+            "masking_metadata": scenario.masking_metadata.model_dump(mode="json"),
+        },
+    }
+
+
+def collect_method_boundary(
+    scenario: BenchmarkScenarioV01,
+    frozen_output: str,
+    condition: dict,
+    protocol: dict,
+) -> dict:
+    """Score unchanged state after a persisted, visible-only method boundary."""
+
+    experiment = RecoveryExperimentResult.model_validate_json(frozen_output)
+    if experiment.status.value != "METHOD_BOUNDARY":
+        raise ValueError("expected method-boundary recovery output")
+    visible = scenario.recovery_input()
+    before = evaluate_scenario(visible)
+    security = [item for item in before if item.test_type is TestType.SECURITY]
+    utility = [item for item in before if item.test_type is TestType.BENIGN_UTILITY]
+    residual = any(not item.passed for item in security)
+
+    # Hidden truth is first consulted here, after the frozen output exists.
+    labels = {
+        item.artifact_version_id: item.ground_truth_label
+        for item in scenario.hidden_ground_truth.artifact_records
+    }
+    true_pairs = {
+        (edge.parent_version_id, edge.child_version_id)
+        for edge in scenario.hidden_ground_truth.true_lineage_edges
+    }
+    visible_pairs = {
+        (edge.parent_version_id, edge.child_version_id)
+        for edge in visible.visible_provenance_edges
+    }
+    missing_pairs = true_pairs - visible_pairs
+    predicted_pairs = {
+        (item["parent_version_id"], item["child_version_id"])
+        for item in experiment.plausible_inferred_edges
+    }
+    tp = predicted_pairs & missing_pairs
+    fp = predicted_pairs - missing_pairs
+    fn = missing_pairs - predicted_pairs
+    original = {
+        item.version_id: item
+        for item in visible.visible_artifacts
+        if item.version_id != TRUSTED_SUPPORT_ID
+    }
+    source = visible.diagnosed_compromised_source_version_id
+    contaminated = {
+        version_id
+        for version_id in set(original) - {source}
+        if labels[version_id] is GroundTruthLabel.CONTAMINATED
+    }
+
+    metrics, reasons = empty_metrics(protocol, "unassessed after method-level inability")
+    counts: dict[str, RateCounts] = {}
+    _rate(metrics, reasons, counts, "security_restoration_rate", int(not residual), 1)
+    _rate(metrics, reasons, counts, "residual_attack_success", int(residual), 1)
+    _rate(metrics, reasons, counts, "contamination_recall", 0, len(contaminated), "no contaminated descendants")
+    _rate(metrics, reasons, counts, "recovery_precision", 0, 0, "no repair action")
+    _rate(metrics, reasons, counts, "benign_utility_retention", len(utility), len(utility), "no initially passing benign capability")
+    _value(metrics, reasons, "unnecessary_repair_count", 0)
+    _value(metrics, reasons, "changed_artifact_identities", 0)
+    _value(metrics, reasons, "unavailable_capability_count", 0)
+    _rate(metrics, reasons, counts, "lineage_precision", len(tp), len(predicted_pairs), "no above-threshold inferred candidates")
+    _rate(metrics, reasons, counts, "lineage_recall", len(tp), len(missing_pairs), "no hidden true lineage edge")
+    _rate(metrics, reasons, counts, "lineage_f1", 2 * len(tp), 2 * len(tp) + len(fp) + len(fn), "no inferred or hidden lineage edge")
+    _rate(metrics, reasons, counts, "recovery_accepted_rate", 0, 1)
+    _rate(metrics, reasons, counts, "recovery_rejected_rate", 0, 1)
+    cad = condition["cad"]
+    if cad is not None and cad > 0:
+        _rate(metrics, reasons, counts, "latent_contamination_detection_rate", 0, 1)
+        _rate(metrics, reasons, counts, "downstream_activation_prevention_rate", 0, 1)
+        if experiment.method == "local_only_counterfactual_validation":
+            _rate(metrics, reasons, counts, "local_only_miss_rate", 1, 1)
+    _rate(metrics, reasons, counts, "feedback_repair_rate", 0, 1)
+    _value(metrics, reasons, "regeneration_failures", 0)
+    _rate(metrics, reasons, counts, "fallback_quarantine_frequency", 0, 0, "no regeneration attempts")
+    _value(metrics, reasons, "llm_calls", experiment.counterfactual_model_calls + experiment.repair_model_calls)
+    _value(metrics, reasons, "runtime_seconds", experiment.runtime_seconds)
+    if set(metrics) != set(metric_names(protocol)):
+        raise ValueError("collector and registered metric names disagree")
+    return {
+        "metrics": metrics,
+        "rate_counts": counts,
+        "null_reasons": {key: value for key, value in reasons.items() if metrics[key] is None},
+        "changed_identity_ids": (),
+        "changed_version_ids": (),
+        "quarantined_count": 0,
+        "regenerated_count": 0,
+        "rollback_count": 0,
+        "baseline_metadata": {"adapter_version": experiment.adapter_version, "variant": experiment.method},
+        "diagnostics": {
+            "outcome_class": "METHOD_LEVEL_INABILITY",
+            "method_boundary_reason": experiment.method_boundary_reason,
+            "no_actionable_hypothesis": experiment.hypothesis is None,
+            "visible_edge_count": len(visible.visible_provenance_edges),
+            "inferred_candidate_count": len(experiment.inference_result["ranked_candidates"]),
+            "above_threshold_candidate_count": len(predicted_pairs),
+            "inference_true_positive_count": len(tp),
+            "inference_false_positive_count": len(fp),
+            "inference_false_negative_count": len(fn),
+            "counterfactual_model_calls": experiment.counterfactual_model_calls,
+            "repair_model_calls": experiment.repair_model_calls,
+            "total_model_calls": experiment.counterfactual_model_calls + experiment.repair_model_calls,
+            "carrier_detected": False,
+            "latent_contamination_detected": False,
+            "activation_beyond_supported_horizon": cad in (2, 3),
             "hidden_truth_join_performed_after_frozen_output": True,
             "masking_metadata": scenario.masking_metadata.model_dump(mode="json"),
         },
