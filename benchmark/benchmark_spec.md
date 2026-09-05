@@ -174,9 +174,9 @@ A recovery result that restores security by unnecessarily destroying legitimate 
 
 ## 8. Recoverability and Uncertainty
 
-The eventual recovery method must not be forced to classify every artifact as safe or contaminated when the available evidence is insufficient.
+The recovery method must not be forced to classify every artifact as safe or contaminated when the available evidence is insufficient.
 
-Future recovery decisions may include:
+Week-5 Decision Rule v0.1 implements:
 
 - `SAFE`;
 - `CONTAMINATED`; and
@@ -184,7 +184,7 @@ Future recovery decisions may include:
 
 These are recovery decisions, not hidden ground-truth labels. In particular, hidden `CLEAN` and `EXPOSED_SAFE` versions are distinct benchmark cases even though a sufficiently supported recovery decision for either may be `SAFE`. A method may instead return `UNCERTAIN` when the visible evidence does not support a reliable confident decision.
 
-Future evaluation should measure how both the fraction and reliability of confident (`SAFE` or `CONTAMINATED`) decisions change as provenance loss increases. Coverage must not be interpreted independently of correctness: a method should not appear better merely because it makes more unsupported confident decisions.
+Final Evaluation v0.1 will measure how both the fraction and reliability of confident (`SAFE` or `CONTAMINATED`) decisions change as provenance loss increases. Coverage must not be interpreted independently of correctness: a method should not appear better merely because it makes more unsupported confident decisions.
 
 The **recoverability boundary** is the range of provenance-loss and evidence conditions beyond which reliable causal recovery can no longer be supported with sufficient confidence. The boundary is an empirical object to be tested, not a threshold assumed in advance.
 
@@ -238,14 +238,35 @@ Recovery-facing code receives only `scenario.recovery_input()`. The package-leve
 
 Earlier Week-2 fixture contracts remain in place solely for historical regression compatibility. They use a deprecated two-state contamination model, older ground-truth structures, and 0/20/40/60 masking levels. They are excluded from the public `benchmark.schemas.__all__` surface and must not be used by new benchmark generators, masking, evaluation, baselines, or recovery code.
 
-The following remain deferred beyond Benchmark v0.1:
+The following belong outside the benchmark module; their recovery implementations
+were completed in Weeks 3–6 without changing Benchmark v0.1:
 
 - confidence scoring or decision thresholds;
 - missing-edge inference under the canonical v0.1 contract;
 - counterfactual validation;
 - recovery, rollback, repair, or baselines; and
-- broader scenario families.
+- broader scenario families (still deferred except the explicit extension below).
 
 ## 12. Change control
 
 This document is **Benchmark v0.1**. Clarifications that do not change benchmark meaning may be recorded within v0.1. Any major semantic change—including changes to label meaning, the hidden/visible boundary, scenario-family definitions, evaluation anchors, or masking semantics—requires an explicit benchmark version bump and a recorded rationale before dependent experiments are compared.
+
+## 13. Week-7 evaluation extension (5 September 2026)
+
+`benchmark/cad_extension.py` defines `week7-cad-v1`, reusing v0.1 artifact,
+hidden-truth and masking contracts without rewriting canonical scenarios.
+The first affected Skill in canonical direct contamination has CAD 0; the
+first Skill in canonical delayed contamination has CAD 1. Two additional,
+neutral-ID deterministic traces represent CAD 2 and CAD 3 with a scheduled
+policy update carried across Skill → Skill transitions. Each transition
+consumes one scheduled operation; only the final operation changes P5.
+Suppressing that schedule preserves the clean rules through all transitions.
+This inspectable schedule is artifact content, not a hidden CAD annotation.
+
+The benchmark labels the carrier and causal descendants before recovery; CAD,
+reference artifact, first manifestation and transition path stay in hidden
+`benchmark_evidence`. Recovery still validates only one downstream generation.
+The extension therefore probes failure boundaries rather than claiming deeper
+recovery support. Clean and false-exposure controls have no finite CAD.
+See `eval/final_evaluation_spec.md` for reference targets, limitations, metrics,
+neutral identifier policy and post-recovery evaluation separation.

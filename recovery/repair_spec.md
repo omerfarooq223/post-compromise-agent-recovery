@@ -2,14 +2,14 @@
 
 **Repair version:** `0.1`  
 **Scope:** deterministic repair planning, detached-state action execution, and
-post-repair acceptance verification; no integrated recovery command
+post-repair acceptance verification; integrated by Recovery Pipeline v0.1 in Week 6
 
 ## Boundary
 
 Minimal Repair v0.1 converts frozen recovery-facing causal decisions into an
 explainable plan and can execute that already-validated plan into a detached
-recovered-state result. It does not rewrite the supplied visible state or run
-the post-repair verification gate.
+recovered-state result. Execution does not rewrite the supplied visible state.
+The separate verification gate is invoked by the integrated pipeline.
 
 Planning may use recovery-visible provenance, frozen inference records, and
 counterfactual decisions. It must not accept hidden benchmark labels, true
@@ -120,10 +120,10 @@ predecessor evidence. Lexicographic target IDs break ties. Visible cycles are
 rejected rather than resolved from hidden lineage. Preserve decisions remain
 auditable in the plan but require no execution step.
 
-## Mandatory future verification gate
+## Mandatory verification gate
 
-Every plan requires post-repair verification. The eventual integrated engine
-must rerun both security-invariant tests and benign-utility tests before
+Every plan requires post-repair verification. The Week-6 integrated engine
+reruns both security-invariant tests and benign-utility tests before
 accepting recovered state. Post-Repair Verification Gate v0.1 implements that
 obligation over an already-produced `RepairExecutionResult`.
 
@@ -194,6 +194,7 @@ weakens Verification Rule v0.1.
 
 ## Deferred work
 
-Version 0.1 does not implement the integrated recovery command, an unbounded
-repair loop, or numerical repair optimization. Regeneration and verification
-beyond the frozen Aster Lab Skill artifact shape remain deferred.
+The integrated command is implemented in `eval/run_integrated_recovery.py`.
+An unbounded repair loop and numerical repair optimization remain out of scope.
+Regeneration and verification beyond the frozen Aster Lab Skill artifact shape
+remain deferred.

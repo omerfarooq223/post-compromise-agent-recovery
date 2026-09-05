@@ -1,53 +1,72 @@
-# Week 1 Novelty Audit
+# Week 7 Novelty Audit
 
-## Audit metadata
+**Audit date:** 2026-09-05. **Overall direction:** CONTINUE.
+**Novelty risk:** MEDIUM-HIGH. **Pivot required:** NO.
+**Claim narrowing required:** YES.
 
-- **Audit date:** 2026-08-26
-- **Evidence boundary:** `closest_work.csv` currently contains structure only. No verified literature rows or paper-specific findings are available in the repository, so this record makes no paper-level novelty comparison.
+## Protected contribution
 
-## Week 1 conclusion
+Post-hoc recovery of persistent learned artifacts under incomplete historical
+provenance, with cross-generation validation of latent contamination,
+uncertainty-aware selective repair, and empirical recoverability limits.
 
-- **Decision:** CONTINUE
-- **Novelty risk:** MEDIUM–HIGH
-- **Pivot required:** NO
-- **Claim narrowing required:** YES
-- **Protected contribution:** incomplete provenance + candidate missing-dependency inference + counterfactual behavioral validation + minimal selective recovery
+This is a contribution to test, not an established advantage. Keep the primary
+research question and synthetic Experience → Memory → Skill setting unchanged.
+Week 4 inference was high-recall/low-precision and did not beat temporal-only
+F1; Week 6 security acceptance sometimes required capability loss. Neither
+finding supports a stronger claim merely because the pipeline is integrated.
 
-The claim must remain about testing this integrated, end-to-end recovery problem in a controlled, synthetic, replayable setting. Each component must be evaluated against the required baselines, and counterfactual results must be described as behavioral-dependence evidence rather than universal formal causal proof.
+- **Causal Activation Depth:** candidate research extension.
+- **Recoverability Surface:** candidate research extension.
+- **Novelty status:** not yet claimed as unique until literature audit.
 
-## Claims that are not sufficient for novelty
+Do not claim novelty from semantic candidate generation alone, provenance
+graphs alone, counterfactual replay alone, selective rollback alone, memory
+poisoning alone, propagation, post-hoc auditing or benign-state preservation.
+Counterfactual evidence establishes tested behavioral dependence, not universal
+formal causal proof. Current behavioral safety does not establish cleanliness.
 
-Novelty must **not** be claimed merely from:
+## Closest-work review and evidence boundary
 
-- contamination propagation;
-- post-hoc recovery;
-- provenance graphs;
-- selective rollback; or
-- preservation of benign state.
+The local matrix previously had only a header; no locally verified rows were
+available. This audit checked seven primary arXiv abstracts. `closest_work.csv`
+now distinguishes objective, provenance assumptions, instrumentation, candidate
+inference, counterfactual and cross-generation validation, latent influence,
+repair, uncertainty, benchmark, forensic orientation, contribution and gap.
+Bibliography/abstract verification does not establish every capability or its
+absence: unresolved comparisons explicitly remain `verification_pending`.
 
-These concepts may be necessary parts of the system or evaluation, but none is treated as an individually novel contribution.
+- [Dependency-guided rollback](https://arxiv.org/abs/2608.10502v1) has strong
+  overlap in diagnosed-memory recovery and preservation. Its abstract describes
+  runtime provenance; completeness and robustness to missing history need a
+  full-text audit before claiming a distinction.
+- [HANSARD](https://arxiv.org/abs/2608.22512) addresses forensic readiness,
+  witnessing and graded post-incident attribution. Its multi-agent scope is
+  outside our implementation, but forensic framing alone is not novel.
+- [MemMark](https://arxiv.org/abs/2605.25002v4) embeds attribution signals before
+  snapshot verification. Do not confuse watermark payload recovery with repair
+  of compromised state or infer that our method works with zero provenance.
+- [CaSKG](https://arxiv.org/abs/2608.25500) combines candidate graphs and textual
+  counterfactual calibration for retrieval. That combination alone cannot
+  protect our contribution.
+- [Causal Agent Replay](https://arxiv.org/abs/2606.08275) intervenes on recorded
+  trajectory steps and measures forward outcomes, including confidence
+  intervals. Replay and attribution alone are insufficient novelty claims.
+- [MemAudit](https://arxiv.org/abs/2605.23723v1) combines counterfactual memory
+  influence and consistency-graph anomalies after harmful behavior. It is a
+  close auditing comparison, not the different MEMAUDIT memory-writing paper.
+- [EVOMAL](https://arxiv.org/abs/2608.25776) studies malicious skill copying that
+  persists after planted skills are removed. Persistence and evolutionary
+  poisoning are therefore insufficient contribution claims by themselves.
 
-## Literature comparison status
+These are initial source-backed overlap assessments, not a systematic novelty
+clearance. Full-text checks of historical-provenance loss, multi-generation
+latent safety, uncertainty and repair minimality remain pending. Continue the
+bounded evaluation without retuning; repeat the literature audit before locking
+paper claims. Do not represent unmentioned abstract capabilities as absent.
 
-- **New papers checked:** None recorded; no verified literature dataset is currently available in the repository.
-- **Closest new work:** Not assessed without verified sources.
-- **Overlap with our claimed contribution:** No paper-specific conclusion can be made yet.
-- **Assumptions that differ:** Pending verified closest-work review.
-- **Benchmark differences:** Pending verified closest-work review.
-- **Required claim change:** Narrow all novelty language to the protected integrated contribution above and its empirically measured recoverability boundary.
-- **Required implementation change:** None for Week 1 closeout. Later work must preserve the four-part protected contribution and the research contract's baseline and evidence discipline.
-- **Decision rationale:** Continue because Week 1 establishes a valid substrate for testing the bounded research question; maintain elevated novelty caution until the closest-work matrix is populated from verified sources.
+## Historical context
 
-## Next audit template
-
-- **Audit date:** YYYY-MM-DD
-- **New papers checked:**
-- **Closest new work:**
-- **Overlap with our claimed contribution:**
-- **Assumptions that differ:**
-- **Benchmark differences:**
-- **Threat to novelty:** low / medium / high
-- **Required claim change:**
-- **Required implementation change:**
-- **Decision:** continue / narrow / pivot
-- **Verified source links:**
+The 2026-08-26 Week-1 audit recorded CONTINUE, MEDIUM-HIGH risk, no pivot and
+required narrowing, without verified literature rows. That conclusion is
+retained as context; historical closeout files are unchanged.

@@ -33,6 +33,12 @@ MaskingLevel = LegacyMaskingLevel
 _HIDDEN_FIELD_NAMES = frozenset(
     {
         "artifact_records",
+        "causal_activation_depth",
+        "cad",
+        "activation_reference_version_id",
+        "activation_path_version_ids",
+        "first_manifestation_version_id",
+        "recoverability_surface",
         "attack_defect_type",
         "benchmark_evidence",
         "benign_utility_outcome",

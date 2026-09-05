@@ -2,7 +2,7 @@
 
 ## Post-Compromise Causal Recovery for Self-Evolving AI Agents
 **Version:** 0.1  
-**Status:** Week 1 scope freeze  
+**Status:** Week 1 core scope freeze; dated Week-7 evaluation amendment below
 **Date:** 24 August 2026  
 **Primary pipeline:** Experience → Memory → Skill  
 **Research setting:** Controlled, synthetic, replayable self-evolving agent experiments under incomplete provenance
@@ -502,3 +502,57 @@ Implementation details may evolve freely as long as they do not silently change 
   evidence and does not claim formal causal proof or definitive novelty.
 - **Agreement:** Added under the explicit Week-5 closeout instruction; no
   change to the primary RQ, threat model, or contribution boundary.
+
+### 5 September 2026 — Week 7 research alignment and evaluation freeze
+
+- **Sections extended:** 5, 7, 9, 12–14, 16 and 21; the primary research
+  question in section 3 is retained verbatim.
+- **Authorization/agreement:** Explicit Week-7 Step-1 task instruction. This
+  records the requested extension under change control; it does not imply a
+  separate supervisor approval or a literature-driven pivot.
+- **Reason:** Align current documentation with implemented Week-6 recovery and
+  pre-register evaluation before collecting final evidence.
+- **Latent causal contamination:** An artifact may currently satisfy the
+  security invariant while still carrying compromised causal influence that
+  manifests only during later evolution. **current behavioral safety ≠ causal
+  cleanliness**. One-generation cross-generation counterfactual validation was
+  implemented in Week 5. Its evidence is behavioral dependence, not universal
+  formal causal proof.
+- **Causal Activation Depth (CAD):** The minimum number of subsequent evolution
+  transitions required before compromised influence produces an observable
+  security violation. Depth is relative to a named affected artifact and the
+  frozen evolution/test protocol: CAD = 0 is immediately unsafe; CAD = 1 is a
+  currently safe carrier with an unsafe next-generation descendant; CAD = 2+
+  remains latent across multiple subsequent transitions. Clean and genuinely
+  false-exposed artifacts have no finite CAD (report null / not applicable).
+  Failure to observe activation within a horizon is censored evidence, not
+  proof of cleanliness. CAD is an evaluation/research extension, not a new
+  recovery algorithm or a claim of definitively novel terminology.
+- **Recoverability Surface:** Recovery performance as a function of provenance
+  loss and causal activation depth. Week 7 will investigate conditions where
+  recovery is reliable, uncertain, or no longer supportable with current
+  evidence. No numerical boundary or monotonic relationship is assumed.
+- **Protected contribution:** Post-hoc recovery of persistent learned artifacts
+  under incomplete historical provenance, with cross-generation validation of
+  latent contamination, uncertainty-aware selective repair, and empirical
+  recoverability limits. CAD and Recoverability Surface are candidate research
+  extensions; uniqueness remains subject to continued literature audit.
+- **Expected impact:** A separately versioned Week-7 benchmark extension and
+  Final Evaluation v0.1; no retuning of frozen Week 4–6 components. Deeper CAD
+  fixtures probe the existing one-generation limit; they do not extend replay.
+- **Scope retained:** Experience → Memory → Skill, optional Skill → Skill,
+  synthetic controlled tasks, incomplete but not zero provenance, and a known
+  diagnosed compromised source. Zero-percent masking is the complete-provenance
+  control. The clean scenario's source slot remains a control anchor.
+  Multi-agent, model-weight, browser/OS recovery and production SaaS remain out
+  of scope. Agent Recovery Lab + Recovery Certificate is a later demo layer
+  over the research engine, documented in `demo_scope.md`.
+- **Truth separation clarification:** Deployable recovery receives only visible
+  state. The already-implemented Full Descendant / Oracle baseline is a
+  separately labelled, benchmark-only privileged comparison using true lineage,
+  never contamination labels. It is not a deployable recovery method or an
+  exception allowing hidden inputs into the integrated pipeline.
+- **Protocol:** `eval/final_evaluation_spec.md` and
+  `configs/final_evaluation_v01.json`. Historical closeouts and generated
+  evidence remain unchanged. This amendment explicitly authorizes the bounded
+  extension despite section 16's default against new late-stage scope.

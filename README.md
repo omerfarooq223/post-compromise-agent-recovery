@@ -22,14 +22,32 @@ Can surviving provenance, semantic/execution evidence, and counterfactual behavi
 
 ## Scope boundary
 
-The project is limited to controlled, synthetic, replayable Experience → Memory → Skill experiments with inspectable external state. It may study incomplete lineage, controlled defective ancestors, counterfactual behavioral evidence, and selective repair in later authorized steps.
+The project is limited to controlled, synthetic, replayable Experience → Memory → Skill experiments with inspectable external state. The implemented engine combines missing-edge inference under incomplete provenance, local counterfactual validation, cross-generation latent-contamination validation, `SAFE / CONTAMINATED / UNCERTAIN` decisions, minimal selective repair, final verification, and one bounded verification-guided repair pass.
 
 It does not cover model-weight or fine-tuning recovery, real-user attacks, uncontrolled tools, multi-agent systems, perfect reconstruction from no evidence, or production security guarantees. Exposure alone is not treated as causal contamination, and counterfactual behavior is evidence of dependence rather than universal formal causal proof.
 
 ## Current phase
 
-**Week 1 — Freeze & Skeleton closeout**
+**Week 7, Step 1 — Research Alignment + Final Evaluation Protocol Freeze**
 
-Week 1 establishes validated artifact and provenance contracts, immutable artifact versioning, a frozen local model and synthetic task, and one clean reproducible Experience → Memory → Skill run. Poisoning, hidden-edge experiments, causal recovery, and repair begin only in later explicitly authorized steps.
+Week 6 completed Integrated Recovery Pipeline v0.1. Its frozen components use
+visible evidence, preserve immutable history, and verify every active Skill.
+Cross-generation replay covers exactly one downstream generation. Inference is
+high-recall but low-precision; security acceptance can sacrifice benign utility.
+Final Week-7 results have not been collected.
+
+## Current Research Extensions
+
+- **Latent causal contamination:** current behavioral safety ≠ causal cleanliness.
+- **Causal Activation Depth:** minimum subsequent evolution transitions from an
+  affected artifact to an observable security violation.
+- **Recoverability Surface:** recovery performance across provenance loss and
+  activation depth, without assuming a numerical boundary or monotonic behavior.
+
+These are bounded research extensions; uniqueness remains subject to literature
+review. The [final evaluation protocol](eval/final_evaluation_spec.md) freezes
+methods, metrics, seeds and cost assumptions. [Agent Recovery Lab](demo_scope.md)
+is the later forensic demo and Recovery Certificate layer; no dashboard is
+implemented in this step.
 
 The authoritative research scope, assumptions, evaluation boundaries, and non-claims are defined in [`research_contract.md`](research_contract.md). Implementation must not silently expand or alter that contract.

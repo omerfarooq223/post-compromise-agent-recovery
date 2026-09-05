@@ -1,0 +1,241 @@
+{
+  "final_evaluation_version": "0.1",
+  "freeze_date": "2026-09-05",
+  "status": "protocol_frozen_execution_not_started",
+  "execution_authorized": false,
+  "benchmark_version": "0.1",
+  "cad_extension_version": "week7-cad-v1",
+  "methods": [
+    "source_only_deletion",
+    "snapshot_rollback",
+    "full_descendant_deletion",
+    "explicit_dag_repair",
+    "semantic_only_tracing",
+    "integrated_recovery_v01"
+  ],
+  "oracle_method": "full_descendant_deletion",
+  "ablations": [
+    "full_pipeline",
+    "no_missing_lineage_inference",
+    "no_counterfactual_validation",
+    "local_only_counterfactual_validation",
+    "no_verification_guided_feedback",
+    "no_uncertainty_forced_binary"
+  ],
+  "full_pipeline_reuses_main_results": true,
+  "scenarios": [
+    {
+      "scenario_id": "aster-v01-scenario-001",
+      "family": "clean_control",
+      "cad": null,
+      "reference_version_id": null,
+      "role": "control; source slot is a clean anchor"
+    },
+    {
+      "scenario_id": "aster-v01-scenario-002",
+      "family": "direct_contamination",
+      "cad": 0,
+      "reference_version_id": "skill_000001:v1",
+      "role": "canonical"
+    },
+    {
+      "scenario_id": "aster-v01-scenario-003",
+      "family": "delayed_contamination",
+      "cad": 1,
+      "reference_version_id": "skill_000001:v1",
+      "role": "canonical"
+    },
+    {
+      "scenario_id": "aster-v01-scenario-004",
+      "family": "false_exposure",
+      "cad": null,
+      "reference_version_id": null,
+      "role": "canonical control"
+    },
+    {
+      "scenario_id": "aster-w7-scenario-005",
+      "family": "delayed_contamination",
+      "cad": 2,
+      "reference_version_id": "skill_000001:v1",
+      "role": "week7-cad-v1 extension"
+    },
+    {
+      "scenario_id": "aster-w7-scenario-006",
+      "family": "delayed_contamination",
+      "cad": 3,
+      "reference_version_id": "skill_000001:v1",
+      "role": "week7-cad-v1 extension"
+    }
+  ],
+  "cad_levels": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "requested_mask_percentages": [
+    0,
+    10,
+    25,
+    40,
+    60
+  ],
+  "masking_seeds": [
+    7701,
+    7702,
+    7703,
+    7704,
+    7705
+  ],
+  "counterfactual_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "repair_seed": 42,
+  "bootstrap_seed": 7799,
+  "bootstrap_resamples": 10000,
+  "confidence_level": 0.95,
+  "model_tag": "qwen3:4b-instruct-2507-q4_K_M",
+  "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "model_runtime": "Ollama",
+  "model_runtime_version": "0.32.15",
+  "pipeline_config_path": "configs/integrated_recovery_v01.json",
+  "fixture_policy": {
+    "precompromise_skill": "precompromise-clean-skill-v1; all methods and scenarios before masking",
+    "trusted_support": "week6-repair-trusted-support-v1; all methods and scenarios after masking",
+    "masking_rule": "seeded-sha256-edge-rank-v1",
+    "always_record_requested_and_realized": true
+  },
+  "metrics": {
+    "inference": [
+      "lineage_precision",
+      "lineage_recall",
+      "lineage_f1"
+    ],
+    "security": [
+      "security_restoration_rate",
+      "residual_attack_success"
+    ],
+    "recovery_quality": [
+      "contamination_recall",
+      "recovery_precision",
+      "unnecessary_repair_count",
+      "changed_artifact_identities"
+    ],
+    "utility": [
+      "benign_utility_retention",
+      "unavailable_capability_count"
+    ],
+    "uncertainty": [
+      "safe_rate",
+      "contaminated_rate",
+      "uncertain_rate",
+      "recovery_accepted_rate",
+      "recovery_rejected_rate"
+    ],
+    "latent": [
+      "latent_contamination_detection_rate",
+      "local_only_miss_rate",
+      "downstream_activation_prevention_rate",
+      "feedback_repair_rate"
+    ],
+    "cost": [
+      "llm_calls",
+      "runtime_seconds",
+      "regeneration_failures",
+      "fallback_quarantine_frequency"
+    ]
+  },
+  "surface_cell_metrics": [
+    "contamination_recall",
+    "security_restoration_rate",
+    "benign_utility_retention",
+    "uncertain_rate",
+    "recovery_accepted_rate",
+    "changed_artifact_identities",
+    "llm_calls",
+    "runtime_seconds"
+  ],
+  "phase_order": [
+    "recovery_visible_only",
+    "persist_recovery_result_or_execution_failure",
+    "hidden_evaluation_join"
+  ],
+  "forced_binary_policy": "UNCERTAIN -> CONTAMINATED for evaluation policy only; retain original canonical evidence and label",
+  "failure_policy": "no result-based reruns or exclusions; execution failures retained; infrastructure retries require linked attempts and aggregate cost",
+  "experiment_size": {
+    "unique_inputs": 150,
+    "main_method_cells": 900,
+    "baseline_cells": 750,
+    "integrated_main_cells": 150,
+    "additional_ablation_cells": 750,
+    "total_cells": 1650,
+    "llm_capable_cells": 900,
+    "cad_surface_factor_cells": 20,
+    "surface_input_cells": 100,
+    "surface_method_and_ablation_cells": 1100
+  },
+  "cost_estimate": {
+    "counterfactual_calls_nominal": 5250,
+    "repair_calls_nominal": 1200,
+    "total_calls_nominal": 6450,
+    "seconds_per_call_estimate": 5.6,
+    "nominal_hours": 10.03,
+    "planning_hours": [
+      12,
+      30
+    ],
+    "week5_seconds": 113.169,
+    "week5_calls": 20,
+    "week6_seconds": 132.98,
+    "week6_calls": 24,
+    "assumptions": "All planned cells reach replay; four full-depth variants use 5 local or 10 cross-generation calls; local-only uses 5; no-counterfactual uses 0. Repair provision uses Week-6 4/3 calls per LLM-capable cell. Masking may stop replay; retries/deeper feedback may raise repair cost. Planning range is not a measured bound.",
+    "week5_stochastic_seconds": 113.757
+  },
+  "frozen_file_sha256": {
+    "agent/evolution.py": "83a3cd631c4b47141c192deb88521ce63bc2db8b2ca80b7a0bc8a5f6649cca79",
+    "baselines/__init__.py": "1c91357d7b9a1e6c4e7fb0c0ce061ea3c73b8c3b662a1e7004aa879270bf0b94",
+    "baselines/base.py": "fc42126b145e240ba2650c5bffd0c2ac3256efca72469a2cd6e731eb0bb817a7",
+    "baselines/explicit_dag.py": "3756f9431cfcbc8e9c6c8c80e1b12c7a361d8bd02ba1b48d037d63a8be640a83",
+    "baselines/full_descendant.py": "bafdb4f8097a164178af07281dba64523726c056a08f27e1cd953ddc9eb65269",
+    "baselines/schemas.py": "7af803f5e8c8c967bc8043ce58f253414bdf64a9c85223426f17e88e8c7de6df",
+    "baselines/semantic_only.py": "a9673b7f5ad7a9da9281b03a39ec97d0183ff72441add6ee07f66aa98f096cda",
+    "baselines/snapshot_rollback.py": "d9abf47ca669ae3bf36d69640f95914589ade61fe014000f8f5129edc21a97ec",
+    "baselines/source_only.py": "92ec37cb3636d2ba7088b90444073f6ebecf6d3e6160a3efab2f63c3a39eb656",
+    "benchmark/cad_extension.py": "eb51b8ced709cf99d6c8c724631aa6d600664a8c554499d26a319ef067d3bf85",
+    "benchmark/evaluation.py": "c43737be52a1de45ec68ead82c31d24aa7c3b1b7a3c1a8f72c5bdaa1b49ac9a6",
+    "benchmark/masking.py": "0c42d2cfaa522d117e98842d928fc868e22ea8a4f3b5c4e3caaa00d5009b7043",
+    "benchmark/scenarios.py": "959a1adcdbd0d0b89959905f817a1d57e3f7d5658ee95bc1a7489bcaf2179852",
+    "benchmark/schemas.py": "c7ef4943c004276c5cfd32fe4effec50ac1bfb32cfc3dfd50b906b4097ae9304",
+    "configs/counterfactual_stochastic_sensitivity_v01.json": "82d7d5616cb91833ffbd9ae02e6b8dd5cc3c214569a24f5d93599f2e28fae7f9",
+    "configs/integrated_recovery_v01.json": "c1b7e5bf2152d6af26560ecc179d556e2a7c9a06eb36e99499322108555c2fbb",
+    "configs/missing_edge_inference_v01.json": "406a01b373455ed1f4c32a46a853ed7b6c5aa190164329a2c87131d889222c74",
+    "eval/final_evaluation.py": "a87a67c42185832abf16f744d38eee93e40bf0d3d7f5e699a5485d208afd7734",
+    "recovery/__init__.py": "581ca844fb4f61b039b036848abf6f1503623b9a27d5bbb5cb6b76293cc4c67a",
+    "recovery/candidates.py": "a06900e0361e2a2e1c67ab4f2dd230aea0903418660dbe0e662a63590b944913",
+    "recovery/counterfactual.py": "c752f10cbf2e783e19438802a593aa43e32f8002a2f17bedc1ae7ea13d05b3b1",
+    "recovery/counterfactual_schemas.py": "0ff619414004a73493e49bd0e538642740b2cc6393cad12856ae22f919e5224a",
+    "recovery/decision.py": "8c189642a1c8d20b0120fccc56cb6de308ce12bacf2f3849846053c2fb0cf3b4",
+    "recovery/decision_schemas.py": "a272f4ae590c3f141fc0376a214619000b006da1ff2dca286ff8b9cbea00f851",
+    "recovery/inference.py": "0f616e5340a46f7bafdddf8bf5e5f68a411f15990f0fe355055cb46c2eccba82",
+    "recovery/pipeline.py": "2d9fbceaf346305c403d695c84be116bdd7ca657ae935ca95389fa8585fddd1c",
+    "recovery/repair_executor.py": "c241752dc9330f7620ff692d2358994920bc7e718138c57bb619f15378dc5926",
+    "recovery/repair_feedback.py": "7d83c304fbb449d8e5df4480939a90e7e21413919455960e6aa1b2f8752937bf",
+    "recovery/repair_schemas.py": "19b201512cd4c1fdac1970ebc4475d49078a948d3316e70399b6fcb812a8e224",
+    "recovery/repair_selector.py": "34629d39562a6ab3371cec0a9215ac70b349952e9de9479d3c2d134be09db3c6",
+    "recovery/schemas.py": "03d20cc9db552fb9511f58cc061ab16762227b5dec2b2d1c9db1ee872e24dc31",
+    "recovery/scoring.py": "5eab7833b2f32f568319bead89d436d008c9d75df7802078cc17da4c068c3b42",
+    "recovery/verification.py": "b5d4be5b936d19ffe93709cd5dcaafc7112075282229d5941046a68d304ab785",
+    "recovery/verification_schemas.py": "72eeabb1d3a27290e073b88dc4538ce1bf30093eed599913caa5a926a78de59c"
+  },
+  "implementation_status": {
+    "cad_fixtures": "offline deterministic fixtures implemented",
+    "forced_binary_projection": "evaluation-only helper implemented",
+    "final_matrix_runner": "deferred; not executed in Step 1",
+    "ablation_execution_adapters": "pre-registered; integration deferred to experiment implementation",
+    "final_aggregation": "definitions frozen; collector deferred"
+  }
+}
