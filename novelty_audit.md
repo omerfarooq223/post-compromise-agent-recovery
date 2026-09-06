@@ -1,83 +1,74 @@
-# Week 7 Novelty Audit
+# Week 8 final full-text novelty audit and claim freeze
 
-**Audit date:** 2026-09-05. **Overall direction:** CONTINUE.
-**Novelty risk:** MEDIUM-HIGH. **Pivot required:** NO.
-**Claim narrowing required:** YES.
+**Audit date:** 2026-09-06. **Search cutoff:** material published/revised through this date.
+**Novelty risk:** HIGH. **Material pivot required:** NO under the narrowed claims below.
+**AGENTS.md:** UNCHANGED. **research_contract.md:** UNCHANGED.
 
-## Week 7 empirical evidence update (2026-09-06)
+## Executive decision
 
-The completed frozen evaluation now supplies controlled evidence for four empirical contribution components. Integrated Recovery v0.1 was evaluated with five deterministic baselines, five registered ablations, five requested provenance-loss levels, and CAD 0–3. A separate 750-cell non-LLM baseline reproduction matched 99 tracked aggregate checks; the canonical proposed matrix contains 900 terminal rows with zero recorded leakage violations.
+**NOVELTY DECISION: PROCEED WITH NARROWED CLAIMS**
 
-- **Incomplete-provenance recovery:** supported within the synthetic benchmark. Integrated Recovery retained 0.80 current-security restoration at requested 60% loss, although actionability fell to 0.533 and uncertainty/unassessed outcomes rose to 0.767.
-- **Security/utility selective-repair trade-off:** supported descriptively. Integrated Recovery reached 0.9067 current security and 0.7647 utility, compared with 1.0 security but 0.3806/0.3806/0.1667 utility for Snapshot/privileged Oracle/Semantic-only. This does not establish universal or statistical superiority.
-- **Latent CAD-1 validation:** supported within the registered one-generation horizon. Integrated Recovery detected 0.56 of CAD-1 carriers and prevented 0.88 of registered CAD-1 activations.
-- **Recoverability boundary across provenance loss × CAD:** supported descriptively. The complete 20-group surface exposes both evidence-limited high-loss cells and a horizon limit: CAD-2/3 carrier detection is 0 despite some high current-security outcomes.
+Proceed as a bounded experimental study of incomplete-provenance recovery and its one-generation validation horizon. Do not claim the first end-to-end missing-lineage/counterfactual/selective-repair system. A newly verified public capstone project, AEGIS-Care, overlaps most of that integration. The remaining distinction is our evaluated locally-safe carrier protocol and its measured limitations in the specific synthetic evolution benchmark, not universal algorithmic novelty.
 
-These results establish empirical evidence for the bounded integrated-recovery problem, not uniqueness of its components. The novelty risk remains **MEDIUM-HIGH**, and the CAD terminology/concept remains **unproven as unique** pending the final Week-8 full-text literature audit. No new literature search was performed in this engineering closeout.
+The decision applies to the inspected versions and does not certify exhaustive literature coverage, publication acceptance, or priority. The exact pivot conjunction was not demonstrated by a single audited comparator: in particular, recursive local attribution and propagation-hop sweeps do not establish the same currently-safe carrier/downstream counterfactual protocol. Narrowing is sufficient for a descriptive paper; no new experiment is required before writing it.
 
-## Protected contribution
+## Deliverables and coverage
 
-Post-hoc recovery of persistent learned artifacts under incomplete historical
-provenance, with cross-generation validation of latent contamination,
-uncertainty-aware selective repair, and empirical recoverability limits.
+- [Closest-work matrix](closest_work.csv): 18 rows, retaining all eight previous titles; 17 external entries plus our work.
+- [Capability comparison](paper/novelty_comparison.md): source-linked matrix and dedicated Rollback/AEGIS assessments.
+- [Claim registry](paper/claim_registry.md): eight classifications, exact empirical facts, prohibited claims and proposed contribution wording.
+- [Evidence manifest](paper/literature_audit_manifest.csv): versions, access dates, verification depths and checked sections.
+- [Evidence notes](paper/literature_audit_notes.md): plan, queries, source ledger, contradictions, gaps and stopping rationale.
 
-This is a contribution to test, not an established advantage. Keep the primary
-research question and synthetic Experience → Memory → Skill setting unchanged.
-Week 4 inference was high-recall/low-precision and did not beat temporal-only
-F1; Week 6 security acceptance sometimes required capability loss. Neither
-finding supports a stronger claim merely because the pipeline is integrated.
+Relevant method/details checked in **16 research papers plus the AEGIS proposal/source**: Dependency-Guided Rollback Repair, HANSARD, MemMark v4, CaSKG, Causal Agent Replay, MemAudit, EvoMal, PoisonedEvolution v2, Zombie Agents v2, MemoRepair, MemSecBench, REVISE, Liu et al.'s multi-agent propagation/repair preprint, Depth-Dependent Indirect Prompt Injection, Plant/Persist/Trigger, and Hidden in Memory. Verification refers to the recorded sections, not external code replication.
 
-- **Causal Activation Depth:** candidate research extension.
-- **Recoverability Surface:** candidate research extension.
-- **Novelty status:** not yet claimed as unique until literature audit.
+Searches covered arXiv, primary full texts, OpenReview/workshop sources, and Scholar/Semantic Scholar-targeted web queries. The latter did not yield a useful independently searchable corpus; comprehensive Scholar coverage is not claimed. Search families included recovery after poisoning, source rollback, missing lineage, persistent-state repair, counterfactual attribution, evolutionary contamination, dormancy, activation delay and propagation horizons. Exact queries and access limitations are in the notes. Newest closely relevant primary paper located: REVISE, September 1, 2026. Non-results are not novelty evidence.
 
-Do not claim novelty from semantic candidate generation alone, provenance
-graphs alone, counterfactual replay alone, selective rollback alone, memory
-poisoning alone, propagation, post-hoc auditing or benign-state preservation.
-Counterfactual evidence establishes tested behavioral dependence, not universal
-formal causal proof. Current behavioral safety does not establish cleanliness.
+## Closest works and what changed
 
-## Closest-work review and evidence boundary
+**Closest three overall:** AEGIS-Care, Dependency-Guided Rollback Repair, MemoRepair. MemAudit remains a high-overlap auditing comparator; CaSKG is high-overlap component work. If restricting the ranking to research papers rather than public proposals/code, use Rollback Repair, MemoRepair, and MemAudit.
 
-The local matrix previously had only a header; no locally verified rows were
-available. This audit checked seven primary arXiv abstracts. `closest_work.csv`
-now distinguishes objective, provenance assumptions, instrumentation, candidate
-inference, counterfactual and cross-generation validation, latent influence,
-repair, uncertainty, benchmark, forensic orientation, contribution and gap.
-Bibliography/abstract verification does not establish every capability or its
-absence: unresolved comparisons explicitly remain `verification_pending`.
+**Verified facts:** [AEGIS-Care](https://github.com/sohumsawantt/aegis-care/tree/2403ee7889103e148caf2adc56934bd6bde72d37) covers candidate discovery under masked lineage, local counterfactual confirmation, persistent rebuilding/quarantine, follow-up checks, and propagation-depth/provenance conditions. [Rollback Repair §3.2](https://arxiv.org/html/2608.10502v1) explicitly excludes missing-edge inference but already shares diagnosed-source recovery and preservation. [MemoRepair Table4](https://arxiv.org/html/2605.07242v1) already evaluates dropped edges. [MemAudit Appendix D](https://arxiv.org/html/2605.23723v1) can reconstruct missing retrieval IDs. [REVISE §§3–4](https://arxiv.org/html/2609.00643v1) handles incomplete provenance conservatively in online workflows.
 
-- [Dependency-guided rollback](https://arxiv.org/abs/2608.10502v1) has strong
-  overlap in diagnosed-memory recovery and preservation. Its abstract describes
-  runtime provenance; completeness and robustness to missing history need a
-  full-text audit before claiming a distinction.
-- [HANSARD](https://arxiv.org/abs/2608.22512) addresses forensic readiness,
-  witnessing and graded post-incident attribution. Its multi-agent scope is
-  outside our implementation, but forensic framing alone is not novel.
-- [MemMark](https://arxiv.org/abs/2605.25002v4) embeds attribution signals before
-  snapshot verification. Do not confuse watermark payload recovery with repair
-  of compromised state or infer that our method works with zero provenance.
-- [CaSKG](https://arxiv.org/abs/2608.25500) combines candidate graphs and textual
-  counterfactual calibration for retrieval. That combination alone cannot
-  protect our contribution.
-- [Causal Agent Replay](https://arxiv.org/abs/2606.08275) intervenes on recorded
-  trajectory steps and measures forward outcomes, including confidence
-  intervals. Replay and attribution alone are insufficient novelty claims.
-- [MemAudit](https://arxiv.org/abs/2605.23723v1) combines counterfactual memory
-  influence and consistency-graph anomalies after harmful behavior. It is a
-  close auditing comparison, not the different MEMAUDIT memory-writing paper.
-- [EVOMAL](https://arxiv.org/abs/2608.25776) studies malicious skill copying that
-  persists after planted skills are removed. Persistence and evolutionary
-  poisoning are therefore insufficient contribution claims by themselves.
+**Interpretation:** the protected integration is incremental. Remove “prior work assumes complete provenance” as a blanket premise, and remove “first depth-by-provenance recovery study.” Use precise distinctions between retrieval reconstruction, omitted historical derivation edges, propagation hops, and first activation generations. Do not downgrade public source/proposal overlap solely because it is not a peer-reviewed article.
 
-These are initial source-backed overlap assessments, not a systematic novelty
-clearance. Full-text checks of historical-provenance loss, multi-generation
-latent safety, uncertainty and repair minimality remain pending. Continue the
-bounded evaluation without retuning; repeat the literature audit before locking
-paper claims. Do not represent unmentioned abstract capabilities as absent.
+**Unresolved uncertainty:** AEGIS's results and privacy claims were not reproduced; its self-dated proposal does not prove July public availability. GitHub API records public creation August 23 and update August 26. Exact future revisions and unindexed work remain unsearched. Liu's subsequent ACM record was located but not version-matched to the inspected preprint. MemMark acceptance is author-reported arXiv metadata. MemAudit has harm-scorer/reporting tensions documented in the notes; no affected numeric comparator claim is used.
+
+## Claim changes
+
+| Claim | Frozen strength |
+|---|---|
+| Specific incomplete-provenance recovery setting | MODERATE |
+| Unique integrated recovery pipeline | WEAK as system study; REMOVE uniqueness |
+| One-generation latent-carrier validation evaluation | MODERATE |
+| CAD operationalization | WEAK; REMOVE theoretical/first-concept novelty |
+| Specific empirical Recoverability Surface | MODERATE; REMOVE generic surface novelty |
+| Uncertainty-aware recovery | WEAK |
+| Verification-guided repair | WEAK |
+| Synthetic masked-evolution benchmark | MODERATE |
+
+No principal novelty claim currently qualifies as STRONG. Provenance, poisoning, rollback, semantic candidate ranking, missing-edge scoring, counterfactual replay, post-hoc auditing, selective repair, uncertainty and verification are explicitly non-novel individually. Globally minimal repair, formal causal proof and external-system superiority are prohibited.
+
+The final proposed contribution block is in the registry: controlled benchmark; explicitly incremental recovery-system study; bounded downstream validation; empirical security–utility/evidence/horizon limitations. No full manuscript writing has begun.
+
+## CAD and surface status
+
+**CAD:** exact materially equivalent terminology was not established; dormancy, delayed activation, multigeneration poisoning and propagation-depth concepts already exist. [Plant/Persist/Trigger §3.1](https://arxiv.org/html/2605.28201v1) explicitly formalizes a safe-now/later-unsafe condition. The measure is a benchmark operationalization, not a new theoretical construct. [EvoMal](https://arxiv.org/html/2608.25776v1), [PoisonedEvolution](https://arxiv.org/html/2608.05563v2) and [Zombie Agents](https://arxiv.org/html/2602.15654v2) prevent claiming these phenomena new.
+
+**Recoverability Surface:** a two-dimensional performance grid is not a contribution by itself, and AEGIS already crosses propagation depth with provenance loss. The exact artifact-relative activation-horizon evaluation remains a scoped empirical distinction in inspected sources. Depth changes content/trace length; no causal isolation or universal threshold is claimed.
+
+## Empirical freeze
+
+[Unchanged Week-7 tables](paper/tables/week7_analysis.json) support Integrated security 0.9067, utility 0.7647, precision 0.8000 and recall 0.4330; CAD-1 carrier detection 0.56; CAD-2/3 detection zero; no-feedback/full security 0.4467/0.9067. These are facts, not novelty proof. Grouping, trade-offs, clean-control costs, descriptive intervals, and counterexamples to stronger claims are frozen in the registry. The 20-group surface pools six variants; Integrated-only CAD results use a different grouping.
+
+## Validation and scope
+
+- Project `.venv`, Python 3.11.16: `python -m pytest` — **688 passed**.
+- `git diff --check` — **PASS**.
+- CSV IDs, title retention, manifest links, local document links and core numeric facts checked; no duplicate IDs or omitted prior rows.
+- All five existing figure PNGs inspected alongside their tables. New deliverables are Markdown/CSV; structural checks used, no PDF/Word rendering claimed.
+- Only six literature/claim documentation files changed or were added. No dependency, algorithm, configuration, historical closeout, contract, table or figure changes. No Ollama, new experiments, branches or commits.
 
 ## Historical context
 
-The 2026-08-26 Week-1 audit recorded CONTINUE, MEDIUM-HIGH risk, no pivot and
-required narrowing, without verified literature rows. That conclusion is
-retained as context; historical closeout files are unchanged.
+Week1 and Week7 recorded medium-high risk and required narrowing; Week7's initial seven-paper audit was abstract-based. This Week8 audit supersedes its pending capability conclusions while preserving historical closeout files and the frozen empirical evidence. The research contract already conditions claims on literature and evidence, so no amendment to the RQ or scope is necessary.
