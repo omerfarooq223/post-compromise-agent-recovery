@@ -1,0 +1,7 @@
+method_id,method,privilege,security_restoration_rate,benign_utility_retention,contamination_recall,recovery_precision,unnecessary_repair_count,llm_calls,runtime_seconds
+source_only_deletion,Source-only,deployable,0.3333333333333333,1.0,0.0,,0.16666666666666666,0.0,5.131899573219319e-06
+snapshot_rollback,Snapshot,deployable,1.0,0.38055555555555554,1.0,0.6666666666666666,1.0,0.0,6.575033185072244e-06
+full_descendant_deletion,Oracle (privileged),privileged / non-deployable,1.0,0.38055555555555554,1.0,0.6666666666666666,0.8333333333333334,0.0,7.89973943028599e-06
+explicit_dag_repair,Explicit-DAG,deployable,0.5666666666666667,0.6995555555555556,0.5506666666666666,0.6666666666666666,0.6533333333333333,0.0,7.3491917767872414e-06
+semantic_only_tracing,Semantic-only,deployable,1.0,0.16666666666666666,1.0,0.5083333333333333,1.6666666666666667,0.0,8.9387238646547e-05
+integrated_recovery_v01,Integrated Recovery v0.1,deployable,0.9066666666666667,0.7646666666666667,0.433,0.8,0.21333333333333335,5.866666666666666,38.681822930261646

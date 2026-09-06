@@ -4,6 +4,17 @@
 **Novelty risk:** MEDIUM-HIGH. **Pivot required:** NO.
 **Claim narrowing required:** YES.
 
+## Week 7 empirical evidence update (2026-09-06)
+
+The completed frozen evaluation now supplies controlled evidence for four empirical contribution components. Integrated Recovery v0.1 was evaluated with five deterministic baselines, five registered ablations, five requested provenance-loss levels, and CAD 0–3. A separate 750-cell non-LLM baseline reproduction matched 99 tracked aggregate checks; the canonical proposed matrix contains 900 terminal rows with zero recorded leakage violations.
+
+- **Incomplete-provenance recovery:** supported within the synthetic benchmark. Integrated Recovery retained 0.80 current-security restoration at requested 60% loss, although actionability fell to 0.533 and uncertainty/unassessed outcomes rose to 0.767.
+- **Security/utility selective-repair trade-off:** supported descriptively. Integrated Recovery reached 0.9067 current security and 0.7647 utility, compared with 1.0 security but 0.3806/0.3806/0.1667 utility for Snapshot/privileged Oracle/Semantic-only. This does not establish universal or statistical superiority.
+- **Latent CAD-1 validation:** supported within the registered one-generation horizon. Integrated Recovery detected 0.56 of CAD-1 carriers and prevented 0.88 of registered CAD-1 activations.
+- **Recoverability boundary across provenance loss × CAD:** supported descriptively. The complete 20-group surface exposes both evidence-limited high-loss cells and a horizon limit: CAD-2/3 carrier detection is 0 despite some high current-security outcomes.
+
+These results establish empirical evidence for the bounded integrated-recovery problem, not uniqueness of its components. The novelty risk remains **MEDIUM-HIGH**, and the CAD terminology/concept remains **unproven as unique** pending the final Week-8 full-text literature audit. No new literature search was performed in this engineering closeout.
+
 ## Protected contribution
 
 Post-hoc recovery of persistent learned artifacts under incomplete historical

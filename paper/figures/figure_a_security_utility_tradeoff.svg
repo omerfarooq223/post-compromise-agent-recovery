@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="720" height="432" preserveAspectRatio="xMinYMin meet" viewBox="0 0 720 432" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="720" height="432"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-432)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="720" height="432" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="273.735" y="405" style="font-family: Helvetica-Bold; font-size: 15px;fill: rgb(9%,12%,16%); stroke:none;" transform="translate(0,810) scale(1,-1)">Security–utility trade-off</text>
+			<text x="310.81" y="18" style="font-family: Helvetica; font-size: 10px;fill: rgb(9%,12%,16%); stroke:none;" transform="translate(0,36) scale(1,-1)">Benign utility retention</text>
+			<text x="72" y="385" style="font-family: Helvetica; font-size: 9px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,770) scale(1,-1)">Security restoration</text>
+			<path d="M 72,58 L 550,58 Z" style="stroke: rgb(83%,86%,88%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="51.879999999999995" y="55" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,110) scale(1,-1)">0.0</text>
+			<path d="M 72,121.6 L 550,121.6 Z" style="stroke: rgb(83%,86%,88%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="51.879999999999995" y="118.6" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,237) scale(1,-1)">0.2</text>
+			<path d="M 72,185.2 L 550,185.2 Z" style="stroke: rgb(83%,86%,88%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="51.879999999999995" y="182.2" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,364) scale(1,-1)">0.4</text>
+			<path d="M 72,248.8 L 550,248.8 Z" style="stroke: rgb(83%,86%,88%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="51.879999999999995" y="245.79999999999998" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,491) scale(1,-1)">0.6</text>
+			<path d="M 72,312.4 L 550,312.4 Z" style="stroke: rgb(83%,86%,88%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="51.879999999999995" y="309.4" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,618) scale(1,-1)">0.8</text>
+			<path d="M 72,376 L 550,376 Z" style="stroke: rgb(83%,86%,88%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="51.879999999999995" y="373" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,746) scale(1,-1)">1.0</text>
+			<path d="M 72,58 L 72,376 Z" style="stroke: rgb(9%,12%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<path d="M 72,58 L 550,58 Z" style="stroke: rgb(9%,12%,16%); stroke-linecap: butt; stroke-width: 1;"/>
+			<circle cx="550.0" cy="164.0" r="5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(13%,39%,66%); fill-rule: evenodd;"/>
+			<text x="557.0" y="173.0" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(13%,39%,66%); stroke:none;" transform="translate(0,346) scale(1,-1)">Source</text>
+			<circle cx="253.90555555555554" cy="376.0" r="5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(87%,47%,12%); fill-rule: evenodd;"/>
+			<text x="260.90555555555557" y="387.0" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(87%,47%,12%); stroke:none;" transform="translate(0,774) scale(1,-1)">Snapshot</text>
+			<circle cx="253.90555555555554" cy="376.0" r="5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(16%,54%,39%); fill-rule: evenodd;"/>
+			<text x="260.90555555555557" y="360.0" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(16%,54%,39%); stroke:none;" transform="translate(0,720) scale(1,-1)">Oracle*</text>
+			<circle cx="406.3875555555556" cy="238.2" r="5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(46%,31%,65%); fill-rule: evenodd;"/>
+			<text x="413.3875555555556" y="247.2" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(46%,31%,65%); stroke:none;" transform="translate(0,494) scale(1,-1)">Explicit-DAG</text>
+			<circle cx="151.66666666666666" cy="376.0" r="5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(77%,27%,27%); fill-rule: evenodd;"/>
+			<text x="158.66666666666666" y="385.0" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(77%,27%,27%); stroke:none;" transform="translate(0,770) scale(1,-1)">Semantic</text>
+			<circle cx="437.5106666666667" cy="346.32" r="5" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(72%,58%,11%); fill-rule: evenodd;"/>
+			<text x="444.5106666666667" y="355.32" style="font-family: Helvetica-Bold; font-size: 8px;fill: rgb(72%,58%,11%); stroke:none;" transform="translate(0,710) scale(1,-1)">Integrated</text>
+			<text x="66.44" y="44" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,88) scale(1,-1)">0.0</text>
+			<text x="162.04000000000002" y="44" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,88) scale(1,-1)">0.2</text>
+			<text x="257.64000000000004" y="44" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,88) scale(1,-1)">0.4</text>
+			<text x="353.24" y="44" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,88) scale(1,-1)">0.6</text>
+			<text x="448.84000000000003" y="44" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,88) scale(1,-1)">0.8</text>
+			<text x="544.44" y="44" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,88) scale(1,-1)">1.0</text>
+			<text x="570" y="356" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,712) scale(1,-1)">* privileged /</text>
+			<text x="570" y="344" style="font-family: Helvetica; font-size: 8px;fill: rgb(40%,44%,49%); stroke:none;" transform="translate(0,688) scale(1,-1)">non-deployable</text>
+		</g>
+	</g>
+</svg>
