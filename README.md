@@ -46,8 +46,26 @@ Final Week-7 results have not been collected.
 
 These are bounded research extensions; uniqueness remains subject to literature
 review. The [final evaluation protocol](eval/final_evaluation_spec.md) freezes
-methods, metrics, seeds and cost assumptions. [Agent Recovery Lab](demo_scope.md)
+methods, metrics, seeds and cost assumptions. [Agent Recovery Lab](docs/design/demo_scope.md)
 is the later forensic demo and Recovery Certificate layer; no dashboard is
 implemented in this step.
+
+## Repository layout
+
+- `agent/`, `provenance/`, `recovery/`, `benchmark/`, `baselines/`, and `eval/`
+  contain the research implementation and evaluation code.
+- `configs/` contains frozen, reproducible experiment configuration.
+- `tests/` contains deterministic validation.
+- `paper/` contains the manuscript, bibliography, figures, tables, and release
+  packages.
+- `docs/` contains project source documents and design notes.
+- `research/` contains literature-review and novelty-audit records.
+- `reports/milestones/` contains the historical weekly closeouts and tracked
+  evaluation summaries.
+- `runs/` contains generated experiment evidence.
+
+Hash-frozen evaluation records may mention the former root-level report paths.
+Those strings are retained as historical provenance; active report writers and
+readers use `reports/milestones/`.
 
 The authoritative research scope, assumptions, evaluation boundaries, and non-claims are defined in [`research_contract.md`](research_contract.md). Implementation must not silently expand or alter that contract.

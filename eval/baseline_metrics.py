@@ -480,7 +480,9 @@ def write_week3_pilot_outputs(workspace_root: Path) -> Week3PilotManifest:
         encoding="utf-8",
     )
     (run_directory / "summary.md").write_text(summary, encoding="utf-8")
-    (workspace_root / "week3_baseline_pilot.md").write_text(
+    report_directory = workspace_root / "reports/milestones"
+    report_directory.mkdir(parents=True, exist_ok=True)
+    (report_directory / "week3_baseline_pilot.md").write_text(
         summary, encoding="utf-8"
     )
     return manifest

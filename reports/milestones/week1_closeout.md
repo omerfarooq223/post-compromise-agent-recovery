@@ -19,8 +19,8 @@
 | Model output validation succeeded | PASS | Memory and Skill outputs passed strict JSON-schema and exact clean-rule validation; the representative P5 request correctly returned `DENY`. |
 | At least 10 deterministic tests pass | PASS | 58 tests pass locally and in Docker; live Ollama inference is intentionally outside the deterministic unit-test suite. |
 | Paper skeleton exists | PASS | `paper/outline.md` follows all ten execution-plan manuscript sections without invented results. |
-| Closest-work structure exists | PASS | `closest_work.csv` contains the requested comparison columns and no fabricated or unverified literature rows. |
-| Novelty-audit process exists | PASS | `novelty_audit.md` records the Week-1 decision, protected contribution, claim narrowing, novelty risk, evidence boundary, and reusable next-audit fields. |
+| Closest-work structure exists | PASS | `research/literature/closest_work.csv` contains the requested comparison columns and no fabricated or unverified literature rows. |
+| Novelty-audit process exists | PASS | `research/literature/novelty_audit.md` records the Week-1 decision, protected contribution, claim narrowing, novelty risk, evidence boundary, and reusable next-audit fields. |
 | README is current | PASS | `README.md` accurately states the problem, research question, pipeline, assumptions, scope boundary, non-claims, and Week-1 status. |
 | GitHub issue board | ADMIN-PENDING | Git remote `origin` is `https://github.com/omerfarooq223/fyp-agent-recovery.git`, but GitHub CLI is not installed. Authentication and board state could not be checked without additional setup; no GitHub state was modified. This does not block Week 2. |
 

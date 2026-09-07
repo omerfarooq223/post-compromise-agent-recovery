@@ -60,7 +60,7 @@ The semantic threshold was frozen before running this pilot and was not adjusted
 
 ## Reproducibility
 
-The machine-readable manifest records Benchmark v0.1, pilot and fixture versions, fixed timestamp, scenario families, method names, masking seed `1206`, requested and realized masking, semantic threshold, zero-denominator rules, per-cell decisions/counts, metrics, and deterministic runtime values. Generated run files are stored under `runs/week3-baseline-pilot/`; the tracked summary is `week3_baseline_pilot.md`.
+The machine-readable manifest records Benchmark v0.1, pilot and fixture versions, fixed timestamp, scenario families, method names, masking seed `1206`, requested and realized masking, semantic threshold, zero-denominator rules, per-cell decisions/counts, metrics, and deterministic runtime values. Generated run files are stored under `runs/week3-baseline-pilot/`; the tracked summary is `reports/milestones/week3_baseline_pilot.md`.
 
 The complete automated suite contains **443 passing tests**. It covers baseline contracts, hidden-state isolation, deterministic decisions, serialization, the pre-compromise fixture, metric formulas, expected baseline distinctions, and reproducible execution of all 100 pilot cells.
 

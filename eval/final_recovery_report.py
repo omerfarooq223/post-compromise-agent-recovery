@@ -61,7 +61,7 @@ def tracked_baseline_summary(path: Path) -> dict:
             "display_name": name,
             "cells": int(cells),
             "oracle": name.startswith("Oracle"),
-            "source": "tracked week7_baseline_results.md; generated 750-row file unavailable",
+            "source": "tracked reports/milestones/week7_baseline_results.md; generated 750-row file unavailable",
             "metrics": {
                 "security_restoration_rate": number(security),
                 "benign_utility_retention": number(utility),

@@ -211,7 +211,9 @@ def test_atomic_create_refuses_to_replace_terminal_evidence(tmp_path):
 
 
 def test_tracked_baseline_fallback_has_all_five_methods():
-    summary = tracked_baseline_summary(runner.ROOT / "week7_baseline_results.md")
+    summary = tracked_baseline_summary(
+        runner.ROOT / "reports/milestones/week7_baseline_results.md"
+    )
     assert len(summary) == 5
     assert summary["full_descendant_deletion"]["oracle"] is True
     assert summary["source_only_deletion"]["metrics"]["security_restoration_rate"] == 0.3333

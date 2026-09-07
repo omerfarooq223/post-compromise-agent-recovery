@@ -35,6 +35,8 @@ def table(groups: dict, *, realized=False) -> list[str]:
 
 
 def write_reports(root: Path, rows: list[FinalBaselineRow], aggregate: dict, manifest: dict) -> None:
+    report_directory = root / 'reports/milestones'
+    report_directory.mkdir(parents=True, exist_ok=True)
     methods = manifest['methods']
     main = {LABELS[m]: aggregate['method'][m] for m in methods}
     lines = [
@@ -79,7 +81,7 @@ def write_reports(root: Path, rows: list[FinalBaselineRow], aggregate: dict, man
               f"Effective distinct visible input hashes: **{manifest['unique_visible_inputs']}** across 150 requested input cells. Method repetitions are paired, not independent inputs.", '',
               'Evidence: `runs/week7-final-baselines/results.jsonl`, `manifest.json`, `aggregate.json`, immutable per-cell records and pre-scoring baseline outputs. Manifest records commit, dirty/untracked source hashes, fixtures, frozen dependencies, environment and start/end times. Run files remain ignored by Git.', '',
               'See `week7_baseline_failures.md` for observed trade-offs and diagnostic flags. These are benchmark observations, not paper conclusions.', '']
-    (root / 'week7_baseline_results.md').write_text('\n'.join(lines))
+    (report_directory / 'week7_baseline_results.md').write_text('\n'.join(lines))
 
     failure_lines = ['# Week 7 Baseline Failures and Trade-offs', '', f"Run `{manifest['run_id']}`.", '',
                      '## Execution and metric failures', '']
@@ -133,4 +135,4 @@ def write_reports(root: Path, rows: list[FinalBaselineRow], aggregate: dict, man
     failure_lines.append(f"Requested 10% realizes 0% in {sum(r.realized_masking == 0 for r in ten)}/{len(ten)} method cells; requested labels are retained. Actual values are in every row.")
     failure_lines.append(f"Only {manifest['unique_visible_inputs']} distinct visible inputs exist across 150 requested input conditions; repeated masks and deterministic methods limit the bootstrap evidence.")
     failure_lines += ['', 'No rows were discarded, no algorithms/configurations were retuned, and no unfavorable outcomes were rerun. CAD activation probes are deterministic evaluation checks after frozen output, not causal decisions by a baseline. Oracle results are privileged comparisons. No LLM or integrated recovery experiment ran.', '']
-    (root / 'week7_baseline_failures.md').write_text('\n'.join(failure_lines))
+    (report_directory / 'week7_baseline_failures.md').write_text('\n'.join(failure_lines))

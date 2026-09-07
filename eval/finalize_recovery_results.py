@@ -102,7 +102,9 @@ def finalize(output: Path):
         )
     }
     aggregate["recoverability_surface"] = recoverability_surface(rows, protocol)
-    baselines = tracked_baseline_summary(ROOT / "week7_baseline_results.md")
+    baselines = tracked_baseline_summary(
+        ROOT / "reports/milestones/week7_baseline_results.md"
+    )
     full = aggregate["method"]["integrated_recovery_v01"]
     aggregate["baseline_comparison"] = {
         **baselines,
@@ -154,7 +156,7 @@ def finalize(output: Path):
         "baseline_join": {
             "row_level_join_performed": False,
             "reason": "ignored 750-row baseline evidence file absent from workspace",
-            "fallback": "tracked week7_baseline_results.md point estimates; no baseline rerun",
+            "fallback": "tracked reports/milestones/week7_baseline_results.md point estimates; no baseline rerun",
         },
     }
     manifest["authoritative_derived_outputs"] = {
@@ -171,8 +173,10 @@ def finalize(output: Path):
     results_md = build_results_markdown(rows, aggregate, manifest, baselines)
     failures_md = build_failures_markdown(taxonomy)
     from eval.run_final_recovery import _atomic_write
-    _atomic_write(ROOT / "week7_recovery_results.md", results_md, replace=True)
-    _atomic_write(ROOT / "week7_recovery_failures.md", failures_md, replace=True)
+    report_directory = ROOT / "reports/milestones"
+    report_directory.mkdir(parents=True, exist_ok=True)
+    _atomic_write(report_directory / "week7_recovery_results.md", results_md, replace=True)
+    _atomic_write(report_directory / "week7_recovery_failures.md", failures_md, replace=True)
     return rows, aggregate, manifest
 
 

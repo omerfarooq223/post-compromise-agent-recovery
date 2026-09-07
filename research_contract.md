@@ -546,7 +546,7 @@ Implementation details may evolve freely as long as they do not silently change 
   control. The clean scenario's source slot remains a control anchor.
   Multi-agent, model-weight, browser/OS recovery and production SaaS remain out
   of scope. Agent Recovery Lab + Recovery Certificate is a later demo layer
-  over the research engine, documented in `demo_scope.md`.
+  over the research engine, documented in `docs/design/demo_scope.md`.
 - **Truth separation clarification:** Deployable recovery receives only visible
   state. The already-implemented Full Descendant / Oracle baseline is a
   separately labelled, benchmark-only privileged comparison using true lineage,

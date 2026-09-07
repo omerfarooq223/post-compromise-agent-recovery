@@ -107,7 +107,7 @@ def _number(value: str):
 
 def verify_baseline_reproduction(
     reproduction: Path = BASELINE_REPRODUCTION,
-    tracked_report: Path = ROOT / "week7_baseline_results.md",
+    tracked_report: Path = ROOT / "reports/milestones/week7_baseline_results.md",
 ) -> dict:
     """Compare deterministic reproduction aggregates to every required tracked summary."""
 

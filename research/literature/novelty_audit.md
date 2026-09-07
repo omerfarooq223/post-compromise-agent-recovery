@@ -15,10 +15,10 @@ The decision applies to the inspected versions and does not certify exhaustive l
 ## Deliverables and coverage
 
 - [Closest-work matrix](closest_work.csv): 18 rows, retaining all eight previous titles; 17 external entries plus our work.
-- [Capability comparison](paper/novelty_comparison.md): source-linked matrix and dedicated Rollback/AEGIS assessments.
-- [Claim registry](paper/claim_registry.md): eight classifications, exact empirical facts, prohibited claims and proposed contribution wording.
-- [Evidence manifest](paper/literature_audit_manifest.csv): versions, access dates, verification depths and checked sections.
-- [Evidence notes](paper/literature_audit_notes.md): plan, queries, source ledger, contradictions, gaps and stopping rationale.
+- [Capability comparison](../../paper/novelty_comparison.md): source-linked matrix and dedicated Rollback/AEGIS assessments.
+- [Claim registry](../../paper/claim_registry.md): eight classifications, exact empirical facts, prohibited claims and proposed contribution wording.
+- [Evidence manifest](../../paper/literature_audit_manifest.csv): versions, access dates, verification depths and checked sections.
+- [Evidence notes](../../paper/literature_audit_notes.md): plan, queries, source ledger, contradictions, gaps and stopping rationale.
 
 Relevant method/details checked in **16 research papers plus the AEGIS proposal/source**: Dependency-Guided Rollback Repair, HANSARD, MemMark v4, CaSKG, Causal Agent Replay, MemAudit, EvoMal, PoisonedEvolution v2, Zombie Agents v2, MemoRepair, MemSecBench, REVISE, Liu et al.'s multi-agent propagation/repair preprint, Depth-Dependent Indirect Prompt Injection, Plant/Persist/Trigger, and Hidden in Memory. Verification refers to the recorded sections, not external code replication.
 
@@ -59,7 +59,7 @@ The final proposed contribution block is in the registry: controlled benchmark; 
 
 ## Empirical freeze
 
-[Unchanged Week-7 tables](paper/tables/week7_analysis.json) support Integrated security 0.9067, utility 0.7647, precision 0.8000 and recall 0.4330; CAD-1 carrier detection 0.56; CAD-2/3 detection zero; no-feedback/full security 0.4467/0.9067. These are facts, not novelty proof. Grouping, trade-offs, clean-control costs, descriptive intervals, and counterexamples to stronger claims are frozen in the registry. The 20-group surface pools six variants; Integrated-only CAD results use a different grouping.
+[Unchanged Week-7 tables](../../paper/tables/week7_analysis.json) support Integrated security 0.9067, utility 0.7647, precision 0.8000 and recall 0.4330; CAD-1 carrier detection 0.56; CAD-2/3 detection zero; no-feedback/full security 0.4467/0.9067. These are facts, not novelty proof. Grouping, trade-offs, clean-control costs, descriptive intervals, and counterexamples to stronger claims are frozen in the registry. The 20-group surface pools six variants; Integrated-only CAD results use a different grouping.
 
 ## Validation and scope
 
@@ -75,7 +75,7 @@ Week1 and Week7 recorded medium-high risk and required narrowing; Week7's initia
 
 ## Week 8 Step 3 addendum — 2026-09-07
 
-The [novelty-extension gate](paper/novelty_extension_gate.md) records a targeted full-text/source recheck of three proposed extensions, their scores, hard gates and submission-delay cost. The completed Step-2 manuscript remains unchanged; earlier statements above about manuscript assembly are historical. **HIGH novelty risk, PROCEED WITH NARROWED CLAIMS, and every frozen claim classification remain unchanged.**
+The [novelty-extension gate](../../paper/novelty_extension_gate.md) records a targeted full-text/source recheck of three proposed extensions, their scores, hard gates and submission-delay cost. The completed Step-2 manuscript remains unchanged; earlier statements above about manuscript assembly are historical. **HIGH novelty risk, PROCEED WITH NARROWED CLAIMS, and every frozen claim classification remain unchanged.**
 
 Verified additions and clarifications:
 
