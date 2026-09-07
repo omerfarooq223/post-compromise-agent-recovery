@@ -1,6 +1,6 @@
 # Manuscript v0.1 claim-compliance audit
 
-Date: 2026-09-06. Authority: `claim_registry.md`; source manuscript: `main.tex`.
+Date: 2026-09-07. Authority: `claim_registry.md`; source manuscript: `main.tex`.
 This audit does not change the research contract, frozen claims, algorithms, evaluation, or evidence.
 
 Evidence table numbers below refer to the frozen CSV filenames; manuscript float numbers are resolved by LaTeX and may differ.
@@ -55,3 +55,27 @@ Five tables and 50 result macros are generated directly from unchanged Week-7 CS
 The initial final-evaluation specification describes security restoration using completed recovery. The canonical collector `collect_method_boundary` scores unchanged state after a persisted boundary, and the authoritative Week-7 summaries incorporate those scores. Manuscript Section 6.3 explicitly discloses this broader restoration/maintenance/current-state interpretation; the abstract and table/figure captions qualify it. Completion and acceptance are reported separately. No frozen number, collector, protocol file, or historical result was altered to conceal or resolve the discrepancy.
 
 This is not a numerical mismatch. It is a reporting-definition issue requiring particular attention at final editorial QA. The 0.9067 figure must never be presented as an accepted-recovery rate. Remaining author/affiliation and release metadata are recorded in `build_notes.md`.
+
+## Final editorial QA record
+
+**CLAIM AUDIT: PASS**
+
+The Step-4 line-by-line pass preserves the three registered headline contributions and their permitted wording:
+
+| Headline claim | Evidence | Literature context | Allowed wording after QA |
+|---|---|---|---|
+| Controlled incomplete-provenance persistent-state benchmark | Frozen scenarios, masking protocol, truth-separation audit, Tables 1 and 3 | AEGIS-Care, REVISE, MemoRepair and MemAudit constrain broad problem/uniqueness claims | A controlled synthetic benchmark of the specific Experience–Memory–Skill setting; no first-formulation or comprehensive-coverage claim |
+| Bounded downstream validation study | Counterfactual/decision contracts, Integrated CAD rows, Table 3 and Figure 3 | Plant/Persist/Trigger establishes delayed activation; AEGIS-Care, CAR, HANSARD and EvoUndo overlap replay/verification components | One-generation behavioral-dependence evidence; 0.56 CAD-1 carrier detection and zero CAD-2/3 detection; no formal causal proof or general guarantee |
+| Empirical security–utility and recoverability characterization | Frozen method/ablation/loss/CAD/failure summaries, Tables 1–5 and Figures 1–5 | AEGIS-Care and MemoRepair already examine propagation/provenance conditions; competing components are established | Descriptive results under the frozen protocol; no significance, universal dominance, theoretical phase boundary, or independently reproduced external comparison |
+
+The integrated pipeline remains the evaluated system rather than a fourth novelty claim. CAD, candidate inference, counterfactual replay, uncertainty, selective repair and verification-guided repair remain components or operational measures.
+
+The final pass corrected the prose description of SAFE to match `recovery/decision.py`: cross-generation SAFE requires unanimous downstream PASS-to-PASS behavior and preserved benign utility. It also makes explicit that 642 cells completed the recovery procedure, 258 reached method/evidence boundaries, 573 completed cells were accepted, 69 were rejected, and infrastructure failures were zero. The 0.9067 current-security result is explicitly neither a completed-recovery rate nor a causal-contamination identification rate.
+
+CAD-2 and CAD-3 registered carrier detection remain explicitly zero in the Abstract, Results, Discussion and Conclusion. Their current-security value of 1.00 remains separately reported. Clean-control modification remains in the main Results: 90/150 cells, utility 0.7533, 74 UNCERTAIN and 76 unassessed decisions, with no SAFE decisions.
+
+EvoUndo is now included as a verified adjacent work and cited as arXiv v1. Every one of the 18 citation keys resolves in the 18-entry bibliography; no unused entry remains. AEGIS-Care remains described as a public capstone proposal/source at the pinned commit, with no peer-review, priority, release-chronology, reproduced-results, or performance claim.
+
+The prohibited-language pass manually reviewed every live occurrence of first, novel, unique, state-of-the-art, unprecedented, optimal, globally minimal, guaranteed, proves, causal proof, universally, complete recovery, outperforms, superior, better, significantly and substantially. The remaining occurrences are explicit denials, scoped factual comparisons, or references to ordering/algorithm mechanics. No unsupported comparative or significance claim remains.
+
+Numeric regeneration produced the same five tables and 50 macros byte-for-byte. Literal counts and runtime were checked against `paper/tables/week7_analysis.json`; grouped CAD/loss numbers were checked against the generated tables. **NUMERIC AUDIT: PASS.** No statement with ambiguous evidentiary support remains unflagged. Author identities, affiliations, release URL and approvals remain intentionally unresolved in `submission_metadata_todo.md`; they are submission blockers rather than scientific-claim failures.

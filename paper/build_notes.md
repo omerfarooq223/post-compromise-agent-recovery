@@ -30,7 +30,7 @@ The generator reads only frozen CSV/JSON summaries and writes `generated/metrics
 - Selected title: **Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance: A Controlled Empirical Study**. Two alternatives are preserved in comments and the outline.
 - Abstract: 182 whitespace-delimited words after numeric macro expansion; hyphenated terms count as one word.
 - Three principal empirical contributions; recovery architecture remains the studied system.
-- Five generated tables, five unchanged figures, and 17 verified primary references.
+- Five generated tables, five unchanged figures, and 18 verified primary references.
 - Local baseline policies are not representations of external systems. The bibliography does not invent acceptance or proceedings metadata.
 - Historical baseline rows are a separately verified reproduction. Proposed evidence uses the canonical-v2 lock.
 - `AGENTS.md`, research contract, claim registry, historical closeouts, algorithms, configurations, all final source tables/figures, and project dependencies remain unchanged.
@@ -50,9 +50,17 @@ No new experiment is needed to write the current bounded claims. The manuscript 
 Assembly completed 2026-09-07 against the 2026-09-06 evidence/claim freeze. The manuscript date denotes that freeze.
 
 - Compiler: official standalone Tectonic 0.17.0, temporary installation outside the repository; standard TeX bundle v33. TeX, BibTeX and cross-reference reruns completed.
-- Final build: 17 pages, 17 bibliography entries; no missing citations/references, bibliography warnings, or overfull boxes. Three minor underfull-box warnings remain at source paragraphs ending on lines 53 and 99 (badness 1215, 1436, 1048); visual review found no clipping or overlap.
+- Final build: 17 pages, 18 bibliography entries; no missing citations/references, bibliography warnings, or overfull boxes. Four minor underfull-box warnings remain at source paragraphs ending near lines 53, 63, and 101 (badness 1215, 1194, 1436, 1048); visual review found no clipping or overlap.
 - All 17 pages visually inspected; affected figure pages rechecked after replacing PDF inclusions with the unchanged PNG exports. The PDF figure exports lost some ticks/legends in rendering; PNGs retain those details. Frozen originals were not changed. The 720 × 432 figure resolution is adequate for this editorial draft; vector-export quality remains a possible final publication-polish item.
 - Table inputs, figure captions, bibliography keys, macro expansion, exact model digest/settings, outcome counts, pooled/macro denominators, and source assets checked. Five tables and 50 macros regenerate identically. Abstract is 182 words after macro expansion.
 - Project Python 3.11.16: `python -m pytest` — 688 passed. `git diff --check` — PASS. No new dependency or experimental changes.
 
-**Ready for final editorial QA: YES.** Not ready for submission until author/release metadata and the reporting-definition issue above receive final review.
+## Step 4 final QA and package record
+
+Final editorial QA completed 2026-09-07. The research decisions remain `PROCEED WITH NARROWED CLAIMS`, `SUBMIT CURRENT PAPER`, and `HIGH` novelty risk. The current-security definition now explicitly states that 90.67% is neither a completed-recovery rate nor a causal-contamination identification rate. Completed, boundary, accepted, rejected, and infrastructure outcomes are distinguished in the experimental setup. The prose SAFE rule was corrected to match the frozen implementation; no implementation or result changed.
+
+EvoUndo v1 was added as verified adjacent work. All 18 bibliography URLs were rechecked: 16 arXiv pages and the pinned AEGIS repository responded; the Preprints.org download blocked the automated request but remains verified from the previously inspected local full text and literature audit. Citation keys and bibliography entries match one-to-one, with no unused entry.
+
+The final PDF is `preprint_final_qa.pdf` (17 A4 pages; SHA-256 `186f00874e2f74cc3ed50ab954f0c6154cb02322313d50211254b37eb8b7fa06`). All pages were rendered and inspected after the final edits. The source-only package contains nine files and compiles independently to 17 pages using the cached standard TeX bundle. Its per-file SHA-256 manifest is `preprint_package.sha256`. No absolute local path occurs in the paper source or package.
+
+**PREPRINT QA: READY FOR HUMAN REVIEW.** It is not ready for submission until the unchecked author, disclosure, category, archive-location, co-author, and supervisor items in `preprint_submission_checklist.md` are resolved.

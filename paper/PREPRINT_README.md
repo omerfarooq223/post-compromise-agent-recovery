@@ -1,0 +1,30 @@
+# Preprint manuscript
+
+**Title:** Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance: A Controlled Empirical Study
+
+**Status:** Final QA build prepared for human review. It has not been submitted.
+
+## Build
+
+From `paper/preprint_package/`:
+
+```sh
+tectonic main.tex
+```
+
+A standard TeX installation may instead run:
+
+```sh
+pdflatex main.tex
+bibtex main
+pdflatex main.tex
+pdflatex main.tex
+```
+
+The package contains `main.tex`, `references.bib`, two generated table/macro files under `generated/`, and the five referenced PNG figures under `figures/`.
+
+The tables and numeric macros were generated from frozen Week-7 summaries. The research repository retains the generator, frozen summaries, claim audit, and literature audit. The submission package intentionally excludes raw experiment records and internal notes. A public code/evidence archive is not asserted until the team confirms a stable release location.
+
+Research decision: `PROCEED WITH NARROWED CLAIMS`. Extension gate: `SUBMIT CURRENT PAPER`. Novelty risk remains `HIGH`.
+
+This controlled synthetic research prototype is not production-ready and does not provide a universal recovery or safety guarantee.
