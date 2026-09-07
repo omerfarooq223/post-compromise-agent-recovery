@@ -291,3 +291,20 @@ templates are pre-registered separately and remain unmaterialized/unexecuted.
 Experiment III and tertiary-model robustness are reservations only. The core
 remains exactly 324 instances, 1,944 primary cells, 324 secondary cells, and
 2,268 total cells.
+
+## Step 5B repository-instruction refresh
+
+The root `AGENTS.md` remains the single canonical repository instruction file;
+no nested or competing guide is introduced. It now identifies the unexecuted
+Benchmark-v0.2 phase and points to frozen specifications rather than duplicating
+their detailed rationale. `research_contract.md` remains authoritative for
+research scope, while the v0.2 configs, this decision log, and `Flow.md` govern
+the relevant frozen protocol and execution boundaries.
+
+Development and experiment machines are explicitly distinguished because
+gitignored historical evidence is not portable across checkouts. Missing or
+incomplete Week-7 artifacts on a development checkout must never trigger
+reconstruction or alteration of Experiment-I history. Experiment II must use a
+separate versioned output namespace, and the original machine must complete the
+Step-6 preflight before even a smoke execution. This is an operational handoff
+rule; it changes no benchmark, recovery method, metric, or research claim.

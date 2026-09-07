@@ -1,71 +1,159 @@
 # Repository Operating Guide
 
-## Project Mission
+## Current research phase
 
-This repository researches post-compromise causal recovery for self-evolving AI agents under incomplete provenance. The core evolutionary pipeline is **Experience → Memory → Skill**.
+**FYP Strengthening Sprint — Benchmark v0.2 & Robustness**
 
-## Sources of Truth
+Paper: *Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete
+Provenance: A Controlled Empirical Study.* The project studies the
+**Experience → Memory → Skill** lifecycle.
 
-Apply repository guidance in this order:
+- Experiment I is the frozen historical Benchmark-v0.1 / Week-7 experiment.
+- Experiment II is the Benchmark-v0.2 strengthening experiment. It is designed
+  and pre-registered but **has not been executed**.
 
-1. `research_contract.md` — authoritative research scope, research question, assumptions, claims, and non-claims.
-2. `AGENTS.md` — engineering workflow and repository operating rules.
-3. The current user/Codex task prompt — the requested implementation step within the boundaries above.
-4. Existing schemas and tests — implemented technical contracts and expected behavior.
+## Source-of-truth order
 
-Never silently reinterpret, weaken, or expand `research_contract.md`. If a task appears to conflict with it, stop and report the conflict.
+1. `research_contract.md` — research scope, assumptions, claims, and non-claims.
+2. `AGENTS.md` — current operating and safety rules.
+3. The current task prompt — the authorized step within those boundaries.
+4. Frozen v0.2 specifications and configs relevant to the task.
+5. `benchmark/v02/Decisions.md` for rationale and
+   `benchmark/v02/Flow.md` for execution boundaries.
+6. Implemented schemas and tests.
 
-## Research Guardrails
+Never silently reinterpret or weaken the research contract. The current v0.2
+sources are:
 
-- Put research validity before UI or product polish.
-- Do not expand research or engineering scope without explicit instruction.
-- Do not implement future-week components prematurely.
-- Preserve strict separation between hidden benchmark ground truth and recovery-visible provenance.
-- Do not equate exposure with causal contamination.
-- Describe counterfactual evidence as behavioral-dependence evidence, not universal formal causal proof.
+- Design: `benchmark/benchmark_spec_v0.2.md`,
+  `configs/benchmark_v02_design_freeze.json`
+- Identifiers: `configs/benchmark_v02_identifier_mapping.json`
+- Benchmark implementation: `benchmark/v02/`
+- Core instances: `configs/benchmark_v02_instance_manifest.json`
+- Evaluation plan: `configs/benchmark_v02_execution_plan.json`
+- Metrics: `configs/benchmark_v02_metric_contract.json`
+- Statistics: `eval/v02/StatisticsPlan.md`,
+  `configs/benchmark_v02_statistics_plan.json`
+- Sensitivity: `configs/benchmark_v02_sensitivity_plan.json`
+- External baseline: `configs/benchmark_v02_external_baseline_protocol.json`
+- Held-out templates: `configs/benchmark_v02_heldout_plan.json`
+- Future extensions: `configs/benchmark_v02_extension_reservations.json`
+- Rationale and flow: `benchmark/v02/Decisions.md`, `benchmark/v02/Flow.md`
 
-## Engineering Rules
+Before changing research behavior, read this file, the relevant frozen config,
+the applicable rationale and flow sections, and the focused tests. Do not read
+every project file when a smaller relevant set is sufficient.
 
-- Use Python 3.11 and the project `.venv`.
-- Activate `.venv`, then run tests with `python -m pytest`.
-- Keep implementations minimal, inspectable, deterministic, and reproducible.
-- Prefer explicit, simple designs over unnecessary abstractions.
-- Reuse existing Pydantic schemas instead of duplicating data models.
-- Preserve immutable, versioned historical artifacts; create successor versions instead of rewriting history.
-- Do not introduce dependencies unless the current task genuinely requires them.
-- Do not add frontend or product work unless explicitly requested.
+## Frozen research boundary
 
-## Repository Map
+Benchmark v0.2 is evaluation data and must never tune the recovery method. Do
+not modify or retune:
 
-- `agent/` — artifact schemas, lifecycle behavior, and explicitly requested agent-evolution components.
-- `provenance/` — lineage and evolution-event contracts; provenance logic belongs here when requested.
-- `benchmark/` — controlled synthetic benchmarks and separation of hidden truth from visible state.
-- `attacks/` — controlled synthetic malicious or defective scenarios only.
-- `recovery/` — post-compromise recovery methods when their implementation step is authorized.
-- `baselines/` — required comparison recovery strategies.
-- `eval/` — evaluation schemas, metrics, manifests, and analysis support.
-- `configs/` — versioned, reproducible experiment configuration.
-- `tests/` — deterministic automated validation of implemented contracts and behavior.
-- `paper/` — research writing and paper-supporting material.
-- `runs/` — generated experiment outputs and run records; keep only `.gitkeep` under version control by default.
-- `dashboard/` — reserved frontend area; leave empty unless frontend work is explicitly requested.
+- Integrated Recovery Pipeline v0.1;
+- inference threshold `0.55` or the four evidence weights `0.25` each;
+- decision, counterfactual, repair, feedback, or verification rules;
+- the primary Qwen configuration;
+- Benchmark-v0.1 or original Week-7 evidence.
 
-## Validation Before Finishing Any Task
+If v0.2 exposes a failure, report it. Do not fix the method and rerun the same
+benchmark as though it were the original frozen method. Do not edit paper
+results before Experiment II is complete and explicitly authorized.
 
-- Run `python -m pytest` in the project `.venv`.
-- Inspect `git diff` and the working-tree status.
-- Check for accidental scope creep and unintended files or dependencies.
-- Report files changed, test results, assumptions, and unresolved issues.
-- Do not proceed beyond the explicitly requested step.
+## Recovery, benchmark, and oracle boundaries
 
-## Git Policy
+Ordinary recovery methods may receive only recovery-visible Benchmark-v0.2
+state. They must not receive `HiddenScenarioTruth`, `ProvenanceMaskTruth`,
+masked-edge IDs, contamination labels, CAD truth, causal-support truth,
+semantic-transformation truth, or expected repair actions. Hidden truth first
+becomes available during benchmark-side post-method scoring.
 
-- Do not create commits unless explicitly asked.
-- Do not create branches unless explicitly asked.
-- Preserve the user's current one-commit-per-day workflow.
+B3 is the sole exception: it is an **ORACLE / NONDEPLOYABLE reference** and may
+receive complete lineage only through the isolated `OracleMethodInputV02` path.
+Oracle information must never cross into IR, B1, B2, B4, or B5.
 
-## Documentation Update Policy
+## Machines and historical artifacts
 
-`AGENTS.md` may be updated when repository structure, test commands, or stable engineering conventions genuinely change.
+The development/non-LLM machine is for code, deterministic benchmark generation,
+and tests. Its checkout may lack gitignored historical runs; absence here does
+not mean those experiments never occurred.
 
-Do not modify research scope, claims, assumptions, or `research_contract.md` merely to match implementation. Any research-contract change requires explicit user instruction.
+The original experiment/LLM machine hosted Qwen and contains, or may contain,
+the authentic gitignored Week-7 outputs. Use it for Step 6 execution preflight
+and later authorized model experiments. Never reconstruct or rewrite Experiment-I
+history merely because another checkout lacks it.
+
+On the development checkout, seven full-suite outcomes are known to depend on
+absent or incomplete Week-7 artifacts. Examples include missing
+`runs/week7-final-recovery/aggregate.canonical.v2.json` and a local reproduction
+manifest without fields such as `planned_cells`. These are not v0.2 failures;
+inspect the authentic artifacts on the original machine during Step 6.
+
+## Frozen Experiment-II core
+
+The core has 3 families × 6 scenarios × 2 graph regimes × 3 loss levels × 3
+seeds = **324 instances**. It has 1,944 probe cases, 1,944 primary-Qwen method
+cells (324 × B1–B5 and IR), 324 secondary-Gemma IR cells, and **2,268 planned
+method cells total**. These counts exclude held-out and future extensions.
+
+Primary reporting is governed by the metric contract. Do not headline
+current-state security restoration as completed recovery. Primary interpretation
+includes actionable security recovery, actionable residual attack success,
+benign capability retention, unnecessary repair, and IR accepted/verified
+recovery where applicable.
+
+Retain family, scenario, graph regime, provenance loss, seed, CAD/depth, method,
+and model strata. Comparisons are paired and base-scenario-cluster aware. Never
+treat probes or 2,268 method cells as independent samples; use the frozen
+Statistics Plan.
+
+Keep these scopes separate:
+
+- Core Experiment II: 324 instances / 2,268 cells.
+- Held-out template generalization: separately pre-registered, untouched until
+  the core protocol is executed, and never pooled with core results.
+- SENS-I: pre-v0.2 sensitivity evidence only; it cannot tune v0.2.
+- EXT1: reserved external/prior-work baseline, absent from the core until
+  separately qualified.
+- Experiment III: future external/transfer validity, outside v0.2 core.
+- Tertiary model robustness: optional future study, outside the current core.
+
+## Experiment-output safety
+
+Experiment II must never write into or overwrite Experiment-I or Week-7 run
+directories. Step 6 must validate a separate, versioned Experiment-II run
+namespace consistent with repository conventions. Use unique run IDs and record
+the commit, dirty state, benchmark version, model tag/digest, method, seed, and
+configuration fingerprints in manifests. Large generated output may remain
+gitignored; preserve reproducibility metadata according to repository policy
+rather than blindly committing raw run files.
+
+## Step 6 experiment-machine handoff gate
+
+Do not jump directly to the 2,268-cell matrix. Before full execution, Step 6
+must verify:
+
+1. Authentic historical Week-7 artifacts are available and left unchanged.
+2. The frozen Qwen runtime tag and digest match the expected identity.
+3. The Ollama/local runtime identity and version are recorded.
+4. The v0.2→frozen-v0.1 bridge works against the actual runtime.
+5. The bridge cannot reconstruct masked edges.
+6. The isolated B3 oracle input works.
+7. Ordinary methods cannot receive oracle or hidden truth.
+8. An exact Gemma runtime tag and digest are pinned.
+9. Hardware, RAM, VRAM, and disk capacity are sufficient.
+10. The Experiment-II output namespace cannot overwrite Experiment I.
+11. Repository commit and dirty state are recorded.
+12. All relevant deterministic preflight checks pass.
+13. Small smoke executions pass before full-matrix execution.
+14. Smoke results are not used for tuning.
+15. SENS-I runs only if authentic historical cached feature artifacts exist.
+
+## Engineering and completion rules
+
+- Use Python 3.11 and the project `.venv`; run tests with `python -m pytest`.
+- Keep work minimal, deterministic, inspectable, and reproducible.
+- Reuse schemas, preserve immutable/versioned history, and add no dependency or
+  frontend work unless explicitly required.
+- Do not create commits or branches unless explicitly asked.
+- Before finishing, inspect the diff/status, check scope, and report changed
+  files, tests, assumptions, known historical-artifact exceptions, and blockers.

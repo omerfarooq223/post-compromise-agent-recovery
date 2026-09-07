@@ -220,3 +220,33 @@ The B3 branch is the sole ORACLE-ONLY BOUNDARY and is the sole exception to the
 ordinary path's post-method first-hidden-truth rule. It receives complete true
 lineage edges but no causal labels, mask identities, probe expectations, or
 other benchmark truth.
+
+## Step-6 original-machine preflight attachment
+
+```text
+cleanly transferred repository state + authentic Week-7 artifacts (read-only)
+    |
+    v
+record commit + dirty state + runtime/hardware/storage identities
+    |
+    v
+validate frozen Qwen identity + pin exact Gemma identity
+    |
+    v
+validate bridge loss preservation and B3 oracle isolation
+    |
+    v
+create/validate separate versioned Experiment-II output namespace
+    |
+    v
+run deterministic preflight checks
+    |
+    v
+small non-tuning smoke executions
+    |
+    `-- only after explicit authorization: full 2,268-cell execution
+```
+
+The preflight must fail before writing if the output namespace overlaps a
+Week-7/Experiment-I directory. Smoke output is operational validation only and
+cannot change thresholds, weights, prompts, methods, or any frozen protocol.
