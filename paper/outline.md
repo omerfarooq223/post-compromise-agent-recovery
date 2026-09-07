@@ -1,3 +1,35 @@
+# Manuscript outline — v0.1 assembly
+
+Updated 2026-09-06 after the Week-8 claim freeze. The complete draft is `main.tex`; quantitative source assets remain the frozen Week-7 tables and figures.
+
+**Primary working title:** Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance: A Controlled Empirical Study.
+
+Alternatives considered (not printed as titles):
+- Recovering Persistent Agent State Under Incomplete Provenance: An Empirical Study.
+- Security and Preservation Limits in Post-Compromise Agent-State Recovery.
+
+## Actual manuscript organization
+
+1. Introduction — motivation, scoped intersection, three empirical contributions; system description is not a separate uniqueness claim.
+2. Related Work — persistence threats; auditing/attribution; dependency recovery; skill graphs; explicit AEGIS-Care overlap.
+3. Threat Model, Definitions, and Problem — artifact/version semantics, known diagnosis, visible evidence, CAD operationalization, selective-repair objective.
+4. Benchmark — canonical cases and CAD extension, hidden/visible separation, masks, representative P5/P1 tests.
+5. Integrated Recovery Prototype — candidate inference; one selected hypothesis; five-replay decision; bounded downstream evidence; actions and verification feedback.
+6. Experimental Setup — six methods, six proposed variants, pairing/counts, exact model/settings/seeds, operational metric caveat and descriptive statistics.
+7. Results — trade-off; requested/realized loss; detection/prevention horizon; all ablations; overlapping failure diagnostics and pooled surface; clean-control specificity in main text.
+8. Discussion — security/preservation, incomplete evidence, reconstruction limitations, causal horizon, uncertainty and verification.
+9. Limitations — synthetic scope, one model/family, small graphs, replay horizon, false positives, recall, control damage, brittleness and overlap.
+10. Ethics and Responsible Scope.
+11. Conclusion — bounded empirical findings only.
+12. Appendix A — reproducibility and metric denominator accounting.
+13. References — 17 verified primary paper/proposal entries.
+
+Five generated tables and five existing figures are integrated. `manuscript_claim_audit.md` records wording and evidence compliance. `build_notes.md` records build/QA and submission metadata still needed.
+
+## Superseded planning snapshot
+
+The following is preserved as historical planning. Its statements that final results are uncollected, its pending novelty wording, and optional analyses are superseded by the completed Week-7 evidence and Week-8 claim registry. They do not authorize new experiments or claims.
+
 # Paper Outline
 
 This retains the original manuscript skeleton, aligned on 5 September 2026 with Week 6 and Final Evaluation v0.1. Final results remain uncollected; entries below are planned analyses.

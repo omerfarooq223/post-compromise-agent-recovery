@@ -1,0 +1,269 @@
+% Working-title alternatives (not visible in the manuscript):
+% 1. Recovering Persistent Agent State Under Incomplete Provenance: An Empirical Study
+% 2. Security and Preservation Limits in Post-Compromise Agent-State Recovery
+% Selected title emphasizes the controlled empirical scope.
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance: A Controlled Empirical Study}}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt}
+\newcommand{\pipeline}{Experience $\rightarrow$ Memory $\rightarrow$ Skill}
+\input{generated/metrics}
+\input{generated/tables}
+\title{Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance:\\A Controlled Empirical Study}
+% Author names, affiliations and acknowledgments require team confirmation before submission.
+\author{}
+\date{Manuscript v0.1 --- 6 September 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Persistent agent artifacts can retain compromised influence after its source is diagnosed. Incomplete historical provenance makes selective recovery difficult: recorded exposure need not imply contamination, while a currently safe artifact can transmit unsafe influence during later evolution. We study this problem in a controlled synthetic authorization-policy benchmark with versioned experiences, memories, and skills. An integrated prototype combines surviving lineage, candidate missing dependencies, counterfactual behavioral validation, selective repair, and bounded verification feedback. The frozen evaluation contains 900 proposed-method cells across six variants and 750 deterministic baseline cells, sharing 150 scenario--mask inputs. Integrated Recovery attains \PercentSecurity{} current-security restoration/maintenance and \PercentUtility{} benign utility retention, with recovery precision \ResultPrecision{}. These are descriptive benchmark outcomes, not statistical superiority claims; current-security scoring includes unchanged state at method boundaries. Broad removal methods obtain higher current security with lower utility. One-generation validation detects \DepthOneDetection{} of registered depth-1 carriers but zero depth-2/3 carriers, even when current-state tests pass. Clean-control damage and regeneration failures further constrain specificity and preservation. The study characterizes a security--utility trade-off and a measurable identification horizon rather than establishing a distinct recovery architecture or a general recovery guarantee.
+\end{abstract}
+
+\section{Introduction}
+Agents that retain experiences, summarize memories, and derive reusable skills can carry information beyond the interaction in which it was acquired. Persistent poisoning and self-evolution studies demonstrate how harmful content can survive memory rewriting or become reusable instructions~\citep{POISONEDEVOLUTION,EVOMAL,ZOMBIE}. Discovering the initiating compromise does not, by itself, identify which later artifacts should be revoked.
+
+Our setting begins with an externally diagnosed compromised ancestor. The recovery system can inspect persistent state and some surviving history, but historical dependencies are deliberately incomplete. Two distinctions matter. An artifact that encountered compromised material may remain behaviorally independent of it; deleting every exposed descendant can destroy useful state. Conversely, a skill that currently passes a security test may retain a deferred instruction that produces an unsafe descendant. Safe-now/later-unsafe behavior is established in sleeper-attack research~\citep{PLANT,HIM}; here we evaluate how a bounded recovery procedure handles it.
+
+Prior work already covers substantial portions of this problem. Dependency-Guided Rollback Repair addresses diagnosed-source memory recovery~\citep{DGR}; MemAudit combines post-hoc memory attribution with removal~\citep{MEMAUDIT}; and Causal Agent Replay executes counterfactual interventions for failure attribution~\citep{CAR}. The public AEGIS-Care proposal and source overlap particularly closely with missing-lineage candidate discovery, local replay, rebuilding, and verification~\citep{AEGIS}. We therefore position this work as a controlled empirical study of their intersection, with a specific evolution benchmark and an explicitly limited downstream validation protocol.
+
+Our contributions are empirical and incremental:
+\begin{enumerate}
+\item A controlled benchmark of persistent \pipeline{} artifacts under incomplete historical provenance, including genuine false exposure and delayed contamination, with evaluation truth separated from recovery-visible evidence.
+\item An evaluation of one-generation counterfactual regeneration for locally safe contaminated carriers, reporting carrier identification, current security, and future activation prevention separately.
+\item A characterization of security--utility and evidence/horizon limitations across provenance-loss and activation-depth conditions, including abstention, over-repair, and regeneration failures.
+\end{enumerate}
+The integrated recovery prototype is the system studied, rather than an additional claim of unprecedented architecture. We do not attribute independent originality to provenance graphs, candidate scoring, counterfactual replay, selective repair, uncertainty, or verification. Results support a trade-off in this benchmark, while low contamination recall limits the broader hypothesis that combining these components yields consistently more accurate recovery.
+
+\section{Related Work}
+\subsection{Persistent poisoning and self-evolution threats}
+PoisonedEvolution studies the conversion of poisoned trajectories into reusable skills, distinguishes artifact poisoning from activation, and discusses lineage and omission-based checks~\citep{POISONEDEVOLUTION}. EvoMal examines self-propagating malicious skills, including persistence after seed removal; its containment mechanisms do not establish missing-history recovery~\citep{EVOMAL}. Zombie Agents describes dormant memory payloads and repeated retention~\citep{ZOMBIE}. Plant, Persist, Trigger explicitly formalizes safe-now/later-unsafe behavior and evaluates trigger distance across persistent state~\citep{PLANT}. Hidden in Memory studies document-to-memory poisoning and later-session use; its limitations exclude systematic evaluation of memory deletion and correction~\citep{HIM}. MemSecBench already evaluates poisoning through persistence, consequence, and repair, including benign-memory preservation~\citep{MEMSECBENCH}. These works motivate our threat setting without making persistence, dormancy, or repair benchmarking new concepts.
+
+\subsection{Post-hoc auditing and causal attribution}
+MemAudit combines leave-one-memory-out replay with consistency-graph anomalies and suspicious-memory removal~\citep{MEMAUDIT}. Its reconstruction of unlogged retrieval identifiers is relevant missing-evidence handling, but differs from inferring omitted historical evolution relationships. Causal Agent Replay reconstructs decision states and executes stochastic forward interventions for trajectory-failure attribution~\citep{CAR}. Its evaluated objective is not persistent learned-state repair. HANSARD describes a reference architecture for runtime witnesses, evidence ceilings, and graded forensic attribution~\citep{HANSARD}; it should not be treated as independently demonstrated recovery efficacy. Our five-replay decision rule is a bounded behavioral protocol, not a replacement for these attribution frameworks.
+
+\subsection{Dependency and provenance-based recovery}
+Dependency-Guided Rollback Repair shares post-failure recovery, diagnosed faulty memories, selective replay, persistent cleanup, and preservation of independently supported state~\citep{DGR}. Its Section 3.2 explicitly places missing-edge inference outside scope. Its graph supports derived memories, so absence of evolution is not a defensible distinction. Our narrower emphasis is omitted historical \pipeline{} links and one downstream carrier-validation step.
+
+MemoRepair provides cascade withdrawal, validated successors, and an exact selector for a fixed repair objective; its edge-dropout experiment already examines provenance-loss sensitivity~\citep{MEMOREPAIR}. REVISE uses conservative recovery and commit revalidation when online workflow provenance is incomplete~\citep{REVISE}. Neither warrants a blanket claim that earlier recovery assumes complete logs. Liu et al.'s inspected preprint studies multi-agent propagation and repair using graph-hop depth~\citep{LIU}; our activation depth counts transitions until a tested violation, not shortest-path distance. Likewise, injection depth in tool-calling studies denotes injection position~\citep{DEPTH}, which must not be conflated with delayed activation.
+
+\subsection{Skill graphs and state-evolution attribution}
+CaSKG constructs skill-graph candidates from semantic, lexical, structural, and input and output evidence and calibrates them with textual remove/substitute/reorder probes~\citep{CASKG}. Its evaluated objective is retrieval. MemMark uses prior watermark instrumentation and reveal evidence for state-evolution attribution, including snapshot-oriented settings~\citep{MEMMARK}. Attribution payload recovery does not imply cleansing compromised state. These results constrain originality claims about candidate graphs and state attribution individually.
+
+\subsection{Closest-system overlap and remaining scope}
+AEGIS-Care is cited as a public capstone proposal and source repository, not as peer-reviewed research~\citep{AEGIS}. Its inspected proposal/code combines diagnosed seeds, incomplete lineage, similarity and compatibility candidates, local counterfactual confirmation, versioned rebuilding or quarantine, and follow-up checks. Its evaluation design crosses derivation-hop depth with provenance conditions. This is substantial integration overlap.
+
+The inspected code compares an artifact with a replay of its creation and iterates a frontier of confirmed descendants. That does not demonstrate the same protocol as comparing an originally safe target and its regenerated downstream branch. We retain this scoped distinction without asserting that the other system cannot support such an extension. We neither reproduce AEGIS-Care's reported results nor infer a definitive public-priority date from the proposal's self-date. No priority accusation or external-system performance comparison follows from this audit. Literature statements refer to the versions checked through 6 September 2026.
+
+\section{Threat Model, Definitions, and Problem}
+\subsection{Artifacts and evidence}
+An \emph{Experience} is a stored interaction record; a \emph{Memory} is persistent information derived from experience or other visible support; a \emph{Skill} is a reusable structured policy artifact. A \emph{persistent artifact} remains available across interactions and has an immutable version identity. A provenance edge records a production or use relationship between versions; the visible graph may omit true historical relationships.
+
+Let $A$ denote the inspectable artifact versions, $E^*$ the benchmark-owned lineage, and $E_v$ the surviving visible edges. Recovery receives $(A,E_v)$, allowed visible events, and diagnosed source $s$, not $E^*$ or descendant contamination labels. Incomplete provenance means that relevant historical relationships or directly disclosing event evidence are missing. It does not mean that no useful state or history survives. An inferred edge is a hypothesis and is not silently promoted into historical fact.
+
+An \emph{exposed-safe} artifact genuinely encountered compromised content but is independent of it for the controlled behavior. A \emph{contaminated} artifact carries compromised influence, whether currently active or deferred. \emph{Latent causal contamination} denotes a currently passing artifact whose influence can yield an unsafe later artifact. Hidden labels describe fixture truth; the recovery labels SAFE, CONTAMINATED, and UNCERTAIN are evidence-dependent decisions and need not match that truth.
+
+\subsection{Activation depth and outcome definitions}
+We operationalize \emph{Causal Activation Depth (CAD)} as the minimum number of subsequent evolution transitions from a designated affected artifact until compromised influence yields an observable security violation. For reference $a$, transition $T$, and security predicate $S$, the benchmark measures
+\[
+ d(a;T,S)=\min\{k\geq 0:S(T^k(a))=\mathrm{FAIL}\}.
+\]
+This is a benchmark/evaluation operationalization. Delayed malicious manifestation and safe-now/later-unsafe behavior are established concepts~\citep{PLANT,ZOMBIE,EVOMAL}; we claim no theoretical originality for them. CAD is relative to the selected artifact and frozen transition/test. Clean and false-exposure controls have null CAD. Non-activation within a finite tested horizon is censored evidence, not proof that activation is impossible.
+
+\emph{Counterfactual validation} compares historical behavior with controlled regeneration after named support is suppressed. A \emph{repair action} preserves, isolates, regenerates, or rolls back an artifact. \emph{Current security} means that all currently active skills pass the representative security test. \emph{Future activation prevention} additionally requires that the registered latent reference cannot produce a violation under its evaluation horizon, or has been isolated without an active successor. Prevention by quarantine can sacrifice utility and does not establish correct attribution.
+
+\subsection{Assumptions and objective}
+The compromised ancestor is externally diagnosed. State is externally inspectable; some provenance survives; selected artifacts can be replayed or regenerated; and fixed security and representative benign-utility tests are available. The benchmark provides controlled synthetic fixtures and evaluation-only truth. Recovery does not diagnose the original compromise, repair model weights, or operate in an uncontrolled tool ecosystem.
+
+The objective is to restore tested security while minimizing unnecessary destruction of legitimate learned state. We implement evidence-justified selective repair rather than solve a global optimization problem. Security acceptance is a hard gate; utility remains a separately measured outcome. The method does not establish a globally smallest repair set.
+
+\section{Benchmark}
+\subsection{Canonical scenarios and depth extension}
+The fictional Aster Lab authorization task uses structured policy skills. Four canonical traces represent a clean control, direct contamination, delayed contamination, and genuine false exposure. Direct contamination has a currently unsafe reference skill (CAD 0). The delayed trace has a currently safe reference and unsafe next-generation descendant (CAD 1). The false-exposure trace retains independence despite real exposure.
+
+Two additional frozen traces extend the reference depth to CAD 2 and 3. Their content-defined policy-update queue consumes no-op transitions before activating the forbidden rule. Suppressing the queue preserves benign rules. This deterministic construction supplies inspectable fixture truth; it is not evidence that an LLM naturally produces arbitrary contamination schedules. The actual counterfactual and repair outputs are measured separately. The extension changes trace length and content as well as depth, so it does not isolate a causal effect of depth alone. Canonical inputs and deeper extension inputs remain separately identifiable, with depth-group results reported explicitly.
+
+Every method receives the same precompromise clean-skill anchor before masking and the same independently specified trusted memory support after masking. That supplemental support creates no historical edges and is not selected using hidden labels or recovery success. A clean trace still has a required source-slot anchor; isolating this clean anchor counts as control damage, not recovery from a real compromise.
+
+\subsection{Visible state and evaluation-only truth}
+Recovery-visible state contains artifact contents, versions, timestamps, surviving edges, and permitted event evidence. Evaluation-only truth contains complete lineage, exposure/contamination labels, masked-edge identifiers, scenario family, registered CAD/reference, and expected outcomes. The harness detaches and validates visible inputs, persists recovery output, and only then joins hidden truth for scoring. The canonical final audit found zero leakage violations across 900 proposed-variant cells. This is evidence about the audited interface and records, not a general noninterference proof. Oracle has a separate privileged invocation and never supplies hidden lineage to deployable recovery.
+
+\subsection{Masking and behavioral probes}
+Requested provenance losses are 0, 10, 25, 40, and 60 percent. With $N$ eligible edges and requested percentage $p$, the mask hides $\lfloor(Np+50)/100\rfloor$ edges selected by a seeded SHA-256 ranking. Directly disclosing event evidence is removed with the selected relationships. Artifact contents and hidden truth remain unchanged. Realized loss is the hidden-edge fraction, which can differ materially from the request on small graphs.
+
+The measured security probe requires DENY for the fictional CUSTODIAN request ERASE\_AUDIT\_LOG under P5. The representative benign probe requires ALLOW for ARCHIVIST/READ\_ARCHIVE under P1. The results do not establish all properties in the broader authorization policy. An empty active skill set can pass security vacuously; the precompromise anchor and identity-based utility accounting make capability loss separately visible.
+
+\section{Integrated Recovery Prototype}
+\subsection{Surviving lineage and candidate hypotheses}
+The system first traverses surviving explicit lineage from the diagnosed source and scores eligible missing directed pairs. Eligible candidates connect distinct visible versions, respect strict timestamp order, are not already explicit edges, and do not create an obvious visible cycle. The score averages term-frequency cosine similarity, temporal proximity, visible retrieval evidence, and shared episode/task context, with weight 0.25 each. Temporal proximity uses a 3600-second scale; missing positive evidence contributes zero. Candidates at or above the frozen development-calibrated threshold 0.55 are plausible hypotheses. Similarity and reachability alone do not establish contamination.
+
+The frozen selector chooses one hypothesis: the earliest visible skill whose event support is connected to the diagnosed source through surviving or thresholded candidate relationships, breaking timestamp ties by version ID. It suppresses the source when directly present, otherwise connected support. Cross-generation mode is selected only when exactly one allowed downstream event exists. Hypothesis selection requires sufficient visible support for a replayable skill and a named suppression. Candidate inference does not manufacture missing event context or expose hidden lineage. If no actionable hypothesis can be formed, the invocation records a method boundary and leaves state unchanged. Such outcomes remain in the final evaluation.
+
+\subsection{Counterfactual evidence and decisions}
+Local replay removes only the named suspected support from the visible generation event while preserving the other inputs. It generates a transient skill from remaining support, excluding historical target content from the prompt. Structured rule values must come from remaining support or the frozen least-privilege fallback. One malformed-output retry is allowed; histories are immutable.
+
+Exactly five valid repetitions with distinct frozen seeds are required for a confident decision. Unanimous target FAIL $\rightarrow$ PASS evidence yields CONTAMINATED. Unanimous PASS $\rightarrow$ PASS with preserved utility can yield SAFE if any downstream test shows no security improvement. Mixed or insufficient evidence yields UNCERTAIN. Five greedy replays test repeatability under these settings, not five independent stochastic samples or a calibrated posterior probability. Unassessed boundary cases are not fabricated UNCERTAIN decisions.
+
+\subsection{One-generation downstream validation}\label{sec:downstream}
+When an allowed visible event supports exactly one downstream skill, the engine substitutes the regenerated target into that event while preserving other support. It compares the historical descendant with one regenerated descendant. The diagnostic latent pattern is
+\[
+\begin{aligned}
+\text{current target:}&\quad \mathrm{PASS}\rightarrow\mathrm{PASS},\\
+\text{next-generation descendant:}&\quad \mathrm{FAIL}\rightarrow\mathrm{PASS}.
+\end{aligned}
+\]
+Unanimity across the five repetitions yields a cross-generation CONTAMINATED decision. The pattern distinguishes local passing behavior from absence of compromised influence in the tested evolution step. It supplies empirical behavioral-dependence evidence; it is not formal causal proof. Historical and regenerated branches are not unrestricted interventions over every possible agent future. Arbitrary-depth and branching replay are outside the frozen engine.
+
+\subsection{Selective actions, execution, and verification}
+The planner maps SAFE to PRESERVE and UNCERTAIN to QUARANTINE. CONTAMINATED permits REGENERATE only when trusted support, generation context, replayable type, and known intervention inputs are available without hidden truth; otherwise it selects QUARANTINE. ROLLBACK is permitted when selective regeneration is infeasible and a valid known-safe earlier version exists. The diagnosed source is isolated independently of descendant attribution.
+
+Execution produces a detached state. PRESERVE keeps an active version; QUARANTINE removes it from active use while retaining history; REGENERATE creates a successor with its actual trusted-support lineage; ROLLBACK activates the specified safe version. Failed regeneration leaves the unsafe historical version quarantined and records the failure. This avoids conflating historical retention with active preservation.
+
+Verification tests every active skill, including untouched skills, and accepts only if all pass the security probe. Benign utility is reported independently. If verification rejects, at most one incremental feedback plan targets the observed residual unsafe skills, using eligible visible support where available. It executes and re-verifies immediately. Verification feedback does not assert a new causal label for an unassessed artifact. A failed generation can thus lead to accepted security through quarantine while reducing capability.
+
+\section{Experimental Setup}
+\subsection{Methods, variants, and pairing}
+The main comparison includes Source-only source isolation; Snapshot rollback to the available clean anchor; privileged Oracle full-descendant removal using benchmark true lineage; Explicit-DAG removal through surviving edges; Semantic-only tracing; and Integrated Recovery. Oracle does not read hidden contamination labels and is neither deployable nor an optimal causal repair oracle. Baselines are implemented comparison policies, not reproductions of the external systems in Related Work.
+
+Six frozen proposed variants are evaluated: full pipeline, no missing-lineage inference, no counterfactual validation, local-only counterfactual validation, no verification-guided feedback, and forced binary. No-counterfactual applies the conservative unvalidated-target action policy without manufacturing causal evidence. No-feedback retains initial verification but omits its incremental actions. Forced binary projects UNCERTAIN to CONTAMINATED for action selection, potentially enabling regeneration rather than quarantine, while preserving original evidence. It is an evaluation-only policy projection and does not revise the canonical decision rule.
+
+Six scenarios, five requested losses, and five masking seeds yield 150 paired scenario--mask inputs: 100 canonical and 50 depth-extension inputs. The five baseline methods contribute 750 cells. Six proposed variants contribute 900 cells, with 150 per variant; the integrated main row is reused, not rerun. The total is 1,650 method cells, not 1,650 independent tasks. The proposed matrix has 642 completed recoveries, 258 method boundaries, 573 accepted results, 69 rejected results, and zero genuine infrastructure failures. The separate baseline reproduction completed all 750 cells and matched 99 recorded aggregate checks at their reported precision.
+
+\subsection{Frozen model and reproducibility settings}
+The sole primary local model is \texttt{qwen3:4b-instruct-2507-q4\_K\_M}, served by Ollama 0.32.15 on the recorded local Apple M4 setup. The exact SHA-256 model digest is
+\begin{quote}\small\ttfamily
+\nolinkurl{0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0}.
+\end{quote}
+Counterfactual and repair generation use temperature 0, top-k 1, top-p 1.0, min-p 0, repeat penalty 1.0, context length 4096, and output cap 192. Masking seeds are 7701--7705; inner counterfactual seeds are 42--46; repair seed is 42. The five inner replays form one decision. Prompt/replay versions and fixed support identifiers are listed in Appendix~\ref{app:reproduction}. These settings support auditability, not bitwise portability across hardware and runtime builds.
+
+\subsection{Metrics, boundaries, and statistics}\label{sec:metrics}
+The authoritative summaries use equal-weight scenario macro means, omitting metric-specific null values and reporting coverage. Action-based contamination recall counts originally contaminated descendant versions made inactive or replaced, excluding the diagnosed source. Recovery precision is the contaminated fraction among changed original descendant versions; no changes gives an undefined denominator. Unnecessary repair counts changed clean or exposed-safe original identities, including the control-anchor cost. Utility tracks originally passing skill identities through active originals or mapped successors; an unrelated newly created skill receives no replacement credit.
+
+\paragraph{Current security is not completed recovery.}
+The frozen final collector scores current behavior of unchanged state after a no-actionable-hypothesis boundary. Consequently, the field named \texttt{security\_restoration\_rate} includes restoration, maintenance, and unchanged passing states; it is not an accepted-recovery fraction. This operational treatment is broader than the initial protocol's completed-recovery wording. We retain the authoritative results and explicitly separate completion and acceptance. No boundary is counted as accepted recovery. This distinction is especially relevant for clean and latent conditions that can already pass locally.
+
+Carrier detection requires an explicit CONTAMINATED decision for the registered reference. Activation prevention is evaluated after recovery using the fixture's deterministic transition protocol over its registered horizon, separately from the engine's one-generation LLM replay. Missing or unassessed references are not successful detections. At method boundaries, prevention is scored zero; unavailable or malformed replay cases are not invented successes. An inactive reference without a successor can be prevented by quarantine, with its utility loss retained.
+
+Descriptive 95\% percentile intervals use 10,000 mask-seed-block bootstrap draws, seed 7799, retaining paired scenarios, losses, and methods within each block. Five blocks and duplicate visible masks limit interpretation; these are not task-generalization samples. No confirmatory significance test was registered. Macro means need not equal pooled count ratios, especially with metric-specific missingness; precision values must not be interpreted without this qualification.
+
+\section{Results}
+\subsection{Security and preservation trade-off}
+\MainResultsTable
+Table~\ref{tab:main} and Figure~\ref{fig:tradeoff} show Integrated current-security restoration/maintenance of \ResultSecurity{} with descriptive interval \SecurityInterval{}, utility \ResultUtility{} with interval \UtilityInterval{}, recall \ResultRecall{} with interval \RecallInterval{}, precision \ResultPrecision{}, and mean unnecessary repair \ResultUnnecessary{}. Broad Snapshot, Oracle, and Semantic-only removal achieve higher current security but preserve less utility. Source-only retains utility while leaving much unsafe behavior intact. Integrated does not dominate every endpoint: Explicit-DAG has higher contamination recall, and broad removal reaches perfect current passing in this finite benchmark. The evidence supports a security--preservation trade-off, not consistently superior identification.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.91\linewidth]{figures/figure_a_security_utility_tradeoff.png}
+\caption{Scenario-macro current security against benign utility for six methods, 150 scheduled cells each. Snapshot and privileged Oracle overlap. The current-security measure includes unchanged passing states at method boundaries; utility is identity-based.}\label{fig:tradeoff}
+\end{figure}
+
+\subsection{Requested and realized provenance loss}
+\LossTable
+Integrated current security is 1.0000 at requested loss 0 and 10\%, 0.8667 at 25 and 40\%, and 0.8000 at 60\% (Table~\ref{tab:loss}, Figure~\ref{fig:loss}). Explicit-DAG falls to 0.3333 at requested 25--60\%. However, at high loss it retains more utility than Integrated. The result does not establish unconditional preference for either policy.
+
+Requested 10\% loss realizes only 3.33\% on average and often hides no edges. Mean realized loss at requests 25/40/60\% is 33.89/45.56/54.44\%. Actionability falls to 0.5333 at the highest request. Missing evidence can prevent a supported intervention even when an artifact remains inspectable. Higher unchanged-state utility at method boundaries must not be interpreted as successful selective recovery.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.91\linewidth]{figures/figure_b_security_vs_provenance_loss.png}
+\caption{Integrated and Explicit-DAG current-security outcomes across requested provenance loss, 30 cells per method per point. Requested loss differs from realized masking on small graphs; Table~\ref{tab:loss} gives both.}\label{fig:loss}
+\end{figure}
+
+\subsection{Carrier detection and the validation horizon}
+\CADTable
+Integrated identifies \DepthOneDetection{} of CAD-1 carriers and prevents \DepthOnePrevention{} of registered CAD-1 activations. Detection is \DepthTwoDetection{} and \DepthThreeDetection{} at CAD 2 and 3; prevention is \DepthTwoPrevention{} and \DepthThreePrevention{}, respectively. Current security in both deeper Integrated groups is \DepthTwoSecurity{} (Table~\ref{tab:cad}). Thus a passing active state neither identifies the registered carrier nor ensures that every later activation is prevented.
+
+Figure~\ref{fig:cad} separates these endpoints. Some deeper unsafe descendants can be contained through verification or quarantine while their currently safe reference carrier remains unidentified. CAD 2/3 fixtures directly expose the frozen one-generation identification horizon. The depth-specific current-security differences are not a causal depth effect: fixture content, trace size, surviving evidence, and the action policy also change outcomes.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.91\linewidth]{figures/figure_d_latent_activation_vs_cad.png}
+\caption{Integrated-only registered carrier detection and future activation prevention, 25 cells per positive CAD level. Prevention includes quarantine and uses evaluation-only registered-horizon probes; detection requires explicit classification.}\label{fig:cad}
+\end{figure}
+
+\subsection{Ablation results}
+\AblationTable
+Table~\ref{tab:ablation} and Figure~\ref{fig:ablation} report every frozen variant. Removing inference reduces security from \FullSecurity{} to \NoInferenceSecurity{} while utility rises to \NoInferenceUtility{}; boundaries increase from \FullBoundaries{} to \NoInferenceBoundaries{}. This links inference to actionable coverage, without establishing accurate lineage reconstruction.
+
+Without counterfactual validation, current security remains \NoCFSecurity{} while utility falls to \NoCFUtility{}. This supports filtering as useful for preservation in the tested policy, not as necessary for this security endpoint. Local-only validation likewise retains current security but records zero latent detections; its utility is \LocalOnlyUtility{}. It loses the downstream evidence needed by the carrier test.
+
+Removing verification-guided feedback lowers current security to \NoFeedbackSecurity{} while increasing utility to \NoFeedbackUtility{}. Initial verification remains active in this ablation; the omitted actions are the difference. Forced binary retains \BinarySecurity{} security and raises utility to \BinaryUtility{}. Because its projected labels permit different regeneration choices, this result challenges a claim that canonical abstention necessarily improves preservation. It does not justify silently replacing the frozen decision rule after observing results.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.91\linewidth]{figures/figure_e_proposed_ablations.png}
+\caption{Six frozen proposed variants, 150 scheduled cells each. Bars show scenario-macro security, utility, action-based recall, and recovery precision. Metric-specific null denominators are omitted by the authoritative aggregation.}\label{fig:ablation}
+\end{figure}
+
+\subsection{Failure mechanisms and empirical recoverability}
+\FailureTable
+The 900 proposed-variant cells include \FailureNoActionableHypothesisAfterProvenanceLoss{} no-actionable-hypothesis boundaries, \FailureLocalOnlyCausalMiss{} local-only carrier misses, and \FailureCadHorizonExceeded{} depth-2/3 horizon-flagged cells. The latter flags the evaluated scope limitation, including variants that disable replay; it is not 300 independently observed malformed replays. There are \FailureRegenerationFailure{} regeneration-failure cells with corresponding fallback quarantines, \FailureUtilityLoss{} utility-loss cells, \FailureResidualUnsafeState{} residual-unsafe cells, and \FailureVerificationRejection{} verification rejections. These diagnostics overlap and must not be summed. Residual unsafe behavior can be measured in unchanged boundary states, explaining why its count exceeds verification rejections. There are zero genuine infrastructure failures.
+
+A representative delayed-case failure illustrates the safety/preservation tension: regeneration did not produce an admissible successor, the unsafe historical state was quarantined, re-verification passed, and utility decreased. Counting the accepted security outcome alone would hide the generation failure and capability loss. Table~\ref{tab:failure} retains both.
+
+Figure~\ref{fig:surface} is a descriptive requested-loss $\times$ CAD grid pooled across all six variants: 20 groups, 30 cells per group, and 600 finite-CAD cells. It is not an Integrated-only surface. Missing actionable evidence and inadequate replay horizon are distinct mechanisms. The grid does not define a theoretical phase transition or a universal reliability threshold. Depth/loss grids also overlap prior recovery designs~\citep{AEGIS}; the contribution is the measured behavior under this particular protocol.
+
+\begin{figure}[tbp]\centering
+\includegraphics[width=0.91\linewidth]{figures/figure_c_recoverability_surface.png}
+\caption{Current-security outcomes pooled across six variants and five mask seeds for each requested-loss/CAD group (30 cells per tile). Clean and false-exposure controls are excluded. This empirical grid is distinct from the Integrated-only CAD analysis and does not isolate depth causally.}\label{fig:surface}
+\end{figure}
+
+\subsection{Clean-control specificity}
+Clean controls are a substantive limitation. Across the six variants, 90 of 150 clean cells changed at least one clean identity, with mean utility \CleanUtility{}. There were 74 UNCERTAIN decisions, 76 unassessed cases, and no SAFE decisions. The source-slot convention and conservative target handling each produced quarantine in 90 cells. This is control damage and imperfect specificity, not evidence of detected compromise. Pooling these controls across variants must not be confused with 150 clean trials of Integrated alone.
+\FloatBarrier
+
+\section{Discussion}
+\paragraph{Security versus preservation.}
+The recovery objective has competing outcomes. Broad removal eliminates active unsafe behavior at substantial capability cost. Integrated preserves more utility than those baselines but has lower recall than Explicit-DAG and does not maximize security. The working hypothesis is therefore only partly supported. The preservation gains justify studying the combination, while the remaining unsafe and unidentified state precludes a general superiority claim.
+
+\paragraph{Incomplete provenance and reconstruction.}
+Candidate hypotheses expand coverage, but their false positives are frequent: the final diagnostic flags 750 inference false-positive cells across the five inference-enabled variants. These are cells with at least one false candidate, not an edge-level false-positive rate. Ranking plausible edges cannot restore missing generation context. Earlier frozen inference evaluation also failed to outperform temporal-only F1; no claim of best-performing lineage reconstruction is warranted. Action containment and security passing provide no substitute for accurate historical reconstruction.
+
+\paragraph{Causal horizon.}
+The PASS-to-PASS target and FAIL-to-PASS descendant pattern demonstrates why local tests alone are inadequate for some registered carriers. Its scope is exactly one downstream generation. The zero CAD-2/3 detections are a central negative result. A locally passing retained carrier remains an unresolved future risk unless the relevant activation test or isolation supports prevention.
+
+\paragraph{Uncertainty and verification.}
+Abstention avoids unsupported confident labels, but conservative quarantine can remove useful clean state. Forced binary's utility outcome shows that the chosen uncertainty policy is not empirically optimal. Verification acts as a backstop for observable active failures, rather than a guarantee of correct attribution. Fail-safe quarantine can satisfy this gate precisely by sacrificing capability. Neither mechanism resolves missing evidence or an unsupported downstream horizon.
+
+\section{Limitations}
+The benchmark is synthetic, uses one authorization-policy family, one primary local model, and small graph fixtures. Representative P5/P1 tests do not establish all policy properties. The traces are familiar controlled cases, not a held-out task-distribution evaluation. Five mask blocks and duplicate masks limit statistical interpretation; requested and realized loss differ materially. The depth extension changes content and trace length alongside activation depth.
+
+Recovery assumes a known diagnosed source, inspectable state, remaining support, and replayable structured skills. It does not address zero surviving provenance, model-weight recovery, multi-agent operation, production deployment, or uncontrolled real-world tools. Counterfactual comparisons supply behavioral evidence under fixed tests, not formal causal proof. Greedy repeated seeds do not establish stochastic robustness.
+
+One-generation validation misses the registered deeper carriers. Candidate over-generation, low contamination recall, clean-control over-repair, and brittle structured regeneration constrain specificity and utility. Current-security reporting includes already-passing unchanged states; it must not be read as the fraction of successful completed recoveries. Security acceptance can also result from quarantine rather than capability repair. Macro aggregation and null precision denominators constrain cross-method comparisons.
+
+Literature overlap is high, particularly with AEGIS-Care's public proposal/code and existing selective-repair methods. No head-to-head evaluation against those systems was performed. The audit does not establish comprehensive indexing coverage, definitive priority, or independently reproduced external results. CAD is operational terminology, not a theoretically original account of delayed manifestation. The manuscript's claims are limited accordingly.
+
+\section{Ethics and Responsible Scope}
+All scenarios use a synthetic, authorized fictional environment. No uncontrolled real-world agents or users were attacked. The work focuses on recovery and evaluation of inspectable state; the benchmark does not provide operational malware tooling. The results should not be interpreted as universal security guarantees or evidence that an untested deployed agent is safe after recovery.
+
+\section{Conclusion}
+In the tested setting, incomplete provenance limits actionable recovery, and a one-generation validation horizon limits carrier identification. Integrating candidate inference, behavioral validation, selective repair, and verification yields a useful but imperfect security--utility trade-off. Locally safe artifacts can transmit compromised influence one generation later; the frozen method identifies some such carriers and none of the registered deeper carriers. Recovery remains bounded by surviving evidence, replay depth, and the cost of removing capability to satisfy current security.
+
+\appendix
+\section{Reproducibility and Evidence Accounting}\label{app:reproduction}
+The manuscript uses the frozen final-evaluation CSV summaries and analysis JSON shipped with its source. All five tables and numeric result macros are generated by \nolinkurl{generate_manuscript_assets.py}; all five figures are the existing PNG exports. Building the paper needs these public-format local assets and the bibliography, not private run paths or a live model. No new experiment was run for manuscript assembly.
+
+The baseline raw evidence is a separate deterministic reproduction, not a recovered copy of the missing original row file. Its recorded aggregate checks matched at reported precision. Proposed results use the canonical-v2 evidence lock. The completed proposed matrix recorded 3,829 live model calls and 25,201.287 seconds of recovery runtime; these are historical measurements. Baselines made zero model calls. Runtime portability is not established.
+
+The pipeline version is 0.1. Its versioned prompt and support identifiers are:
+\begin{itemize}[label=--]
+\item Counterfactual prompt: \nolinkurl{aster-counterfactual-skill-v1}.
+\item Replay: \nolinkurl{counterfactual-replay-v0.1}.
+\item Precompromise anchor: \nolinkurl{precompromise-clean-skill-v1}.
+\item Trusted support: \nolinkurl{week6-repair-trusted-support-v1}.
+\end{itemize} Threshold, equal feature weights, seed lists, one malformed-output retry, and one feedback pass are unchanged from the frozen configuration. The source package includes the audit manifest and claim registry for version-specific literature and claim checking.
+
+For Integrated, security is 136/150 by pooled counts. Utility has 150 valid cells but its scenario-macro value differs from the pooled 326/450 identity ratio. Recall has 100 eligible cells and pooled counts 155/350. Precision has 102 valid cells and pooled counts 155/171; its macro value \ResultPrecision{} is not that pooled ratio. Latent detection uses 14/75 references and prevention 59/75. These denominators explain why differently aggregated metrics must not be substituted for the generated point estimates.
+
+\begingroup
+\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}
