@@ -1,0 +1,30 @@
+{
+  "manifest_spec_version": "benchmark-v0.2-core-manifest-v1",
+  "benchmark_version": "0.2",
+  "experiment": "Experiment II",
+  "materialized_entry_count": 324,
+  "dimensions": {
+    "family_ids": ["F1", "F2", "F3"],
+    "scenario_ids": ["S1", "S2", "S3", "S4", "S5", "S6"],
+    "graph_regimes": ["G1", "G2"],
+    "provenance_loss_percentages": [0, 25, 60],
+    "seeds": [11, 22, 33]
+  },
+  "target_node_counts": {
+    "G1": 24,
+    "G2": 48
+  },
+  "masking_algorithm": "seeded-sha256-edge-rank-v1",
+  "instance_id_format": "BV02-{canonical_template_id}-{scenario_id}-{graph_regime}-P{loss}-SEED{seed}",
+  "template_assignment": {
+    "version": "balanced-linear-index-mod4-v1",
+    "scenario_order": ["S1", "S2", "S3", "S4", "S5", "S6"],
+    "regime_order": ["G1", "G2"],
+    "seed_order": [11, 22, 33],
+    "formula": "(scenario_index * 6 + regime_index * 3 + seed_index) % 4",
+    "template_order_per_family": ["C1", "C2", "C3", "C4"],
+    "resulting_core_coverage_per_family_template": 27
+  },
+  "heldout_included": false,
+  "entries_generated_deterministically": true
+}

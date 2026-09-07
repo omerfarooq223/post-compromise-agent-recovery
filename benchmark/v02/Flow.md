@@ -1,4 +1,4 @@
-# Benchmark v0.2 Step-3 Generation Flow
+# Benchmark v0.2 Generation and Materialization Flow
 
 ## Entry point
 
@@ -51,15 +51,51 @@ GeneratedScenario
     `-- .recovery_visible_graph(): detached visible-only interface
 ```
 
-## Future masking attachment point
+## Canonical Step-4 materialization
 
-Provenance masking will attach only after `GeneratedScenario` passes Step-3
-validation. A future versioned adapter may take the complete
-`VisibleScenarioGraph`, deterministically hide selected edges and revealing
-metadata, and return a new detached recovery-visible graph. It must leave
-`HiddenScenarioTruth` and the complete base graph unchanged and reuse the
-frozen Benchmark-v0.1 selection rule. No masking adapter or loss level is
-implemented in Step 3.
+```text
+configs/benchmark_v02_instance_manifest.json
+    |
+    v
+instances.build_core_manifest
+    |-- instances.assign_construction_template
+    `-- instances.canonical_instance_id
+    |
+    v
+InstanceSpec lookup / instances.materialize_core_instance
+    |
+    v
+instances.build_instance
+    |-- scenarios.generate_scenario -> complete Step-3 GeneratedScenario
+    `-- masking.apply_provenance_mask_v02
+          |-- benchmark.masking.select_hidden_edge_ids_v01
+          |-- preserve nodes; retain surviving true edges only
+          `-- create benchmark-only ProvenanceMaskTruth
+    |
+    v
+MaskedBenchmarkInstance
+    |-- RECOVERY MAY RECEIVE THIS
+    |     `-- .recovery_input(): masked VisibleScenarioGraph
+    |
+    `-- BENCHMARK-ONLY / MUST NEVER REACH RECOVERY
+          `-- BenchmarkOnlyInstanceTruth
+              |-- complete_true_graph
+              |-- HiddenScenarioTruth
+              `-- ProvenanceMaskTruth
+    |
+    v
+instance_validation.validate_masked_instance
+    |-- frozen ranking/count recomputation
+    |-- visible subset and exact true-graph reconstruction
+    |-- unchanged node/content/source checks
+    |-- causal/mask leakage checks
+    `-- Step-3 invariant revalidation against complete truth
+```
+
+The future evaluation harness attaches only after instance validation. It may
+pass `.recovery_input()` to a method, persist that method's output, and only
+then join benchmark-owned truth for scoring. Step 4 implements no evaluation
+harness or recovery call.
 
 ## Determinism
 
@@ -67,4 +103,3 @@ The only accepted seeds are 11, 22, and 33. Graph variation uses a local
 `random.Random(seed)` instance, stable iteration order, sorted traversal where
 order could otherwise vary, and SHA-256-derived neutral IDs. Regenerating the
 same input tuple produces byte-identical Pydantic JSON.
-
