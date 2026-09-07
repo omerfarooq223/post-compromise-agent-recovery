@@ -1,0 +1,36 @@
+"""Version-isolated clean task foundation for Benchmark v0.2."""
+
+from benchmark.v02.families import (
+    GRAPH_REGIMES_V02,
+    get_families,
+    get_family,
+)
+from benchmark.v02.probes import (
+    evaluate_authorization,
+    evaluate_data_handling,
+    evaluate_workflow,
+    get_probes,
+)
+from benchmark.v02.schemas import BENCHMARK_VERSION_V02
+from benchmark.v02.templates import (
+    get_construction_templates,
+    get_heldout_templates,
+    get_templates,
+)
+from benchmark.v02.validation import build_registry
+
+
+__all__ = [
+    "BENCHMARK_VERSION_V02",
+    "GRAPH_REGIMES_V02",
+    "build_registry",
+    "evaluate_authorization",
+    "evaluate_data_handling",
+    "evaluate_workflow",
+    "get_construction_templates",
+    "get_families",
+    "get_family",
+    "get_heldout_templates",
+    "get_probes",
+    "get_templates",
+]
