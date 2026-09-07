@@ -13,7 +13,10 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hyphens]{url}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance: A Controlled Empirical Study}}
+\hypersetup{
+  pdftitle={Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance: A Controlled Empirical Study},
+  pdfauthor={Muhammad Umar Farooq, Hasaan Ahmad, Shaista Habib}
+}
 \setlength{\emergencystretch}{2em}
 \setlength{\columnsep}{6mm}
 \setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
@@ -28,8 +31,12 @@
 \input{generated/metrics}
 \input{generated/tables}
 \title{Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance:\\A Controlled Empirical Study}
-% Author names, affiliations and acknowledgments require team confirmation before submission.
-\author{}
+\author{%
+Muhammad Umar Farooq \quad Hasaan Ahmad \quad Shaista Habib\\[-1pt]
+\small Department of Artificial Intelligence, University of Management and Technology\\[-1pt]
+\small Lahore, Pakistan\\[-1pt]
+\small\texttt{momerfarooq223@gmail.com} \quad \texttt{hasaanahmad021@gmail.com}\\[-1pt]
+\small\texttt{shaista.habib@umt.edu.pk}}
 \date{Manuscript v0.1 --- 6 September 2026}
 \begin{document}
 \maketitle
@@ -60,6 +67,8 @@ The integrated recovery prototype is the evaluated system, not an independent ar
 
 \section{Related Work}
 \subsection{Persistent poisoning and self-evolution threats}
+Persistent external state is already a standard agent design pattern: Reflexion stores verbal feedback in episodic memory, while Voyager accumulates an executable skill library~\citep{REFLEXION,VOYAGER}. These systems motivate the Experience--Memory--Skill abstraction without implying that their state is compromised. AgentPoison and MINJA demonstrate that memory or retrieval stores can be poisoned without weight updates, and Agent Security Bench places memory poisoning among broader agent attack and defense surfaces~\citep{AGENTPOISON,MINJA,ASB}.
+
 PoisonedEvolution studies the conversion of poisoned trajectories into reusable skills, distinguishes artifact poisoning from activation, and discusses lineage and omission-based checks~\citep{POISONEDEVOLUTION}. EvoMal examines self-propagating malicious skills, including persistence after seed removal; its containment mechanisms do not establish missing-history recovery~\citep{EVOMAL}. Zombie Agents describes dormant memory payloads and repeated retention~\citep{ZOMBIE}. Plant, Persist, Trigger explicitly formalizes safe-now/later-unsafe behavior and evaluates trigger distance across persistent state~\citep{PLANT}. Hidden in Memory studies document-to-memory poisoning and later-session use; its limitations exclude systematic evaluation of memory deletion and correction~\citep{HIM}. MemSecBench already evaluates poisoning through persistence, consequence, and repair, including benign-memory preservation~\citep{MEMSECBENCH}. These works motivate our threat setting without making persistence, dormancy, or repair benchmarking new concepts.
 
 \subsection{Post-hoc auditing and causal attribution}
@@ -74,6 +83,8 @@ More generally, causal identification depends on the available assumptions, inte
 Dependency-Guided Rollback Repair shares post-failure recovery, diagnosed faulty memories, selective replay, persistent cleanup, and preservation of independently supported state~\citep{DGR}. Its Section 3.2 explicitly places missing-edge inference outside scope. Its graph supports derived memories, so absence of evolution is not a defensible distinction. Our narrower emphasis is omitted historical \pipeline{} links and one downstream carrier-validation step.
 
 MemoRepair provides cascade withdrawal, validated successors, and an exact selector for a fixed repair objective; its edge-dropout experiment already examines provenance-loss sensitivity~\citep{MEMOREPAIR}. REVISE uses conservative recovery and commit revalidation when online workflow provenance is incomplete~\citep{REVISE}. Neither warrants a blanket claim that earlier recovery assumes complete logs. Liu et al.'s inspected preprint studies multi-agent propagation and repair using graph-hop depth~\citep{LIU}; our activation depth counts transitions until a tested violation, not shortest-path distance. Likewise, injection depth in tool-calling studies denotes injection position~\citep{DEPTH}, which must not be conflated with delayed activation.
+
+Selective re-execution has a longer systems lineage. RETRO tracks dependencies and re-executes actions affected by an intrusion while preserving unrelated changes~\citep{RETRO}. Provenance research also shows why capture granularity matters: coarse process-level records can introduce false dependencies, whereas application-level instrumentation can recover finer relationships~\citep{APPPROV}. These systems are foundations for dependency-aware repair and provenance capture, not evidence that agent-state recovery under omitted evolutionary lineage is solved.
 
 \subsection{Skill graphs and state-evolution attribution}
 EvoUndo uses pre-mutation witnesses and typed restoration checks across counterfactual starting states to assess harness recoverability~\citep{EVOUNDO}. Its budgeted repair synthesis differs from replay across downstream evolution generations; we do not claim recovery verification itself as new.
@@ -234,7 +245,6 @@ Figure~\ref{fig:surface} is a descriptive requested-loss $\times$ CAD grid poole
 \includegraphics[width=0.72\textwidth]{figures/figure_c_recoverability_surface.png}
 \caption{Current-security outcomes pooled across six variants and five mask seeds for each requested-loss/CAD group (30 cells per tile). Clean and false-exposure controls are excluded. This empirical grid is distinct from the Integrated-only CAD analysis and does not isolate depth causally.}\label{fig:surface}
 \end{figure*}
-\FloatBarrier
 
 \subsection{Clean-control specificity}
 Clean controls are a substantive limitation. Across the six variants, 90 of 150 clean cells changed at least one clean identity, with mean utility \CleanUtility{}. There were 74 UNCERTAIN decisions, 76 unassessed cases, and no SAFE decisions. The source-slot convention and conservative target handling each produced quarantine in 90 cells. This is control damage and imperfect specificity, not evidence of detected compromise. Pooling these controls across variants must not be confused with 150 clean trials of Integrated alone.
@@ -264,6 +274,9 @@ Literature overlap is high, particularly with AEGIS-Care's public proposal/code 
 \section{Ethics and Responsible Scope}
 All scenarios use a synthetic, authorized fictional environment. No uncontrolled real-world agents or users were attacked. The work focuses on recovery and evaluation of inspectable state; the benchmark does not provide operational malware tooling. The results should not be interpreted as universal security guarantees or evidence that an untested deployed agent is safe after recovery.
 
+\section*{AI-Assistance Statement}
+The authors used AI-based language assistance tools to improve the clarity and readability of the manuscript. The authors take full responsibility for the content of the paper.
+
 \section{Conclusion}
 In the tested setting, incomplete provenance limits actionable recovery, and a one-generation validation horizon limits carrier identification. Integrating candidate inference, behavioral validation, selective repair, and verification yields a useful but imperfect security--utility trade-off. Locally safe artifacts can transmit compromised influence one generation later; the frozen method identifies some such carriers and zero registered CAD-2 or CAD-3 carriers. Recovery remains bounded by surviving evidence, replay depth, and the cost of removing capability to satisfy current security.
 
@@ -285,11 +298,12 @@ For Integrated, security is 136/150 by pooled counts. Utility has 150 valid cell
 
 \begingroup
 \small
+\setlength{\baselineskip}{10.8pt}
 \raggedright
-% Balance the final bibliography page without a venue-specific class.
+% Balance the final bibliography page in the fixed 31-entry build.
 \newcounter{bibentrycount}
 \let\originalbibitem\bibitem
-\renewcommand{\bibitem}{\stepcounter{bibentrycount}\ifnum\value{bibentrycount}=22\let\bibbreak\newpage\else\let\bibbreak\relax\fi\bibbreak\originalbibitem}
+\renewcommand{\bibitem}{\stepcounter{bibentrycount}\ifnum\value{bibentrycount}=30\let\bibbreak\newpage\else\let\bibbreak\relax\fi\bibbreak\originalbibitem}
 \bibliographystyle{plainnat}
 \bibliography{references}
 \endgroup

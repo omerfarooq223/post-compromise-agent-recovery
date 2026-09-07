@@ -101,17 +101,19 @@ def main() -> None:
     arrow(c, 170, 524, 205, 524)
     arrow(c, 340, 524, 375, 524)
     label(c, 272, 568, "versioned evolution", 13, False, MID, "center")
+    # Optional Skill -> Skill evolution is a loop, not a link into benchmark truth.
+    arrow(c, 425, 553, 425, 570, BLUE_DARK, 1.7)
+    c.setStrokeColor(color(BLUE_DARK))
+    c.setLineWidth(1.7)
+    c.line(425, 570, 495, 570)
+    arrow(c, 495, 570, 495, 553, BLUE_DARK, 1.7)
+    label(c, 460, 580, "optional Skill-to-Skill", 10, False, MID, "center")
 
     rounded_box(c, 555, 500, 190, 68, "Hidden benchmark truth\ncomplete lineage + labels", AMBER, AMBER_DARK, 14, True)
     rounded_box(c, 555, 413, 190, 68, "Recovery-visible input\nmasked lineage + evidence", BLUE, BLUE_DARK, 14, True)
     arrow(c, 650, 500, 650, 481, ROSE_DARK, 2.2)
     label(c, 657, 487, "mask", 12, True, ROSE_DARK)
-    c.setStrokeColor(color(AMBER_DARK))
-    c.setLineWidth(1.2)
-    c.setDash(4, 3)
-    c.line(745, 534, 1065, 534)
-    c.setDash()
-    label(c, 1055, 542, "evaluation only", 12, True, AMBER_DARK, "right")
+    label(c, 650, 579, "evaluation only", 11, True, AMBER_DARK, "center")
 
     label(c, 790, 568, "Scenario families", 14, True)
     pill(c, 785, 519, 122, "Clean", GRAY)
@@ -128,12 +130,12 @@ def main() -> None:
         "Missing-lineage\ncandidates",
         "Counterfactual\nvalidation",
         "SAFE /\nCONTAMINATED /\nUNCERTAIN",
-        "Selective\nrepair plan",
+        "Preserve / quarantine\nregenerate / rollback",
         "Execute +\nverify",
         "Accepted /\nrejected",
     ]
     for x, w, txt in zip(xs, widths, labels):
-        rounded_box(c, x, 245, w, 78, txt, TEAL, TEAL_DARK, 13, True)
+        rounded_box(c, x, 245, w, 78, txt, TEAL, TEAL_DARK, 12, True)
     for i in range(len(xs) - 1):
         arrow(c, xs[i] + widths[i], 284, xs[i + 1], 284, TEAL_DARK, 2.0)
 
@@ -147,7 +149,7 @@ def main() -> None:
     arrow(c, 862, 245, 862, 205, AMBER_DARK, 1.8, True)
     arrow(c, 862, 205, 708, 205, AMBER_DARK, 1.8, True)
     arrow(c, 708, 205, 708, 245, AMBER_DARK, 1.8, True)
-    label(c, 780, 189, "optional feedback repair after failed verification", 12, False, AMBER_DARK, "center")
+    label(c, 780, 189, "at most one feedback repair after failed verification", 12, False, AMBER_DARK, "center")
 
     # Evaluation band.
     arrow(c, 1008, 245, 1008, 131, AMBER_DARK, 2.0)

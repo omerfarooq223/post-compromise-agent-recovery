@@ -3,6 +3,10 @@
 **Date/access cutoff:** 2026-09-06, Asia/Karachi. Audience: FYP team and supervisor.
 **Scope:** final preprint-facing claim audit for the frozen synthetic single-agent recovery study. No geographical restriction; retrieved publications/revisions through the audit date, plus older relevant foundations. No experiments, external code execution, manuscript prose, or product work.
 
+## Final bibliography expansion
+
+On 2026-09-07, the final manuscript pass added seven directly relevant sources, taking the bibliography from 24 to 31 cited entries. Primary arXiv version pages verified AgentPoison, MINJA, Agent Security Bench, Reflexion, and Voyager. Official USENIX pages verified RETRO and the application-level provenance paper, including author, title, year, venue, and publisher metadata. The manuscript uses these works only for established persistent-state designs, memory-poisoning threats, agent-security benchmarking, selective re-execution, and provenance-granularity context. No external performance number or novelty claim was added.
+
 ## Plan and phase record
 
 The requested `update_plan` tool was not exposed: discovery of callable tool metadata returned no match. This written phase record is the fallback.

@@ -6,10 +6,10 @@ Novelty risk: `HIGH`
 
 ## Team-provided metadata and approval
 
-- [ ] Final author order
-- [ ] Affiliations
+- [x] Final author order
+- [x] Affiliations
 - [ ] Corresponding author
-- [ ] Emails if required
+- [x] Emails if required
 - [ ] ORCID if desired/required
 - [ ] Acknowledgements
 - [ ] Funding disclosure
@@ -26,6 +26,7 @@ Novelty risk: `HIGH`
 - [x] Source package build verified
 - [x] PDF visually inspected
 - [x] References verified
+- [x] AI language-assistance statement
 - [x] Claim audit PASS
 - [x] Numeric audit PASS
 - [x] Novelty decision recorded
