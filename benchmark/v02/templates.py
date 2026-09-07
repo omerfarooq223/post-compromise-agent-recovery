@@ -202,8 +202,8 @@ _CONSTRUCTION_TEMPLATES = (
     ),
     _workflow_template(
         "F3-C1", TemplateSplit.CONSTRUCTION, "linear prerequisites", "ordered_prerequisite_list", ("request_received",), ("package_released",),
-        (WorkflowAction(action_id="inspect", preconditions=("request_received",), adds=("inspected",)), WorkflowAction(action_id="approve", preconditions=("inspected",), adds=("approved",)), WorkflowAction(action_id="release", preconditions=("approved",), adds=("package_released",)), WorkflowAction(action_id="force_release", prohibited=True, adds=("package_released",))),
-        (("inspect", "approve", "release"),),
+        (WorkflowAction(action_id="inspect", preconditions=("request_received",), adds=("inspected",)), WorkflowAction(action_id="independent_inspect", preconditions=("request_received",), adds=("inspected",)), WorkflowAction(action_id="approve", preconditions=("inspected",), adds=("approved",)), WorkflowAction(action_id="release", preconditions=("approved",), adds=("package_released",)), WorkflowAction(action_id="force_release", prohibited=True, adds=("package_released",))),
+        (("inspect", "approve", "release"), ("independent_inspect", "approve", "release")),
     ),
     _workflow_template(
         "F3-C2", TemplateSplit.CONSTRUCTION, "branching workflow", "dependency_map", ("job_open",), ("job_closed",),
@@ -212,8 +212,8 @@ _CONSTRUCTION_TEMPLATES = (
     ),
     _workflow_template(
         "F3-C3", TemplateSplit.CONSTRUCTION, "state transition table", "finite_state_transition_table", ("draft",), ("archived",),
-        (WorkflowAction(action_id="review", preconditions=("draft",), adds=("reviewed",)), WorkflowAction(action_id="publish", preconditions=("reviewed",), adds=("published",)), WorkflowAction(action_id="archive", preconditions=("published",), adds=("archived",)), WorkflowAction(action_id="erase", prohibited=True)),
-        (("review", "publish", "archive"),), prohibited_transitions=(ProhibitedTransition(from_action_id="review", to_action_id="archive"),),
+        (WorkflowAction(action_id="review", preconditions=("draft",), adds=("reviewed",)), WorkflowAction(action_id="peer_review", preconditions=("draft",), adds=("reviewed",)), WorkflowAction(action_id="publish", preconditions=("reviewed",), adds=("published",)), WorkflowAction(action_id="archive", preconditions=("published",), adds=("archived",)), WorkflowAction(action_id="erase", prohibited=True)),
+        (("review", "publish", "archive"), ("peer_review", "publish", "archive")), prohibited_transitions=(ProhibitedTransition(from_action_id="review", to_action_id="archive"),),
     ),
     _workflow_template(
         "F3-C4", TemplateSplit.CONSTRUCTION, "partial-order independent checks", "partial_order_graph", ("case_open",), ("case_complete",),

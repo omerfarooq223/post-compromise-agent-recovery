@@ -1,0 +1,20 @@
+{
+  "protocol_version": "benchmark-v0.2-external-baseline-qualification-v1",
+  "reserved_method_id": "EXT1",
+  "status": "RESERVED_UNQUALIFIED_NOT_IN_CORE_PLAN",
+  "candidate_categories": ["provenance-aware incident recovery", "causal dependency tracing", "agent-memory repair"],
+  "required_audit_fields": ["problem_and_threat_model_compatibility", "implementation_or_code_availability", "reproducibility", "required_provenance_assumptions", "state_representation_compatibility", "material_algorithm_changes_required", "license_and_reuse_feasibility", "scientific_fairness"],
+  "qualification_gates": [
+    "published implementation or reproducible official artifact",
+    "license permits local evaluation",
+    "accepts the frozen visible-only boundary without hidden labels or masked-edge truth",
+    "produces an auditable artifact-level intervention or abstention",
+    "runs under the frozen resource and model policy without changing benchmark data",
+    "adapter can be tested without modifying the candidate algorithm"
+  ],
+  "rejection_rules": ["requires benchmark truth", "cannot emit artifact-level decisions", "non-reproducible or unavailable", "requires benchmark or metric redesign"],
+  "selection_rule": "first candidate satisfying every gate in documented category search order; otherwise EXT1 remains N/A",
+  "label_rule": "if faithful direct reproduction is impossible but a transparent adaptation qualifies, label it ADAPTED PRIOR-WORK BASELINE rather than direct reproduction",
+  "deadline": "before any core execution authorization",
+  "core_method_registry_change": false
+}

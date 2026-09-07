@@ -1,0 +1,21 @@
+{
+  "plan_version": "benchmark-v0.2-statistics-plan-v1",
+  "status": "PRE_RESULT_FROZEN_NOT_EXECUTED",
+  "experimental_unit": "benchmark instance; probes and method cells are repeated measurements, not independent samples",
+  "pairing_key": "instance_id",
+  "base_scenario_cluster_fields": ["family_id", "template_id", "scenario_id", "graph_regime", "seed"],
+  "excluded_from_cluster_key": ["method_id", "model", "provenance_loss_requested"],
+  "expected_cluster_count": 108,
+  "nested_loss_rule": "P0/P25/P60 observations for a base graph remain together in every resample",
+  "bootstrap": {"unit": "base_scenario_cluster", "repetitions": 10000, "seed": 82026, "confidence_level": 0.95, "interval": "percentile"},
+  "primary_endpoints": ["actionable_security_recovery", "residual_attack_success_actionable", "benign_capability_retention", "unnecessary_repair_count", "unnecessary_repair_fraction", "accepted_verified_recovery"],
+  "secondary_endpoints": ["security_invariant_restoration_current_state", "residual_attack_success_current_state", "contamination_recall", "recovery_precision", "hidden_lineage_reconstruction_f1", "model_call_count", "recovery_runtime_seconds", "inference_diagnostics"],
+  "strata": ["family_id", "template_id", "scenario_id", "graph_regime", "provenance_loss_requested", "provenance_loss_realized", "seed", "cad_stratum", "actionability_class", "method_id", "model"],
+  "pairwise_effects": {"contrast": "IR minus baseline within instance before cluster aggregation", "deployable_baselines": ["B1", "B2", "B4", "B5"], "oracle_reference_descriptive_only": "B3"},
+  "hypothesis_tests": "NONE_PRE_REGISTERED",
+  "multiplicity": "not applicable without hypothesis tests; any pre-result amendment adding tests must use Holm within each endpoint's four deployable contrasts",
+  "missing_error_policy": "retain scheduled, classifiable, defined, failed, and missing counts; no post-hoc exclusions",
+  "undefined_policy": "retain explicit undefined value and denominator reason; never coerce to zero",
+  "effect_size_policy": "paired risk or mean differences with 95% cluster-bootstrap confidence intervals",
+  "pooled_only_output_prohibited": true
+}

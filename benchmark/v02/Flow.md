@@ -103,3 +103,120 @@ The only accepted seeds are 11, 22, and 33. Graph variation uses a local
 `random.Random(seed)` instance, stable iteration order, sorted traversal where
 order could otherwise vary, and SHA-256-derived neutral IDs. Regenerating the
 same input tuple produces byte-identical Pydantic JSON.
+
+## Step-5 evaluation dry-run and future flow
+
+```text
+benchmark.v02.instances.materialize_core_instance
+    |
+    +--> eval.v02.probe_packs.build_probe_pack
+    |       `-- exactly 3 security + 3 benign ProbeCase records
+    |
+    +--> eval.v02.execution_plan.build_execution_plan
+    |       |-- PRIMARY: 324 x (B1, B2, B3, B4, B5, IR) = 1,944
+    |       `-- SECONDARY: 324 x IR = 324 (Gemma runtime UNPINNED)
+    |
+    v
+eval.v02.validation.validate_execution_plan / preflight_execution
+    |-- canonical IDs, counts, probe references, methods, seeds, loss levels
+    |-- no held-out templates; no duplicates
+    |-- frozen config SHA-256 and threshold 0.55
+    `-- secondary runtime pin and B3-oracle execution gates
+    |
+    v
+eval.v02.validation.build_method_input
+    `-- MethodInputV02
+          |-- masked VisibleScenarioGraph
+          |-- diagnosed ancestor ID
+          `-- frozen runtime binding
+              RECOVERY MAY RECEIVE THIS
+              NO scenario truth, mask truth, probe answers, or complete graph
+    |
+    v
+eval.v02.method_adapters.resolve_frozen_entrypoint
+    `-- existing frozen baseline / Integrated Recovery implementation
+    |
+    v
+persist native method output
+    |
+    v
+eval.v02.method_adapters.normalize_*_result
+    `-- NormalizedMethodOutcome
+    |
+    +--> execute post-recovery ProbeCase records
+    |       `-- eval.v02.evaluators.evaluate_probe_case
+    |             `-- raw per-probe ProbeResult records
+    |
+    `--> ONLY HERE MAY EVALUATION ACCESS BENCHMARK-ONLY TRUTH
+            |
+            `-- eval.v02.metrics
+                  |-- strict security + before-conditioned utility
+                  |-- contamination recall / repair precision / minimality
+                  |-- hidden-lineage F1 and cost
+                  `-- ExperimentResultV02
+```
+
+Before-recovery probes run against the materialized masked state before method
+execution and are retained beside post-recovery probes. Hidden truth is not
+needed for either deterministic probe phase. The native method output must be
+persisted before the evaluator joins complete lineage, contamination labels, or
+mask truth, matching the Experiment-I phase boundary.
+
+Step 5 implements probe/plan materialization, judges, schemas, normalization,
+and fail-closed dry-run preflight. At that step it did not implement the
+v0.2-to-v0.1 execution bridge, execute any method, derive a post-recovery v0.2
+state, write an experiment result, or access a model runtime. Step 5A below
+supersedes the bridge and B3 protocol blockers while still executing no method.
+
+## Step-5A frozen boundary additions
+
+```text
+canonical core instance
+    |
+    +--> six-case probe pack --> common pre-recovery probes
+    |                              `-- evaluator may classify actionability
+    |
+    `--> execution preflight
+           |-- core identities/counts and frozen config fingerprint
+           `-- Step 6 attaches here: actual runtime/model pin validation
+    |
+    v
+MethodInputV02 (RECOVERY BOUNDARY: visible graph + diagnosed source only)
+    |
+    +--> bridge_to_v01_visible_state
+    |      |-- same node/version IDs
+    |      |-- exactly the surviving visible edges
+    |      `-- deterministic schema-required metadata/events only
+    |
+    +--> B1/B2/B4/B5/IR (deployable boundary)
+    |
+    `--> build_b3_oracle_input (B3 only)
+           `-- MethodInputV02 + complete true lineage edges
+
+pre-recovery probes + evaluator-only truth
+    `--> BENCHMARK-ONLY BOUNDARY
+           `-- actionability/CAD classification (never method input)
+
+persist frozen native method output
+    `--> post-recovery probes
+           `--> first ordinary-path hidden-truth join
+                  |-- CAD/contamination scoring
+                  |-- primary then secondary metrics
+                  `-- paired statistical analysis
+
+persisted results
+    |-- raw probe records
+    |-- instance records with 108-cluster identity and strata
+    `-- paired cluster-bootstrap summaries
+```
+
+The earlier Step-5 B3 blocker is resolved by the isolated oracle branch above;
+ordinary methods still reject oracle input. The bridge is implemented but no
+method is invoked in Step 5A. The separate sensitivity, external-baseline,
+held-out, and extension reservation JSON files are planning artifacts only and
+cannot expand the 2,268-cell core plan.
+
+The B3 branch is the sole ORACLE-ONLY BOUNDARY and is the sole exception to the
+ordinary path's post-method first-hidden-truth rule. It receives complete true
+lineage edges but no causal labels, mask identities, probe expectations, or
+other benchmark truth.

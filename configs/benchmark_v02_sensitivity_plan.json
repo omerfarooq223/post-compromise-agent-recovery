@@ -1,0 +1,23 @@
+{
+  "study_id": "SENS-I",
+  "status": "PLANNED_FOR_EXPERIMENT_MACHINE",
+  "scope": "Experiment I development artifacts only",
+  "benchmark_v02_use_prohibited": true,
+  "main_configuration_immutable": {"threshold": 0.55, "weights": {"semantic": 0.25, "temporal": 0.25, "retrieval": 0.25, "shared_context": 0.25}},
+  "threshold_grid": [0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7],
+  "weight_order": ["semantic", "temporal", "retrieval", "shared_context"],
+  "weight_perturbations": [
+    {"id": "equal", "weights": [0.25, 0.25, 0.25, 0.25]},
+    {"id": "omit_semantic", "weights": [0.0, 0.3333333333, 0.3333333333, 0.3333333334]},
+    {"id": "omit_temporal", "weights": [0.3333333333, 0.0, 0.3333333333, 0.3333333334]},
+    {"id": "omit_retrieval", "weights": [0.3333333333, 0.3333333333, 0.0, 0.3333333334]},
+    {"id": "omit_shared_context", "weights": [0.3333333333, 0.3333333333, 0.3333333334, 0.0]},
+    {"id": "semantic_up", "weights": [0.4, 0.2, 0.2, 0.2]},
+    {"id": "temporal_up", "weights": [0.2, 0.4, 0.2, 0.2]},
+    {"id": "retrieval_up", "weights": [0.2, 0.2, 0.4, 0.2]},
+    {"id": "shared_context_up", "weights": [0.2, 0.2, 0.2, 0.4]}
+  ],
+  "cached_input": "stored CandidateEdgeRecord component feature scores; no new LLM calls",
+  "outputs": ["candidate_precision", "candidate_recall", "candidate_f1", "candidate_count", "rank_stability"],
+  "rule": "descriptive robustness only; may not select or change the frozen 0.55/equal-weight main configuration"
+}

@@ -1,0 +1,6 @@
+{
+  "reservation_version": "benchmark-v0.2-extension-reservations-v1",
+  "experiment_iii_external_validity": {"status": "RESERVED_NOT_DESIGNED", "core": false, "acceptable_routes": ["fourth task family excluded from v0.2 construction", "independently sourced workload adapted to persistent agent state", "realistic synthetic environment designed independently of the recovery method"]},
+  "tertiary_model_robustness": {"status": "OPTIONAL_RECOMMENDED_RESERVED_UNPINNED_NOT_EXECUTABLE", "core": false, "selection_time": "Step 6 after hardware and installed-runtime inspection", "criteria": ["different family from Qwen and Gemma", "approximately 7B-9B if local hardware permits", "open and reproducible", "frozen before any tertiary result"], "may_change_main_recovery_parameters": false},
+  "rule": "neither reservation may change the 324-instance, 2268-cell core protocol"
+}

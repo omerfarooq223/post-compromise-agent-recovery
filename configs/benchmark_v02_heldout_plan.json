@@ -1,0 +1,12 @@
+{
+  "plan_version": "benchmark-v0.2-heldout-plan-v1",
+  "status": "PRE_REGISTERED_NOT_MATERIALIZED_NOT_EXECUTED",
+  "templates": ["F1-H1", "F1-H2", "F2-H1", "F2-H2", "F3-H1", "F3-H2"],
+  "dimensions": {"scenarios": ["S1", "S2", "S3", "S4", "S5", "S6"], "graph_regimes": ["G1", "G2"], "provenance_loss": [0, 25, 60], "seeds": [11, 22, 33], "methods": ["B1", "B2", "B3", "B4", "B5", "IR"]},
+  "planned_instance_count": 648,
+  "planned_primary_cells": 3888,
+  "recovery_configuration": "identical frozen main configuration",
+  "post_core_lock": "no threshold, weight, prompt, method, bridge, or evaluator change is permitted between locking core results and held-out execution",
+  "access_rule": "do not materialize or inspect held-out outcomes until the 324-instance core protocol has executed and been locked",
+  "reporting_rule": "report separately as template generalization; never merge into the core confirmatory estimates"
+}
