@@ -2,7 +2,7 @@
 
 **Title:** Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance: A Controlled Empirical Study
 
-**Status:** Final QA build prepared for human review. It has not been submitted.
+**Status:** Final QA build prepared for human review. It has not been submitted. The source uses a neutral A4 two-column `article` layout rather than a venue template.
 
 ## Build
 
@@ -21,7 +21,7 @@ pdflatex main.tex
 pdflatex main.tex
 ```
 
-The package contains `main.tex`, `references.bib`, two generated table/macro files under `generated/`, and the five referenced PNG figures under `figures/`.
+The package contains `main.tex`, `references.bib`, two generated table/macro files under `generated/`, five referenced PNG result figures, and the vector architecture overview under `figures/`.
 
 The tables and numeric macros were generated from frozen Week-7 summaries. The research repository retains the generator, frozen summaries, claim audit, and literature audit. The submission package intentionally excludes raw experiment records and internal notes. A public code/evidence archive is not asserted until the team confirms a stable release location.
 

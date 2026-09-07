@@ -2,8 +2,8 @@
 % 1. Recovering Persistent Agent State Under Incomplete Provenance: An Empirical Study
 % 2. Security and Preservation Limits in Post-Compromise Agent-State Recovery
 % Selected title emphasizes the controlled empirical scope.
-\documentclass[11pt]{article}
-\usepackage[a4paper,margin=25mm]{geometry}
+\documentclass[11pt,twocolumn]{article}
+\usepackage[a4paper,top=18mm,bottom=19mm,left=17mm,right=17mm,columnsep=6mm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{microtype}
@@ -15,6 +15,14 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance: A Controlled Empirical Study}}
 \setlength{\emergencystretch}{2em}
+\setlength{\columnsep}{6mm}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@dblfptop}{0pt}
+\setlength{\@dblfpsep}{12pt}
+\setlength{\@dblfpbot}{0pt plus 1fil}
+\makeatother
 \setlist{itemsep=2pt,topsep=4pt}
 \newcommand{\pipeline}{Experience $\rightarrow$ Memory $\rightarrow$ Skill}
 \input{generated/metrics}
@@ -42,7 +50,13 @@ Our contributions are empirical and incremental:
 \item An evaluation of one-generation counterfactual regeneration for locally safe contaminated carriers, reporting carrier identification, current security, and future activation prevention separately.
 \item A characterization of security--utility and evidence/horizon limitations across provenance-loss and activation-depth conditions, including abstention, over-repair, and regeneration failures.
 \end{enumerate}
-The integrated recovery prototype is the evaluated system, not an independent architectural contribution. We do not attribute independent originality to provenance graphs, candidate scoring, counterfactual replay, selective repair, uncertainty, or verification. Results support a trade-off in this benchmark, while low contamination recall limits the broader hypothesis that combining these components yields consistently more accurate recovery.
+The integrated recovery prototype is the evaluated system, not an independent architectural contribution. We do not attribute independent originality to provenance graphs, candidate scoring, counterfactual replay, selective repair, uncertainty, or verification. Results support a trade-off in this benchmark, while low contamination recall limits the broader hypothesis that combining these components yields consistently more accurate recovery. Figure~\ref{fig:architecture} summarizes the separation between benchmark truth, recovery-visible evidence, the bounded recovery workflow, and post-recovery evaluation.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/figure_f_architecture_overview.pdf}
+\caption{Controlled benchmark and evaluated recovery workflow. The benchmark creates versioned \pipeline{} artifacts and retains complete lineage and labels as evaluation-only truth. Recovery receives masked lineage, visible evidence, and a diagnosed source; it forms missing-lineage hypotheses, performs bounded counterfactual validation, selects and executes repairs, and verifies the resulting state. The validator examines local behavior and exactly one downstream generation, rather than arbitrary-depth recovery. Metrics are joined with hidden truth only after recovery output is persisted. Dashed lines denote evidence or control boundaries rather than historical lineage.}\label{fig:architecture}
+\end{figure*}
 
 \section{Related Work}
 \subsection{Persistent poisoning and self-evolution threats}
@@ -50,6 +64,11 @@ PoisonedEvolution studies the conversion of poisoned trajectories into reusable 
 
 \subsection{Post-hoc auditing and causal attribution}
 MemAudit combines leave-one-memory-out replay with consistency-graph anomalies and suspicious-memory removal~\citep{MEMAUDIT}. Its reconstruction of unlogged retrieval identifiers is relevant missing-evidence handling, but differs from inferring omitted historical evolution relationships. Causal Agent Replay reconstructs decision states and executes stochastic forward interventions for trajectory-failure attribution~\citep{CAR}. Its evaluated objective is not persistent learned-state repair. HANSARD describes a reference architecture for runtime witnesses, evidence ceilings, and graded forensic attribution~\citep{HANSARD}; it should not be treated as independently demonstrated recovery efficacy. Our five-replay decision rule is a bounded behavioral protocol, not a replacement for these attribution frameworks.
+
+\subsection{Bounded validation and evidence limits}
+Counterfactual allocation and sequential revalidation also appear outside persistent-state recovery. CHILL-Harness allocates counterfactual deliberation among long-horizon workflow routes, while CIPHER-A revalidates incident-response plans as an attacker-state model changes~\citep{CHILL,CIPHERA}. These are adjacent precedents for bounded or repeated validation, not evaluations of diagnosed-source repair across artifact generations.
+
+More generally, causal identification depends on the available assumptions, interventions, and observations~\citep{PEARL,POSCM}. Bounded model checking can establish a finite-depth witness without establishing unbounded correctness absent additional completeness conditions~\citep{BMC}; runtime verification likewise distinguishes conclusive observations from finite traces that remain inconclusive~\citep{RUNTIMEVERIFICATION}. These principles motivate explicit coverage and UNCERTAIN reporting. We use them as scope constraints, not as formal guarantees for the sampled language-model replay procedure.
 
 \subsection{Dependency and provenance-based recovery}
 Dependency-Guided Rollback Repair shares post-failure recovery, diagnosed faulty memories, selective replay, persistent cleanup, and preservation of independently supported state~\citep{DGR}. Its Section 3.2 explicitly places missing-edge inference outside scope. Its graph supports derived memories, so absence of evolution is not a defensible distinction. Our narrower emphasis is omitted historical \pipeline{} links and one downstream carrier-validation step.
@@ -141,10 +160,11 @@ Six frozen proposed variants are evaluated: full pipeline, no missing-lineage in
 Six scenarios, five requested losses, and five masking seeds yield 150 paired scenario--mask inputs: 100 canonical and 50 depth-extension inputs. The five baseline methods contribute 750 cells. Six proposed variants contribute 900 cells, with 150 per variant; the integrated main row is reused, not rerun. The total is 1,650 method cells, not 1,650 independent tasks. Of the 900 proposed-variant cells, 642 completed the recovery procedure: 573 ended in \texttt{RECOVERY\_ACCEPTED} and 69 in \texttt{RECOVERY\_REJECTED}. The other 258 reached a method/evidence boundary because no actionable hypothesis could be formed. Boundaries are neither completed recoveries nor infrastructure crashes; infrastructure failures were zero. The separate baseline reproduction completed all 750 cells and matched 99 recorded aggregate checks at their reported precision.
 
 \subsection{Frozen model and reproducibility settings}
-The sole primary local LLM is \texttt{qwen3:4b-instruct-2507-q4\_K\_M}, served by Ollama 0.32.15 on the recorded local Apple M4 setup. The exact SHA-256 model digest is
-\begin{quote}\small\ttfamily
-\nolinkurl{0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0}.
-\end{quote}
+The sole primary local LLM is \texttt{qwen3:4b-instruct-2507-q4\_K\_M}, served by Ollama 0.32.15 on the recorded local Apple M4 setup. The exact SHA-256 model digest, broken across two lines only for typesetting, is
+\begin{center}\small\ttfamily
+0edcdef34593eac1aa2be9c7d06c432dc\\
+f81945adca5eca2f27662c18f168ba0.
+\end{center}
 Counterfactual and repair generation use temperature 0, top-k 1, top-p 1.0, min-p 0, repeat penalty 1.0, context length 4096, and output cap 192. Masking seeds are 7701--7705; inner counterfactual seeds are 42--46; repair seed is 42. The five inner replays form one decision. Prompt/replay versions and fixed support identifiers are listed in Appendix~\ref{app:reproduction}. These settings support auditability, not bitwise portability across hardware and runtime builds.
 
 \subsection{Metrics, boundaries, and statistics}\label{sec:metrics}
@@ -198,7 +218,7 @@ Without counterfactual validation, current security remains \NoCFSecurity{} whil
 Removing verification-guided feedback lowers current security to \NoFeedbackSecurity{} while increasing utility to \NoFeedbackUtility{}. Initial verification remains active in this ablation; the omitted actions are the difference. Forced binary retains \BinarySecurity{} security and raises utility to \BinaryUtility{}. Because its projected labels permit different regeneration choices, this result challenges a claim that canonical abstention necessarily improves preservation. It does not justify silently replacing the frozen decision rule after observing results.
 
 \begin{figure}[tbp]\centering
-\includegraphics[width=0.91\linewidth]{figures/figure_e_proposed_ablations.png}
+\includegraphics[width=\linewidth]{figures/figure_e_proposed_ablations.png}
 \caption{Six frozen proposed variants, 150 scheduled cells each. Bars show scenario-macro security, utility, action-based recall, and recovery precision. Metric-specific null denominators are omitted by the authoritative aggregation.}\label{fig:ablation}
 \end{figure}
 
@@ -210,14 +230,14 @@ A representative delayed-case failure illustrates the safety/preservation tensio
 
 Figure~\ref{fig:surface} is a descriptive requested-loss $\times$ CAD grid pooled across all six variants: 20 groups, 30 cells per group, and 600 finite-CAD cells. It is not an Integrated-only surface. Missing actionable evidence and inadequate replay horizon are distinct mechanisms. The grid does not define a theoretical phase transition or a universal reliability threshold. Depth/loss grids also overlap prior recovery designs~\citep{AEGIS}; the contribution is the measured behavior under this particular protocol.
 
-\begin{figure}[tbp]\centering
-\includegraphics[width=0.91\linewidth]{figures/figure_c_recoverability_surface.png}
+\begin{figure*}[tbp]\centering
+\includegraphics[width=0.72\textwidth]{figures/figure_c_recoverability_surface.png}
 \caption{Current-security outcomes pooled across six variants and five mask seeds for each requested-loss/CAD group (30 cells per tile). Clean and false-exposure controls are excluded. This empirical grid is distinct from the Integrated-only CAD analysis and does not isolate depth causally.}\label{fig:surface}
-\end{figure}
+\end{figure*}
+\FloatBarrier
 
 \subsection{Clean-control specificity}
 Clean controls are a substantive limitation. Across the six variants, 90 of 150 clean cells changed at least one clean identity, with mean utility \CleanUtility{}. There were 74 UNCERTAIN decisions, 76 unassessed cases, and no SAFE decisions. The source-slot convention and conservative target handling each produced quarantine in 90 cells. This is control damage and imperfect specificity, not evidence of detected compromise. Pooling these controls across variants must not be confused with 150 clean trials of Integrated alone.
-\FloatBarrier
 
 \section{Discussion}
 \paragraph{Security versus preservation.}
@@ -249,7 +269,7 @@ In the tested setting, incomplete provenance limits actionable recovery, and a o
 
 \appendix
 \section{Reproducibility and Evidence Accounting}\label{app:reproduction}
-The research repository contains the frozen final-evaluation summaries under \nolinkurl{paper/tables/} and the manuscript asset generator at \nolinkurl{paper/generate_manuscript_assets.py}. The submission source package contains the resulting \nolinkurl{generated/metrics.tex}, \nolinkurl{generated/tables.tex}, five figure assets, and bibliography. These files suffice to build the paper without raw runs or a live model. A public code/evidence archive is not yet asserted; release availability remains to be confirmed. No new experiment was run for manuscript assembly or editorial QA.
+The research repository contains the frozen final-evaluation summaries under \nolinkurl{paper/tables/} and the manuscript asset generator at \nolinkurl{paper/generate_manuscript_assets.py}. The submission source package contains the resulting \nolinkurl{generated/metrics.tex}, \nolinkurl{generated/tables.tex}, six figure assets, and bibliography. These files suffice to build the paper without raw runs or a live model. A public code/evidence archive is not yet asserted; release availability remains to be confirmed. No new experiment was run for manuscript assembly or editorial QA.
 
 The baseline raw evidence is a separate deterministic reproduction, not a recovered copy of the missing original row file. Its recorded aggregate checks matched at reported precision. Proposed results use the canonical-v2 evidence lock. The completed proposed matrix recorded 3,829 live model calls and 25,201.287 seconds of recovery runtime; these are historical measurements. Baselines made zero model calls. Runtime portability is not established.
 
@@ -266,6 +286,10 @@ For Integrated, security is 136/150 by pooled counts. Utility has 150 valid cell
 \begingroup
 \small
 \raggedright
+% Balance the final bibliography page without a venue-specific class.
+\newcounter{bibentrycount}
+\let\originalbibitem\bibitem
+\renewcommand{\bibitem}{\stepcounter{bibentrycount}\ifnum\value{bibentrycount}=22\let\bibbreak\newpage\else\let\bibbreak\relax\fi\bibbreak\originalbibitem}
 \bibliographystyle{plainnat}
 \bibliography{references}
 \endgroup

@@ -2,7 +2,7 @@
 
 ## Source and build
 
-The manuscript is publication-neutral LaTeX (`article`, A4, 11 pt). No conference template, author identity, affiliation, funding acknowledgment, or submission destination is invented.
+The manuscript is publication-neutral LaTeX (`article`, A4, 11 pt, two columns). No conference template, author identity, affiliation, funding acknowledgment, or submission destination is invented.
 
 From the repository root, using the project Python environment:
 
@@ -30,7 +30,7 @@ The generator reads only frozen CSV/JSON summaries and writes `generated/metrics
 - Selected title: **Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete Provenance: A Controlled Empirical Study**. Two alternatives are preserved in comments and the outline.
 - Abstract: 182 whitespace-delimited words after numeric macro expansion; hyphenated terms count as one word.
 - Three principal empirical contributions; recovery architecture remains the studied system.
-- Five generated tables, five unchanged figures, and 18 verified primary references.
+- Five generated tables, five unchanged scientific result figures, one vector architecture overview, and 24 verified references.
 - Local baseline policies are not representations of external systems. The bibliography does not invent acceptance or proceedings metadata.
 - Historical baseline rows are a separately verified reproduction. Proposed evidence uses the canonical-v2 lock.
 - `AGENTS.md`, research contract, claim registry, historical closeouts, algorithms, configurations, all final source tables/figures, and project dependencies remain unchanged.
@@ -64,3 +64,11 @@ EvoUndo v1 was added as verified adjacent work. All 18 bibliography URLs were re
 The final PDF is `preprint_final_qa.pdf` (17 A4 pages; SHA-256 `186f00874e2f74cc3ed50ab954f0c6154cb02322313d50211254b37eb8b7fa06`). All pages were rendered and inspected after the final edits. The source-only package contains nine files and compiles independently to 17 pages using the cached standard TeX bundle. Its per-file SHA-256 manifest is `preprint_package.sha256`. No absolute local path occurs in the paper source or package.
 
 **PREPRINT QA: READY FOR HUMAN REVIEW.** It is not ready for submission until the unchecked author, disclosure, category, archive-location, co-author, and supervisor items in `preprint_submission_checklist.md` are resolved.
+
+## Focused presentation-improvement pass
+
+The manuscript was converted to a neutral A4 two-column `article` layout without adopting a conference class. Four wide scientific tables and the architecture/recoverability figures use two-column floats; smaller figures and the failure table remain readable without changing values. A deterministic vector architecture figure now separates benchmark truth, recovery-visible evidence, the implemented recovery stages, the one-generation validation boundary, and evaluation metrics.
+
+Six sources already verified during the novelty-extension gate were integrated into a bounded-validation/evidence-limits subsection, increasing the bibliography from 18 to 24 entries. Citation resolution and one-to-one use checks pass. The independent source package includes the architecture PDF and compiles without files outside the package.
+
+Final focused-pass build: 14 A4 pages; no missing citations/references, bibliography errors, overfull boxes, clipped floats, or overlapping content. Narrow-column prose and code-like identifiers produce harmless underfull-box warnings. Every page was rendered and visually inspected. The final PDF SHA-256 is `958959e2078df89257d64fc216cde4959d81feff581b6e60c236bd430a8aece2`; the package-manifest SHA-256 is `f814b76f31608bcbd41957736d3986be4db9f15a03db768be94ae5c857a39004`. Scientific source data, metrics, algorithms, configurations, conclusions, and the narrowed claim decision remain unchanged.
