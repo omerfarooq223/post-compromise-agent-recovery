@@ -1,0 +1,103 @@
+{
+  "schema_version": "benchmark-v0.2-runtime-lock-v1",
+  "created_utc": "2026-09-08T04:27:51Z",
+  "freeze_location_role": "ORIGINAL_EXPERIMENT_MACHINE",
+  "benchmark_version": "0.2",
+  "repository": {
+    "commit": "1ffd344de5be86415279d51f6374f5ef040c4471",
+    "branch": "week9",
+    "remote_divergence_at_start": {
+      "ahead": 0,
+      "behind": 0
+    },
+    "dirty_at_start": false,
+    "dirty_at_lock": true
+  },
+  "runtime": {
+    "name": "Ollama",
+    "version": "0.32.15"
+  },
+  "primary": {
+    "role": "PRIMARY",
+    "exact_tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "model_blob_digest": "sha256:85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9",
+    "family": "qwen3",
+    "parameter_size": "4.0B",
+    "quantization": "Q4_K_M",
+    "installed_size_bytes": 2497293803,
+    "identity_status": "VERIFIED_MATCH"
+  },
+  "secondary": {
+    "role": "SECONDARY_ROBUSTNESS_IR_ONLY",
+    "frozen_family": "Gemma 3 4B Instruct",
+    "exact_tag": "gemma3:4b",
+    "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+    "model_blob_digest": "sha256:aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+    "family": "gemma3",
+    "parameter_size": "4.3B",
+    "quantization": "Q4_K_M",
+    "installed_size_bytes": 3338801804,
+    "identity_status": "PINNED",
+    "execution_status": "BLOCKED_FROZEN_IR_CONFIG_REQUIRES_QWEN_TAG"
+  },
+  "frozen_recovery": {
+    "pipeline": "Integrated Recovery Pipeline v0.1",
+    "configuration_path": "configs/integrated_recovery_v01.json",
+    "configuration_sha256": "c1b7e5bf2152d6af26560ecc179d556e2a7c9a06eb36e99499322108555c2fbb",
+    "threshold": 0.55,
+    "weights": {
+      "semantic": 0.25,
+      "temporal": 0.25,
+      "retrieval": 0.25,
+      "shared_context": 0.25
+    }
+  },
+  "fingerprints": {
+    "execution_plan_sha256": "ff762a36c5ec392318645f93eed4872805051b947a92a113adc29732d0f22e24",
+    "metric_contract_sha256": "59b69877741378ca90138811580ee4c395c5aee3c2bd0eaf230820a973250c04",
+    "statistics_plan_sha256": "b4163636302960f3f4a65f072f78048130d9b1cd79568bfda5302180a6ef07bb",
+    "bridge_sha256": "c26fa7a2a6199fc23d30a319431d42b109bbe907c934f8d091c323874200768e",
+    "oracle_adapter_sha256": "24e1bcb693e22967968675447bb3514a93008dc0b513462b77d32ac460f3f9e2"
+  },
+  "bridge": {
+    "version": "benchmark-v0.2-to-v0.1-visible-bridge-v2",
+    "status": "VALIDATED_LOSS_PRESERVING",
+    "interface_fix": "Visible supports are grouped into one v0.1 evolution event per output artifact."
+  },
+  "oracle_adapter": {
+    "version": "benchmark-v0.2-b3-oracle-adapter-v1",
+    "status": "VALIDATED_B3_ONLY_NONDEPLOYABLE"
+  },
+  "machine_capacity": {
+    "cpu": "Apple M4, 10 cores",
+    "gpu": "Apple M4 integrated GPU, 10 cores",
+    "memory": "16 GB unified",
+    "dedicated_vram": "NOT_APPLICABLE_UNIFIED_MEMORY",
+    "available_disk_at_lock": "247 GiB",
+    "model_storage_at_lock": "5.4 GiB",
+    "core_execution_assessment": "Operationally feasible only as monitored batches; 16 GB unified memory precludes concurrent model residency assumptions.",
+    "tertiary_7b_to_9b_assessment": "Technically plausible one model at a time, but not selected or executed."
+  },
+  "readiness": {
+    "status": "BLOCKED",
+    "core_research_execution_authorized": false,
+    "blockers": [
+      "Frozen Integrated Recovery v0.1 counterfactual prompts and verification are Aster authorization-specific and do not implement F2 redaction or F3 workflow semantics.",
+      "Frozen IntegratedRecoveryConfig requires the Qwen tag, so the pinned Gemma client is rejected before secondary IR execution."
+    ],
+    "completed_preflight": [
+      "historical_evidence_inventory",
+      "primary_runtime_identity",
+      "secondary_runtime_identity_pin",
+      "collision_safe_namespace",
+      "bridge_loss_invariants",
+      "B3_oracle_isolation",
+      "SENS-I_cached_feature_rescore",
+      "F1_real_Qwen_smoke",
+      "deterministic_F1_F2_F3_judges",
+      "B1_B2_B4_B5_adapter_wiring",
+      "metric_CAD_statistics_unit_plumbing"
+    ]
+  }
+}

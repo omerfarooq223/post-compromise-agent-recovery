@@ -17,9 +17,9 @@
     "method_ids": ["IR"],
     "method_cell_count": 324,
     "model_family": "Gemma 3 4B Instruct",
-    "exact_runtime_tag": null,
-    "exact_digest_or_hash": null,
-    "pinning_status": "UNPINNED_REQUIRED_BEFORE_EXECUTION"
+    "exact_runtime_tag": "gemma3:4b",
+    "exact_digest_or_hash": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+    "pinning_status": "PINNED"
   },
   "total_planned_method_cells": 2268,
   "heldout_included": false,

@@ -308,3 +308,53 @@ reconstruction or alteration of Experiment-I history. Experiment II must use a
 separate versioned output namespace, and the original machine must complete the
 Step-6 preflight before even a smoke execution. This is an operational handoff
 rule; it changes no benchmark, recovery method, metric, or research claim.
+
+## Step 6 experiment-machine findings
+
+The original experiment machine was authenticated by the matching frozen Qwen
+identity and surviving ignored Week-7 evidence. Historical files remain
+read-only. A new concise inventory records directory counts, sizes, and hashes;
+the authentic recovery manifest's `expected_cells` form is preserved rather than
+retroactively rewritten to the baseline reproduction's `planned_cells` form.
+
+Qwen remains locked to `qwen3:4b-instruct-2507-q4_K_M` at digest
+`0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0`.
+The Gemma family is now pinned to `gemma3:4b` at digest
+`a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a`.
+Pinning does not waive the frozen pipeline's Qwen-only model-tag check.
+
+Actual runtime validation found that bridge v1 created one v0.1 evolution event
+per visible edge, whereas the historical method requires one generation event
+per output containing all visible supports. Bridge v2 fixes only this interface
+shape by grouping the surviving visible edges by child. Artifact identity,
+content, type, and edge membership are unchanged; P25/P60 tests prove that no
+masked edge is reconstructed.
+
+The B3 adapter uses its isolated `OracleMethodInputV02` and invokes the unchanged
+historical typed entry point. Its minimal constructed container has no causal
+labels, CAD truth, mask identities, or expected actions. Ordinary adapters reject
+that input type, and B3 remains a descriptive nondeployable oracle.
+
+All operational smoke fixtures use `PF02-*` identifiers and four exclusion
+labels and are confined to `runs/experiment-II-v02/preflight-smoke/`. The failed
+bridge-v1 attempt is retained. The bridge-v2 F1 Qwen smoke succeeded; smoke
+quality was not interpreted and caused no tuning.
+
+SENS-I used the 150 authentic Experiment-I main-configuration candidate-feature
+caches. It ran exactly the 7 x 9 registered grid, made no model calls, and used
+no v0.2 or held-out data. Rank stability is implemented as tie-aware Spearman
+correlation against the equal-weight full-candidate ranking. SENS-I remains
+descriptive and did not alter 0.55 or the four equal weights.
+
+Core readiness is blocked by two frozen-interface incompatibilities. Integrated
+Recovery v0.1 embeds Aster authorization prompts and authorization-only final
+verification, so it cannot evaluate F2 redaction or F3 workflow semantics as
+their registered families without algorithmic change. Its configuration also
+accepts only the Qwen tag, so it rejects the pinned Gemma client. These failures
+are reported rather than fixed or tuned. The 324 instances, 1,944 Qwen cells,
+324 Gemma cells, and 2,268 total cells remain planned and unexecuted.
+
+The Experiment-II namespace is `runs/experiment-II-v02/`. A path guard rejects
+all outputs outside it and all known Week-1--Week-7 namespace names. Given 16 GB
+unified memory, any later authorized execution should be monitored and batched;
+the factorial must not be reduced. No tertiary model was selected or executed.

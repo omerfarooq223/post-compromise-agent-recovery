@@ -3,17 +3,22 @@
 from __future__ import annotations
 
 from importlib import import_module
+import hashlib
 from typing import Callable
 
 from pydantic import BaseModel, ConfigDict
 
 from baselines.schemas import BaselineResult
+from benchmark.schemas import BenchmarkScenarioV01, HiddenGroundTruthV01
+from eval.v02.bridge import BRIDGE_VERSION, bridge_to_v01_visible_state
 from eval.v02.schemas import (
     InferredEdge,
     MethodId,
     MethodStatus,
     NormalizedMethodOutcome,
+    OracleMethodInputV02,
 )
+from provenance.schemas import Edge, EdgeType
 from recovery.decision_schemas import CounterfactualDecisionLabel
 from recovery.pipeline import IntegratedRecoveryResult, PipelineOutcome
 
@@ -76,6 +81,7 @@ METHOD_ADAPTERS = (
     ),
 )
 _BY_ID = {adapter.method_id: adapter for adapter in METHOD_ADAPTERS}
+ORACLE_ADAPTER_VERSION = "benchmark-v0.2-b3-oracle-adapter-v1"
 
 
 def get_method_adapter(method_id: MethodId | str) -> MethodAdapterDescriptor:
@@ -101,6 +107,98 @@ def resolve_frozen_entrypoint(
         raise RuntimeError("B3 oracle input requires explicit oracle-path authorization")
     module_name, attribute = adapter.entrypoint.split(":", maxsplit=1)
     return getattr(import_module(module_name), attribute)
+
+
+def invoke_b3_oracle(
+    oracle_input: OracleMethodInputV02,
+    *,
+    execution_authorized: bool = False,
+) -> BaselineResult:
+    """Call B3's frozen typed entry point with complete lineage and no labels.
+
+    The historical ``BenchmarkScenarioV01`` container normally requires causal
+    label records and mask metadata even though B3 reads neither.  ``model_construct``
+    is deliberately used here to build the smallest nominally typed envelope that
+    the unchanged historical entry point accepts: detached visible state plus true
+    lineage only.  No contamination label, CAD value, mask ID, or expected action is
+    manufactured.
+    """
+
+    if not isinstance(oracle_input, OracleMethodInputV02):
+        raise TypeError("B3 requires OracleMethodInputV02")
+    entrypoint = resolve_frozen_entrypoint(
+        MethodId.FULL_DESCENDANT,
+        execution_authorized=execution_authorized,
+        oracle_protocol_authorized=True,
+    )
+    detached = oracle_input.model_copy(deep=True)
+    before = hashlib.sha256(
+        detached.model_dump_json().encode("utf-8")
+    ).hexdigest()
+    visible_state = bridge_to_v01_visible_state(detached.visible_input)
+    created_at = {
+        artifact.version_id: artifact.created_at
+        for artifact in visible_state.visible_artifacts
+    }
+    true_edges = [
+        Edge(
+            edge_id=edge.edge_id,
+            parent_version_id=edge.parent_id,
+            child_version_id=edge.child_id,
+            edge_type=EdgeType(edge.relation_type.value),
+            created_at=created_at[edge.child_id],
+            evidence={
+                "bridge_version": BRIDGE_VERSION,
+                "oracle_adapter_version": ORACLE_ADAPTER_VERSION,
+                "v02_visible_metadata": {
+                    item.key: item.value for item in edge.metadata
+                },
+            },
+        )
+        for edge in detached.true_lineage_edges
+    ]
+    hidden = HiddenGroundTruthV01.model_construct(
+        scenario_id=visible_state.scenario_id,
+        artifact_records=[],
+        true_lineage_edges=true_edges,
+        diagnosed_compromised_source_version_id=(
+            visible_state.diagnosed_compromised_source_version_id
+        ),
+    )
+    scenario = BenchmarkScenarioV01.model_construct(
+        scenario_id=visible_state.scenario_id,
+        scenario_family=None,
+        hidden_ground_truth=hidden,
+        visible_state=visible_state,
+        reproducibility=None,
+        masking_metadata=None,
+    )
+    result = entrypoint(scenario)
+    after = hashlib.sha256(
+        detached.model_dump_json().encode("utf-8")
+    ).hexdigest()
+    if before != after:
+        raise RuntimeError("B3 mutated its detached oracle input")
+    return result
+
+
+def invoke_ordinary_baseline(
+    method_id: MethodId | str,
+    method_input: object,
+    *,
+    execution_authorized: bool = False,
+) -> BaselineResult:
+    """Invoke B1/B2/B4/B5 while rejecting the oracle envelope by type."""
+
+    selected = MethodId(method_id)
+    if isinstance(method_input, OracleMethodInputV02):
+        raise TypeError("ordinary methods cannot accept OracleMethodInputV02")
+    if selected in {MethodId.FULL_DESCENDANT, MethodId.INTEGRATED_RECOVERY}:
+        raise ValueError("selected method is not an ordinary deterministic baseline")
+    entrypoint = resolve_frozen_entrypoint(
+        selected, execution_authorized=execution_authorized
+    )
+    return entrypoint(bridge_to_v01_visible_state(method_input))
 
 
 def normalize_baseline_result(
@@ -188,5 +286,8 @@ __all__ = [
     "get_method_adapter",
     "normalize_baseline_result",
     "normalize_integrated_recovery_result",
+    "invoke_b3_oracle",
+    "invoke_ordinary_baseline",
+    "ORACLE_ADAPTER_VERSION",
     "resolve_frozen_entrypoint",
 ]

@@ -1,0 +1,112 @@
+{
+  "schema_version": "experiment-i-local-artifact-inventory-v1",
+  "inventory_timestamp_utc": "2026-09-08T04:10:26Z",
+  "machine_role": "ORIGINAL_EXPERIMENT_MACHINE",
+  "authentication_basis": [
+    "exact frozen Qwen tag and digest are installed",
+    "authentic gitignored Week-7 recovery and baseline evidence is present",
+    "historical manifest records the same Python, OS, runtime, model tag, and digest"
+  ],
+  "historical_files_modified": false,
+  "status_vocabulary": [
+    "PRESENT_AUTHENTIC",
+    "MISSING",
+    "INCOMPLETE",
+    "NOT_APPLICABLE"
+  ],
+  "run_directories": [
+    {
+      "path": "runs/week7-final-recovery",
+      "status": "PRESENT_AUTHENTIC",
+      "recursive_file_count": 3612,
+      "recursive_size_bytes": 212513757,
+      "cell_file_count": 900,
+      "recovery_output_file_count": 900,
+      "attempt_record_file_count": 1800
+    },
+    {
+      "path": "runs/week7-final-baselines-reproduction",
+      "status": "PRESENT_AUTHENTIC",
+      "recursive_file_count": 1506,
+      "recursive_size_bytes": 16092639,
+      "cell_file_count": 750,
+      "baseline_output_file_count": 750
+    },
+    {
+      "path": "runs/week7-recovery-dry-run",
+      "status": "PRESENT_AUTHENTIC",
+      "recursive_file_count": 34,
+      "recursive_size_bytes": 3252430
+    }
+  ],
+  "key_files": [
+    {
+      "path": "runs/week7-final-recovery/aggregate.canonical.v2.json",
+      "status": "PRESENT_AUTHENTIC",
+      "size_bytes": 1819054,
+      "sha256": "6c2165ad53bd0401f4a76114d55319f2070baf95c3b7472bf219a4665a6cbba3",
+      "modified_local": "2026-09-06T02:28:07+05:00"
+    },
+    {
+      "path": "runs/week7-final-recovery/manifest.canonical.v2.json",
+      "status": "PRESENT_AUTHENTIC",
+      "size_bytes": 14554,
+      "sha256": "ab590d3e3325ab4dcdf555c38a1cb83f2264a321e25f41eaee17a90c0b03e9fb",
+      "historical_count_field": "expected_cells",
+      "expected_cells": 900,
+      "planned_cells_field_present": false,
+      "note": "The authentic canonical recovery manifest uses expected_cells; it was not retroactively edited."
+    },
+    {
+      "path": "runs/week7-final-recovery/evidence_audit.canonical.v2.json",
+      "status": "PRESENT_AUTHENTIC",
+      "size_bytes": 256,
+      "sha256": "81b56758cbcb6b8a614c3cae8d50f357c0ce25b77c3eee3edbcb0fee65b646d1"
+    },
+    {
+      "path": "runs/week7-final-recovery/results.jsonl",
+      "status": "PRESENT_AUTHENTIC",
+      "size_bytes": 11168376,
+      "sha256": "a7f0e5bd2a6dde90f65a80081e33e3a9b30bca381b8dfa0edab7064aa184a6ff"
+    },
+    {
+      "path": "runs/week7-final-baselines-reproduction/aggregate.json",
+      "status": "PRESENT_AUTHENTIC",
+      "size_bytes": 1499544,
+      "sha256": "424a39d872beb6ca3c07f1125daf04ae298eae480ba1fb7602fc569101e419ae"
+    },
+    {
+      "path": "runs/week7-final-baselines-reproduction/manifest.json",
+      "status": "PRESENT_AUTHENTIC",
+      "size_bytes": 442221,
+      "sha256": "99667ee5a63efac0faa3045cfaa48a8d3e93f599fb6e5b6351a4e7ba83fb5c03",
+      "historical_count_field": "planned_cells",
+      "planned_cells": 750
+    },
+    {
+      "path": "runs/week7-final-baselines-reproduction/results.jsonl",
+      "status": "PRESENT_AUTHENTIC",
+      "size_bytes": 5724632,
+      "sha256": "d5d4cad3edbf40ab3beecf86dd5002dd2563c60a68afd068c16d29f36b42b235"
+    }
+  ],
+  "sens_i_cached_features": {
+    "status": "PRESENT_AUTHENTIC",
+    "source": "runs/week7-final-recovery/recovery_outputs/*.json:inference_audit.candidate_rankings",
+    "registered_main_configuration_inputs": 150,
+    "component_fields": [
+      "semantic_score",
+      "temporal_score",
+      "retrieval_evidence_score",
+      "shared_context_score"
+    ],
+    "includes_below_threshold_candidates": true,
+    "new_model_calls_required": false
+  },
+  "known_week7_check_reconciliation": {
+    "status": "PRESENT_AUTHENTIC",
+    "week7_analysis_module": "8 passed",
+    "full_suite": "1189 passed",
+    "conclusion": "Earlier development-machine failures were artifact-availability/schema-availability issues only."
+  }
+}

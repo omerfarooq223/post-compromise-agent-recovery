@@ -242,11 +242,52 @@ create/validate separate versioned Experiment-II output namespace
 run deterministic preflight checks
     |
     v
-small non-tuning smoke executions
-    |
-    `-- only after explicit authorization: full 2,268-cell execution
+PREFLIGHT_ONLY fixtures (PF02-*; never core or held-out)
+    |-- F1 -> bridge v2 -> frozen IR -> normalized output -> persistence -> PASS
+    |-- F2/F3 -> bridge + deterministic judges/baselines -> PASS
+    `-- F2/F3 -> frozen IR semantic interface -> BLOCKED (authorization-specific)
+
+runtime lock
+    |-- exact Qwen identity -> MATCH
+    |-- exact Gemma identity -> PINNED
+    `-- frozen IR Gemma binding -> BLOCKED (Qwen-only config literal)
+
+CORE-RESULT BOUNDARY
+    `-- STOP: 324 instances / 2,268 cells remain PLANNED and unexecuted
 ```
 
 The preflight must fail before writing if the output namespace overlaps a
 Week-7/Experiment-I directory. Smoke output is operational validation only and
 cannot change thresholds, weights, prompts, methods, or any frozen protocol.
+
+The validated future ordinary path, once the pre-result interface blockers have
+an authorized resolution, is:
+
+```text
+runtime lock
+  -> execution preflight
+  -> MethodInputV02 (visible state + diagnosis only)
+  -> bridge v2 (IDs/types/content + exactly visible edges)
+  -> frozen method
+  -> persist native output
+  -> normalized outcome
+  -> post-recovery probes
+  -> deterministic evaluator
+  -> BENCHMARK-ONLY truth join
+  -> metrics
+  -> result persistence
+```
+
+The oracle branch diverges only after `MethodInputV02`:
+
+```text
+MethodInputV02 + complete true lineage only
+  -> OracleMethodInputV02
+  -> B3 typed adapter
+  -> frozen full-descendant entry point
+  -> ORACLE / NONDEPLOYABLE normalized outcome
+```
+
+No oracle object is accepted by B1, B2, B4, B5, or IR. Preflight smoke output
+cannot cross the core-result boundary, and held-out, EXT1, Experiment III, and
+tertiary-model paths remain closed.

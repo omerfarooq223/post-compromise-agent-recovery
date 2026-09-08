@@ -69,9 +69,11 @@ def load_execution_plan_spec() -> dict:
         "method_ids": ["IR"],
         "method_cell_count": 324,
         "model_family": "Gemma 3 4B Instruct",
-        "exact_runtime_tag": None,
-        "exact_digest_or_hash": None,
-        "pinning_status": "UNPINNED_REQUIRED_BEFORE_EXECUTION",
+        "exact_runtime_tag": "gemma3:4b",
+        "exact_digest_or_hash": (
+            "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a"
+        ),
+        "pinning_status": "PINNED",
     }:
         raise ValueError("secondary robustness metadata differs from the freeze")
     if specification.get("b3_oracle") != {
@@ -137,7 +139,7 @@ def build_primary_execution_plan() -> ExecutionPlan:
 
 
 def build_secondary_execution_plan() -> ExecutionPlan:
-    """Create 324 Integrated-Recovery-only cells with an unpinned Gemma runtime."""
+    """Create 324 Integrated-Recovery-only cells with the Step-6 Gemma pin."""
 
     cells = tuple(
         _cell(spec, MethodId.INTEGRATED_RECOVERY, PlanCohort.SECONDARY_ROBUSTNESS)

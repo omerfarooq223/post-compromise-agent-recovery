@@ -3,23 +3,32 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from typing import Protocol
 
 from agent.schemas import Experience, Memory, Skill
 from benchmark.schemas import VisibleBenchmarkState
 from benchmark.v02.scenario_schemas import ArtifactType
-from eval.v02.schemas import MethodInputV02
+from benchmark.v02.scenario_schemas import ProvenanceEdge, VisibleScenarioGraph
 from provenance.schemas import Edge, EdgeType, EvolutionEvent
 
 
-BRIDGE_VERSION = "benchmark-v0.2-to-v0.1-visible-bridge-v1"
+BRIDGE_VERSION = "benchmark-v0.2-to-v0.1-visible-bridge-v2"
 _EPOCH = datetime(2026, 1, 1, tzinfo=timezone.utc)
+
+
+class VisibleMethodInput(Protocol):
+    """Structural input shared by core and explicitly non-benchmark preflight."""
+
+    instance_id: str
+    recovery_visible_graph: VisibleScenarioGraph
+    diagnosed_compromised_ancestor_id: str
 
 
 def _metadata(entries: object) -> dict[str, str]:
     return {entry.key: entry.value for entry in entries}  # type: ignore[attr-defined]
 
 
-def bridge_to_v01_visible_state(method_input: MethodInputV02) -> VisibleBenchmarkState:
+def bridge_to_v01_visible_state(method_input: VisibleMethodInput) -> VisibleBenchmarkState:
     """Loss-preserving conversion using only fields already visible in v0.2.
 
     Synthetic timestamps encode the published node order solely because the v0.1
@@ -79,28 +88,41 @@ def bridge_to_v01_visible_state(method_input: MethodInputV02) -> VisibleBenchmar
         )
         for edge in graph.edges
     )
+    # v0.1 represents one generation as one event with all supports attached.
+    # Grouping by child is therefore schema compatibility, not edge inference:
+    # every parent below comes from an already-visible edge and no other source.
+    edges_by_child: dict[str, list[ProvenanceEdge]] = {}
+    for edge in graph.edges:
+        edges_by_child.setdefault(edge.child_id, []).append(edge)
     events = tuple(
         EvolutionEvent(
-            event_id=f"bridge-event:{edge.edge_id}",
-            event_type=f"bridge:{edge.relation_type.value}",
-            created_at=timestamps[edge.child_id],
-            input_version_ids=[edge.parent_id],
-            output_version_ids=[edge.child_id],
-            task_id=f"bridge-edge-task:{method_input.instance_id}:{edge.edge_id}",
-            episode_id=f"bridge-edge-episode:{method_input.instance_id}:{edge.edge_id}",
+            event_id=f"bridge-event:{child_id}",
+            event_type="bridge:visible-evolution",
+            created_at=timestamps[child_id],
+            input_version_ids=[
+                edge.parent_id
+                for edge in child_edges
+                if edge.relation_type.value != "retrieved_context"
+            ],
+            output_version_ids=[child_id],
+            task_id=f"bridge-child-task:{method_input.instance_id}:{child_id}",
+            episode_id=f"bridge-child-episode:{method_input.instance_id}:{child_id}",
             model_name="deterministic-v02-bridge",
             model_version=BRIDGE_VERSION,
             prompt_template_version="not-applicable",
             generation_config={},
             random_seed=0,
-            retrieved_context_ids=(
-                [edge.parent_id]
+            retrieved_context_ids=[
+                edge.parent_id
+                for edge in child_edges
                 if edge.relation_type.value == "retrieved_context"
-                else []
-            ),
-            metadata={"bridge_version": BRIDGE_VERSION},
+            ],
+            metadata={
+                "bridge_version": BRIDGE_VERSION,
+                "visible_edge_ids": [edge.edge_id for edge in child_edges],
+            },
         )
-        for edge in graph.edges
+        for child_id, child_edges in edges_by_child.items()
     )
     state = VisibleBenchmarkState(
         scenario_id=method_input.instance_id,

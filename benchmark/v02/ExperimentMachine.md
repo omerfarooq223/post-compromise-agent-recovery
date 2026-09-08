@@ -1,0 +1,82 @@
+# Experiment-II Machine Reconciliation
+
+**Role:** original Experiment-I / local-LLM machine  
+**Step:** 6 only; no core or held-out Benchmark-v0.2 execution  
+**Recorded:** 8 September 2026
+
+## Repository and environment
+
+- Commit: `1ffd344de5be86415279d51f6374f5ef040c4471`
+- Branch: `week9`; matched `origin/week9` at preflight start (0 ahead, 0 behind)
+- Initial worktree: clean; no ignored historical artifact was cleaned, reset, or edited
+- Python: 3.11.16; project environment packages are recorded in the runtime inventory
+- OS: macOS 26.5.2, arm64
+- Runtime: Ollama 0.32.15
+
+## Runtime identities
+
+- Primary: `qwen3:4b-instruct-2507-q4_K_M`, digest
+  `0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0`,
+  Q4_K_M, 4.0B. This exactly matches the Experiment-I freeze.
+- Secondary: `gemma3:4b`, digest
+  `a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a`,
+  Q4_K_M, 4.3B. The identity is pinned, but secondary execution is blocked
+  because frozen `IntegratedRecoveryConfig` accepts only the Qwen tag.
+
+## Capacity
+
+Apple M4 (10 CPU and 10 integrated GPU cores), 16 GB unified memory, and about
+247 GiB free after both models were installed. Model storage is about 5.4 GiB.
+The matrix is storage-feasible but should be run in monitored batches; concurrent
+model-residency assumptions are inappropriate. A later 7B--9B model appears
+technically plausible one at a time, but none was selected or run.
+
+## Historical evidence and SENS-I
+
+Authentic ignored Week-7 evidence is present: 900 recovery cells and outputs,
+1,800 recovery attempt records, and 750 reproduced baseline cells and outputs.
+The canonical recovery aggregate, audit, and manifest are present and hashed in
+`configs/experiment_i_local_artifact_inventory.json`. The authentic recovery
+manifest uses `expected_cells: 900`; it was not rewritten to add `planned_cells`.
+
+All 1,189 repository tests passed before Step-6 changes, including all eight
+current `test_week7_analysis.py` checks. The previously reported development
+checkout failures were therefore evidence-availability issues.
+
+Authentic cached CandidateEdgeRecord component scores exist for all 150
+registered Experiment-I main inputs. SENS-I completed over exactly seven
+thresholds and nine weight settings with no model calls or v0.2 data. Its output
+is under `runs/experiment-II-v02/sens-i-historical-20260908/`. It did not alter
+the frozen threshold 0.55 or equal 0.25 weights.
+
+## Bridge, oracle, and smoke
+
+Bridge v2 preserves artifact IDs, artifact types, content, and exactly the
+surviving edge set. P25 and P60 invariants prove that masked edges are not
+restored. The v2 interface fix groups visible supports into the single per-output
+evolution event required by frozen v0.1; it adds no edge or hidden truth.
+
+B3 reaches the unchanged historical typed entry point through a detached,
+minimal oracle adapter containing visible state plus complete true lineage only.
+It remains `ORACLE / NONDEPLOYABLE`; ordinary adapters reject its input type.
+
+The first F1 preflight retained the bridge-v1 event-shape failure. After bridge
+v2, the frozen Qwen F1 smoke completed successfully with five model calls and
+serialized native and normalized outputs. All smoke records are labelled
+`PREFLIGHT_ONLY`, `NOT_CORE`, `NOT_HELDOUT`, `NOT_FOR_ANALYSIS`, and
+`exclude_from_research_analysis = true`.
+
+## Namespace and readiness
+
+Experiment-II output is restricted to `runs/experiment-II-v02/`, with separate
+`preflight-smoke/`, `core-qwen/`, `robustness-gemma/`, `heldout/`, and
+`extensions/` areas. The guard rejects paths outside this root and all known
+Week-1--Week-7 namespaces.
+
+**Readiness: BLOCKED.** Integrated Recovery v0.1 hard-codes Aster authorization
+counterfactual prompts and authorization-only verification. It cannot consume F2
+redaction or F3 workflow semantics without an algorithmic change. The same
+frozen implementation also refuses the pinned Gemma tag. No such change was
+made, no core status was changed from `PLANNED`, and no core, held-out,
+Experiment-III, EXT1, or tertiary-model cell was executed.
+
