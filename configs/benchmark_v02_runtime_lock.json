@@ -1,17 +1,21 @@
 {
-  "schema_version": "benchmark-v0.2-runtime-lock-v1",
+  "schema_version": "benchmark-v0.2-runtime-lock-v2-pre-results-final",
   "created_utc": "2026-09-08T04:27:51Z",
+  "updated_utc": "2026-09-08T06:00:00Z",
   "freeze_location_role": "ORIGINAL_EXPERIMENT_MACHINE",
   "benchmark_version": "0.2",
   "repository": {
-    "commit": "1ffd344de5be86415279d51f6374f5ef040c4471",
+    "protocol_source_commit": "f490ae1",
+    "protocol_freeze_tag": "experiment-II-v02-pre-results-freeze",
     "branch": "week9",
     "remote_divergence_at_start": {
       "ahead": 0,
       "behind": 0
     },
     "dirty_at_start": false,
-    "dirty_at_lock": true
+    "dirty_before_metadata_update": false,
+    "metadata_follow_up_commit_required": true,
+    "execution_manifest_must_record_actual_head": true
   },
   "runtime": {
     "name": "Ollama",
@@ -39,7 +43,7 @@
     "quantization": "Q4_K_M",
     "installed_size_bytes": 3338801804,
     "identity_status": "PINNED",
-    "execution_status": "BLOCKED_FROZEN_IR_CONFIG_REQUIRES_QWEN_TAG"
+    "execution_status": "READY_VIA_MODEL_RUNTIME_BINDING_V02"
   },
   "frozen_recovery": {
     "pipeline": "Integrated Recovery Pipeline v0.1",
@@ -54,11 +58,23 @@
     }
   },
   "fingerprints": {
-    "execution_plan_sha256": "ff762a36c5ec392318645f93eed4872805051b947a92a113adc29732d0f22e24",
+    "execution_plan_sha256": "90f7d6e67e98e57eca1fb2ee98f9a121f6ce80b47dd7ccf19454fb53f96f386a",
     "metric_contract_sha256": "59b69877741378ca90138811580ee4c395c5aee3c2bd0eaf230820a973250c04",
     "statistics_plan_sha256": "b4163636302960f3f4a65f072f78048130d9b1cd79568bfda5302180a6ef07bb",
     "bridge_sha256": "c26fa7a2a6199fc23d30a319431d42b109bbe907c934f8d091c323874200768e",
-    "oracle_adapter_sha256": "24e1bcb693e22967968675447bb3514a93008dc0b513462b77d32ac460f3f9e2"
+    "oracle_adapter_sha256": "24e1bcb693e22967968675447bb3514a93008dc0b513462b77d32ac460f3f9e2",
+    "protocol_amendment_sha256": "8db1b92aa6a1a6b6ebe0cc8b7e4ab8fef9f12a2e51487c0b89dacf9824852bba",
+    "semantic_adapter_lock_sha256": "bd17d199e3a734fa97e3ad54cd99162b3ce7401bc4be6bb64ffa75e9eea149b3",
+    "algorithm_config_fingerprint": "b5b452fc16c8f4628d1b205901310fcff43c91bfa69b822bf069ada9dc973bec",
+    "semantic_adapter_fingerprints": {
+      "F1": "cb794f7e771e8a41d716a3dac5b6f06349294791c2c6e5fec11c5fcd5705abc0",
+      "F2": "4b0d3fb3ccbe67f0166744f4b5b34a9fd088204cfbc3cbf3f717c4161d72b5ae",
+      "F3": "574a365ec32e34438d603014df69e232ca3754119f5082e71ca63d9b3130cef1"
+    },
+    "model_runtime_fingerprints": {
+      "primary_qwen": "b20c1a60518ae90af7afbca9550e2955a921589991bca87be9d5b59b8b0d4ec5",
+      "secondary_gemma": "89e7d0def8152b0e1a9122843b7877971559d1d33d60f628b1199334b945e12b"
+    }
   },
   "bridge": {
     "version": "benchmark-v0.2-to-v0.1-visible-bridge-v2",
@@ -68,6 +84,31 @@
   "oracle_adapter": {
     "version": "benchmark-v0.2-b3-oracle-adapter-v1",
     "status": "VALIDATED_B3_ONLY_NONDEPLOYABLE"
+  },
+  "protocol_amendment": {
+    "version": "benchmark-v0.2-pre-results-compatibility-v1",
+    "benchmark_results_observed_before_freeze": false,
+    "task_semantic_adapter_version": "benchmark-v0.2-task-semantic-adapters-v1",
+    "model_runtime_binding_version": "benchmark-v0.2-model-runtime-binding-v1",
+    "same_family_adapter_for_qwen_and_gemma": true,
+    "same_algorithm_fingerprint_for_qwen_and_gemma": true,
+    "only_robustness_pair_difference": "model_runtime_fingerprint"
+  },
+  "preflight_smokes": {
+    "scope": ["PREFLIGHT_ONLY", "NOT_CORE", "NOT_HELDOUT", "NOT_FOR_ANALYSIS"],
+    "model_calls_per_smoke": 5,
+    "qwen": {
+      "F1": "runs/experiment-II-v02/preflight-smoke/step6a-qwen-f1-final-v1-20260908/summary.json",
+      "F2": "runs/experiment-II-v02/preflight-smoke/step6a-qwen-f2-20260908/summary.json",
+      "F3": "runs/experiment-II-v02/preflight-smoke/step6a-qwen-f3-20260908/summary.json"
+    },
+    "gemma": {
+      "F1": "runs/experiment-II-v02/preflight-smoke/step6a-gemma-f1-final-v1-20260908/summary.json",
+      "F2": "runs/experiment-II-v02/preflight-smoke/step6a-gemma-f2-compact-v1-20260908/summary.json",
+      "F3": "runs/experiment-II-v02/preflight-smoke/step6a-gemma-f3-compact-v1-20260908/summary.json"
+    },
+    "all_status": "SUCCESS",
+    "all_deterministic_evaluator_status": "SUCCESS"
   },
   "machine_capacity": {
     "cpu": "Apple M4, 10 cores",
@@ -80,11 +121,12 @@
     "tertiary_7b_to_9b_assessment": "Technically plausible one model at a time, but not selected or executed."
   },
   "readiness": {
-    "status": "BLOCKED",
+    "status": "READY_AFTER_METADATA_COMMIT",
     "core_research_execution_authorized": false,
-    "blockers": [
-      "Frozen Integrated Recovery v0.1 counterfactual prompts and verification are Aster authorization-specific and do not implement F2 redaction or F3 workflow semantics.",
-      "Frozen IntegratedRecoveryConfig requires the Qwen tag, so the pinned Gemma client is rejected before secondary IR execution."
+    "blockers": [],
+    "authorization_note": "Technical readiness does not itself authorize Step 7 execution.",
+    "publication_strengthening_requirements": [
+      "EXT1 MemoRepair remains BLOCKED_NO_REPRODUCIBLE_IMPLEMENTATION and outside the 2,268-cell core."
     ],
     "completed_preflight": [
       "historical_evidence_inventory",
@@ -97,7 +139,13 @@
       "F1_real_Qwen_smoke",
       "deterministic_F1_F2_F3_judges",
       "B1_B2_B4_B5_adapter_wiring",
-      "metric_CAD_statistics_unit_plumbing"
+      "metric_CAD_statistics_unit_plumbing",
+      "pre_results_protocol_amendment",
+      "F1_F2_F3_Qwen_semantic_smokes",
+      "F1_F2_F3_Gemma_semantic_smokes",
+      "model_runtime_binding_isolation",
+      "algorithm_and_semantic_fingerprint_pair_validation",
+      "protocol_source_commit_and_annotated_tag"
     ]
   }
 }
