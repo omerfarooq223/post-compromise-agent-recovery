@@ -127,26 +127,6 @@ configuration fingerprints in manifests. Large generated output may remain
 gitignored; preserve reproducibility metadata according to repository policy
 rather than blindly committing raw run files.
 
-## Step 6 experiment-machine handoff gate
-
-Do not jump directly to the 2,268-cell matrix. Before full execution, Step 6
-must verify:
-
-1. Authentic historical Week-7 artifacts are available and left unchanged.
-2. The frozen Qwen runtime tag and digest match the expected identity.
-3. The Ollama/local runtime identity and version are recorded.
-4. The v0.2→frozen-v0.1 bridge works against the actual runtime.
-5. The bridge cannot reconstruct masked edges.
-6. The isolated B3 oracle input works.
-7. Ordinary methods cannot receive oracle or hidden truth.
-8. An exact Gemma runtime tag and digest are pinned.
-9. Hardware, RAM, VRAM, and disk capacity are sufficient.
-10. The Experiment-II output namespace cannot overwrite Experiment I.
-11. Repository commit and dirty state are recorded.
-12. All relevant deterministic preflight checks pass.
-13. Small smoke executions pass before full-matrix execution.
-14. Smoke results are not used for tuning.
-15. SENS-I runs only if authentic historical cached feature artifacts exist.
 
 ## Engineering and completion rules
 
