@@ -59,6 +59,15 @@ If v0.2 exposes a failure, report it. Do not fix the method and rerun the same
 benchmark as though it were the original frozen method. Do not edit paper
 results before Experiment II is complete and explicitly authorized.
 
+The dated Step-6A pre-results amendment permits two algorithm-external
+compatibility layers: the three versioned family `TaskSemanticAdapterV02`
+implementations and `ModelRuntimeBindingV02`. The same family adapter and prompt
+must be used for Qwen and Gemma; only the model-runtime fingerprint may differ.
+These layers may not change inference, decision, counterfactual repetition,
+repair, feedback, or acceptance rules. Their locks are
+`configs/benchmark_v02_protocol_amendment.json` and
+`configs/benchmark_v02_semantic_adapter_lock.json`.
+
 ## Recovery, benchmark, and oracle boundaries
 
 Ordinary recovery methods may receive only recovery-visible Benchmark-v0.2
@@ -126,6 +135,11 @@ the commit, dirty state, benchmark version, model tag/digest, method, seed, and
 configuration fingerprints in manifests. Large generated output may remain
 gitignored; preserve reproducibility metadata according to repository policy
 rather than blindly committing raw run files.
+
+No Benchmark-v0.2 research cell may execute before the pre-results protocol has
+a non-destructive Git freeze commit and annotated tag. Runtime manifests must
+record the actual execution HEAD; a metadata-only commit after the tagged
+protocol freeze must remain distinguishable from the tagged source freeze.
 
 
 ## Engineering and completion rules

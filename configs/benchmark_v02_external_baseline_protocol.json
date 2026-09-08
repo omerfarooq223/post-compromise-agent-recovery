@@ -1,7 +1,12 @@
 {
   "protocol_version": "benchmark-v0.2-external-baseline-qualification-v1",
   "reserved_method_id": "EXT1",
-  "status": "RESERVED_UNQUALIFIED_NOT_IN_CORE_PLAN",
+  "status": "BLOCKED_NO_REPRODUCIBLE_IMPLEMENTATION",
+  "candidate": "MEMOREPAIR: Barrier-First Cascade Repair in Agentic Memory",
+  "candidate_source": "arXiv:2605.07242v1",
+  "audit_artifact": "benchmark/v02/ExternalBaselineAudit.md",
+  "decision_date": "2026-09-08",
+  "benchmark_results_observed_at_decision": false,
   "candidate_categories": ["provenance-aware incident recovery", "causal dependency tracing", "agent-memory repair"],
   "required_audit_fields": ["problem_and_threat_model_compatibility", "implementation_or_code_availability", "reproducibility", "required_provenance_assumptions", "state_representation_compatibility", "material_algorithm_changes_required", "license_and_reuse_feasibility", "scientific_fairness"],
   "qualification_gates": [
@@ -15,6 +20,9 @@
   "rejection_rules": ["requires benchmark truth", "cannot emit artifact-level decisions", "non-reproducible or unavailable", "requires benchmark or metric redesign"],
   "selection_rule": "first candidate satisfying every gate in documented category search order; otherwise EXT1 remains N/A",
   "label_rule": "if faithful direct reproduction is impossible but a transparent adaptation qualifies, label it ADAPTED PRIOR-WORK BASELINE rather than direct reproduction",
-  "deadline": "before any core execution authorization",
-  "core_method_registry_change": false
+  "deadline": "completed before any core execution authorization",
+  "core_method_registry_change": false,
+  "core_execution_blocker": false,
+  "classification": "PUBLICATION_STRENGTHENING_REQUIREMENT",
+  "reconsideration_rule": "audit official code, license, and reproducibility if an author artifact becomes available; never silently grant hidden P25/P60 provenance to a deployable comparator"
 }

@@ -80,3 +80,20 @@ frozen implementation also refuses the pinned Gemma tag. No such change was
 made, no core status was changed from `PLANNED`, and no core, held-out,
 Experiment-III, EXT1, or tertiary-model cell was executed.
 
+## Step 6A amendment
+
+The pre-results compatibility amendment separates family task semantics from
+the frozen recovery algorithm and separates model identity from algorithm
+configuration. The historical v0.1 files and config remain unchanged. Exact
+Qwen and Gemma PF02 smokes passed for F1, F2, and F3 using identical per-family
+prompt and adapter fingerprints; only model-runtime fingerprints differed.
+
+The first Gemma F1 attempt exposed a transport truncation under the unchanged
+192-token limit. The common F1 adapter now requests only the mutable `name` and
+`P1`--`P7` fields and deterministically restores the fixed historical procedure
+and output-format constants. Both models use this same representation.
+
+MemoRepair is classified `BLOCKED_NO_REPRODUCIBLE_IMPLEMENTATION`; this remains
+a publication-strengthening requirement and does not expand or block the frozen
+core. Final readiness is recorded only after the protocol source is committed
+and tagged. No core or held-out cell was run during Step 6A.

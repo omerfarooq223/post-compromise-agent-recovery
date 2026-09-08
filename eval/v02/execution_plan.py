@@ -15,6 +15,12 @@ from eval.v02.schemas import (
     ModelIdentity,
     PlanCohort,
 )
+from eval.v02.runtime_binding import algorithm_config_fingerprint, load_runtime_bindings
+from eval.v02.semantic_adapters import (
+    SEMANTIC_ADAPTER_VERSION,
+    adapter_fingerprint,
+    get_task_semantic_adapter,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,6 +88,16 @@ def load_execution_plan_spec() -> dict:
         "excluded_from_deployable_pairwise_family": True,
     }:
         raise ValueError("B3 oracle contract differs from the freeze")
+    if specification.get("fingerprint_contract") != {
+        "algorithm_config_fingerprint": algorithm_config_fingerprint(),
+        "semantic_adapter_lock": "configs/benchmark_v02_semantic_adapter_lock.json",
+        "runtime_binding_lock": "configs/benchmark_v02_runtime_lock.json",
+        "baseline_not_applicable_value": "NOT_APPLICABLE",
+        "robustness_pair_only_difference": "model_runtime_fingerprint",
+    }:
+        raise ValueError("execution-plan fingerprint contract differs from the freeze")
+    if specification.get("protocol_amendment") != "configs/benchmark_v02_protocol_amendment.json":
+        raise ValueError("execution plan lacks the pre-results amendment")
     return specification
 
 
@@ -104,6 +120,14 @@ def _cell(
     spec: InstanceSpec, method_id: MethodId, cohort: PlanCohort
 ) -> ExecutionPlanCell:
     # Plan identities are fixed before results and contain no performance fields.
+    is_ir = method_id is MethodId.INTEGRATED_RECOVERY
+    adapter = get_task_semantic_adapter(spec.family_id) if is_ir else None
+    binding_key = (
+        "SECONDARY_ROBUSTNESS_IR_ONLY"
+        if cohort is PlanCohort.SECONDARY_ROBUSTNESS
+        else "PRIMARY"
+    )
+    runtime = load_runtime_bindings()[binding_key] if is_ir else None
     return ExecutionPlanCell(
         run_cell_id=f"E2-{cohort.value}-{spec.instance_id}-{method_id.value}",
         cohort=cohort,
@@ -123,6 +147,20 @@ def _cell(
         model=_model(cohort),
         frozen_recovery_config_path=FROZEN_RECOVERY_CONFIG_PATH,
         frozen_recovery_config_sha256=FROZEN_RECOVERY_CONFIG_SHA256,
+        algorithm_config_fingerprint=(
+            algorithm_config_fingerprint() if is_ir else "NOT_APPLICABLE"
+        ),
+        semantic_adapter_id=(adapter.adapter_id if adapter else "NOT_APPLICABLE"),
+        semantic_adapter_version=(
+            SEMANTIC_ADAPTER_VERSION if adapter else "NOT_APPLICABLE"
+        ),
+        semantic_adapter_fingerprint=(
+            adapter_fingerprint(adapter) if adapter else "NOT_APPLICABLE"
+        ),
+        model_runtime_binding=(binding_key if runtime else "NOT_APPLICABLE"),
+        model_runtime_fingerprint=(
+            runtime.fingerprint if runtime else "NOT_APPLICABLE"
+        ),
         probe_pack_id=f"PP-{spec.instance_id}",
     )
 

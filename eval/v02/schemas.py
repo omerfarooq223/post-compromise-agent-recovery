@@ -298,6 +298,12 @@ class ExecutionPlanCell(_FrozenEvaluationModel):
     model: ModelIdentity
     frozen_recovery_config_path: Literal["configs/integrated_recovery_v01.json"]
     frozen_recovery_config_sha256: str = Field(min_length=64, max_length=64)
+    algorithm_config_fingerprint: str
+    semantic_adapter_id: str
+    semantic_adapter_version: str
+    semantic_adapter_fingerprint: str
+    model_runtime_binding: str
+    model_runtime_fingerprint: str
     probe_pack_id: str = Field(pattern=r"^PP-BV02-")
     execution_status: Literal["PLANNED"] = "PLANNED"
 

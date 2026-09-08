@@ -291,3 +291,44 @@ MethodInputV02 + complete true lineage only
 No oracle object is accepted by B1, B2, B4, B5, or IR. Preflight smoke output
 cannot cross the core-result boundary, and held-out, EXT1, Experiment III, and
 tertiary-model paths remain closed.
+
+## Step-6A compatibility and freeze flow
+
+```text
+recovery-visible instance
+    |
+    v
+family TaskSemanticAdapterV02                 TASK SEMANTICS
+    |-- F1 legacy authorization compatibility
+    |-- F2 redaction/data-handling contract
+    `-- F3 constraint-aware workflow contract
+    |
+    v
+MethodInputV02 -> bridge v2
+    |
+    v
+Integrated Recovery v0.1                     RECOVERY ALGORITHM
+    |-- frozen 0.55/equal-weight inference
+    |-- frozen five-repetition causal decision
+    |-- frozen repair and one feedback pass
+    `-- frozen all-security-pass acceptance rule
+    |
+    v
+ModelRuntimeBindingV02                        MODEL RUNTIME
+    |-- PRIMARY: exact Qwen tag/digest
+    `-- SECONDARY: exact Gemma tag/digest
+    |
+    v
+model call -> family parser -> family behavior interface
+    -> frozen causal/repair/acceptance continuation
+```
+
+The adapter fingerprint is invariant across Qwen and Gemma for a family. The
+algorithm fingerprint is invariant across the robustness pair. Only the model
+runtime fingerprint differs. B1--B5 record semantic and model bindings as not
+applicable where no LLM family translation occurs.
+
+The compatibility smoke runner accepts only the separate `PreflightMethodInputV02`
+type and `PF02-*` identifiers. Six final live smokes (F1/F2/F3 for Qwen and
+Gemma) are operational evidence only. Canonical and held-out inputs remain
+unexecutable until the tagged pre-results Git freeze and final runtime lock exist.

@@ -23,6 +23,14 @@
   },
   "total_planned_method_cells": 2268,
   "heldout_included": false,
+  "protocol_amendment": "configs/benchmark_v02_protocol_amendment.json",
+  "fingerprint_contract": {
+    "algorithm_config_fingerprint": "b5b452fc16c8f4628d1b205901310fcff43c91bfa69b822bf069ada9dc973bec",
+    "semantic_adapter_lock": "configs/benchmark_v02_semantic_adapter_lock.json",
+    "runtime_binding_lock": "configs/benchmark_v02_runtime_lock.json",
+    "baseline_not_applicable_value": "NOT_APPLICABLE",
+    "robustness_pair_only_difference": "model_runtime_fingerprint"
+  },
   "b3_oracle": {
     "deployable": false,
     "input_contract": "visible_input_plus_complete_true_lineage_only",

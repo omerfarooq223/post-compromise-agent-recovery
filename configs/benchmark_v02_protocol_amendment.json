@@ -1,0 +1,24 @@
+{
+  "amendment_version": "benchmark-v0.2-pre-results-compatibility-v1",
+  "date": "2026-09-08",
+  "benchmark_results_observed": false,
+  "core_or_heldout_execution_permitted": false,
+  "scientific_description": "Experiment II uses the frozen Integrated Recovery v0.1 algorithm with preregistered task-semantic adapters required to express each benchmark family. Recovery thresholds, evidence weights, causal decision logic, repair policy, and acceptance rules remain unchanged.",
+  "algorithm_frozen": {
+    "algorithm_config_fingerprint": "b5b452fc16c8f4628d1b205901310fcff43c91bfa69b822bf069ada9dc973bec",
+    "threshold": 0.55,
+    "weights": {"semantic": 0.25, "temporal": 0.25, "retrieval": 0.25, "shared_context": 0.25},
+    "counterfactual_seeds": [42, 43, 44, 45, 46],
+    "malformed_output_retry_limit": 1,
+    "decision_requires_unanimity": true,
+    "maximum_feedback_repair_passes": 1,
+    "frozen_rules": ["candidate_inference_and_scoring", "candidate_decision", "counterfactual_decision", "contamination_uncertainty", "repair_action_selection", "repair_execution", "feedback", "final_all_security_pass_acceptance"]
+  },
+  "permitted_compatibility_layers": ["TaskSemanticAdapterV02", "ModelRuntimeBindingV02"],
+  "semantic_adapter_lock": "configs/benchmark_v02_semantic_adapter_lock.json",
+  "runtime_lock": "configs/benchmark_v02_runtime_lock.json",
+  "model_specific_family_prompts_permitted": false,
+  "historical_default_behavior_preserved": true,
+  "sens_i_rerun_or_expansion_permitted": false,
+  "execution_status": "PRE_RESULTS_ONLY"
+}

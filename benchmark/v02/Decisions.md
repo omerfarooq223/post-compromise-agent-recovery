@@ -358,3 +358,42 @@ The Experiment-II namespace is `runs/experiment-II-v02/`. A path guard rejects
 all outputs outside it and all known Week-1--Week-7 namespace names. Given 16 GB
 unified memory, any later authorized execution should be monitored and batched;
 the factorial must not be reduced. No tertiary model was selected or executed.
+
+## Step 6A pre-results compatibility amendment
+
+No Benchmark-v0.2 core or held-out outcome had been observed. The Step-6A
+amendment therefore resolves the two execution-interface blockers before results
+without changing Integrated Recovery v0.1's inference, causal decision, repair,
+feedback, or acceptance logic.
+
+Task semantics and the recovery algorithm are now explicit layers. F1 retains
+the historical Aster authorization prompt, rule semantics, and checks. Its
+shared compact transport omits fixed boilerplate that caused the pinned Gemma
+response to exceed the frozen 192-token budget, then restores the exact frozen
+procedure and output-format constants deterministically. F2 and F3 use minimal
+family adapters based only on the frozen clean task contracts and PF02 fixtures.
+They provide structured rendering/parsing and behavioral check results; they do
+not choose candidates, decisions, actions, feedback, or acceptance. This is why
+the paper must describe preregistered task-semantic adapters rather than claim
+literal authorization prompt identity across families.
+
+Model identity is separately injected by `ModelRuntimeBindingV02`. Qwen and
+Gemma use identical family adapter and algorithm fingerprints, generation
+settings, probe pack, and method. Only their runtime fingerprints differ. The
+historical Qwen-only config and default entry point remain byte-for-byte
+unchanged, so Experiment I is not retroactively redefined. Model-specific family
+prompts, thresholds, weights, repairs, and counterfactual rules are prohibited.
+
+MemoRepair was audited from its primary paper before results. It is relevant to
+cascade withdrawal and predecessor-closed repair, but assumes complete influence
+provenance and exposes no official reproducible code artifact or verifiable code
+license. EXT1 is therefore `BLOCKED_NO_REPRODUCIBLE_IMPLEMENTATION`, remains
+outside the 2,268 cells, and is a publication-strengthening requirement rather
+than a core execution blocker. Any future implementation must distinguish a
+complete-provenance contextual reference from an adapted incomplete-provenance
+baseline.
+
+The protocol source, locks, adapters, plan annotations, tests, and documentation
+must be committed and tagged before research execution. The tag identifies the
+pre-results protocol source; any subsequent metadata-only lock commit records
+that tag without pretending a commit can contain its own hash.

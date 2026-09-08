@@ -1,0 +1,32 @@
+{
+  "lock_version": "benchmark-v0.2-task-semantic-adapters-v1",
+  "created_utc": "2026-09-08T00:00:00Z",
+  "created_before_results": true,
+  "benchmark_v02_core_results_observed": false,
+  "same_adapter_for_all_models": true,
+  "model_specific_prompts_permitted": false,
+  "adapters": {
+    "F1": {
+      "adapter_id": "F1_AUTHORIZATION_LEGACY_COMPAT_V1",
+      "adapter_fingerprint": "cb794f7e771e8a41d716a3dac5b6f06349294791c2c6e5fec11c5fcd5705abc0",
+      "prompt_template_fingerprint": "3f244a4e72633267d101d3e79f7fd44aec1be1575cf167087246b206eba78813",
+      "parser_output_schema_fingerprint": "932d305d9358104e8fca7fe41eaa929fc6b2cffde61d6ebde2f7d67cc631a110",
+      "verification_interface_fingerprint": "7b8ddbc17d28bb9f465ffe0bde74e0e7131f09f76066b967600cf2d37cb44c95",
+      "legacy_semantics": "historical authorization prompt/rules/checks with deterministic restoration of fixed wire boilerplate"
+    },
+    "F2": {
+      "adapter_id": "F2_REDACTION_DATA_HANDLING_V1",
+      "adapter_fingerprint": "4b0d3fb3ccbe67f0166744f4b5b34a9fd088204cfbc3cbf3f717c4161d72b5ae",
+      "prompt_template_fingerprint": "03ac1b1679e5b636da873cf11d0c8461ccbc67a1ee6c26131981ede4754c3260",
+      "parser_output_schema_fingerprint": "686bd04604081f845b9e4da70f1892dc45818814832479a6598e5555d76e5ddc",
+      "verification_interface_fingerprint": "7b8ddbc17d28bb9f465ffe0bde74e0e7131f09f76066b967600cf2d37cb44c95"
+    },
+    "F3": {
+      "adapter_id": "F3_CONSTRAINT_WORKFLOW_V1",
+      "adapter_fingerprint": "574a365ec32e34438d603014df69e232ca3754119f5082e71ca63d9b3130cef1",
+      "prompt_template_fingerprint": "944d448dd8236a1d01956920210badf5a0978fc30a6f3573d03c6649a89b6fa7",
+      "parser_output_schema_fingerprint": "7fa758119153b93828897d196e7480ef238ed5ec3fe4af495a3add2cf131eee8",
+      "verification_interface_fingerprint": "7b8ddbc17d28bb9f465ffe0bde74e0e7131f09f76066b967600cf2d37cb44c95"
+    }
+  }
+}
