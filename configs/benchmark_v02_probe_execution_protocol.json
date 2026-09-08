@@ -1,0 +1,17 @@
+{
+  "protocol_version": "benchmark-v0.2-probe-execution-protocol-v1",
+  "created_before_results": true,
+  "step7_attempted_research_cells": 0,
+  "benchmark_v02_outcomes_observed": false,
+  "layers": ["RECOVERY_METHOD", "TASK_SEMANTIC_ADAPTER", "PROBE_EXECUTION", "DETERMINISTIC_JUDGE", "RESEARCH_ANALYSIS"],
+  "state_projection": "benchmark-v0.2-visible-active-state-projection-v1",
+  "pre_post_execution_symmetric": true,
+  "judge_scores_output_only": true,
+  "model_binding_rule": "cell model runtime probes every method in that model cohort",
+  "primary_order": {"instance": "instance_id_ascending", "methods": ["B1", "B2", "B3", "B4", "B5", "IR"]},
+  "batching": {"batch_size": 108, "batch_count": 18, "analysis_boundary": false},
+  "retry": {"malformed_output_retry_limit": 1, "same_run_cell_id": true, "retain_all_attempts": true},
+  "oracle_separation": "B3 oracle input ends at repair decision; ordinary resulting state alone enters probes",
+  "canonical_execution_authorized_in_step6b": false,
+  "analysis_requires_sealed_primary_matrix": true
+}

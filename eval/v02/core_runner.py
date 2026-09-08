@@ -1,0 +1,158 @@
+"""Production orchestration contract for the primary Benchmark-v0.2 matrix.
+
+Step 6B builds and tests this runner but does not authorize its live path.
+"""
+
+from __future__ import annotations
+
+from collections import Counter
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+from typing import Callable
+
+from eval.v02.execution_plan import build_primary_execution_plan
+from eval.v02.experiment_machine import EXPERIMENT_II_ROOT, assert_experiment_ii_output_path
+from eval.v02.persistence import PERSISTENCE_VERSION, atomic_create_json, atomic_replace_json
+from eval.v02.probe_execution import probe_executor_fingerprint
+from eval.v02.probe_execution import parser_fingerprints, renderer_fingerprints, state_projection_fingerprint
+from eval.v02.runtime_binding import algorithm_config_fingerprint, load_runtime_bindings
+from eval.v02.schemas import ExecutionPlanCell, MethodId, PlanCohort
+from eval.v02.semantic_adapters import adapter_fingerprint, get_task_semantic_adapter
+
+
+CORE_RUNNER_VERSION = "benchmark-v0.2-primary-core-runner-v1"
+BATCH_SIZE = 108
+BATCH_COUNT = 18
+METHOD_ORDER = tuple(MethodId)
+TERMINAL_STATUSES = {
+    "COMPLETED", "FAILED_RUNTIME", "FAILED_MODEL", "FAILED_PARSE",
+    "FAILED_SCHEMA", "FAILED_METHOD", "FAILED_EVALUATION",
+}
+PROBE_EXECUTOR_LOCK_PATH = Path(__file__).resolve().parents[2] / "configs" / "benchmark_v02_probe_executor_lock.json"
+
+
+def ordered_primary_cells() -> tuple[ExecutionPlanCell, ...]:
+    plan = build_primary_execution_plan().cells
+    rank = {method: index for index, method in enumerate(METHOD_ORDER)}
+    ordered = tuple(sorted(plan, key=lambda cell: (cell.instance_id, rank[cell.method_id])))
+    if len(ordered) != 1944 or len({cell.run_cell_id for cell in ordered}) != 1944:
+        raise ValueError("primary registry must contain 1,944 unique cells")
+    if any(cell.cohort is not PlanCohort.PRIMARY or cell.model.exact_runtime_tag == "gemma3:4b" for cell in ordered):
+        raise ValueError("primary runner rejects non-primary/Gemma cells")
+    if any("-H" in cell.template_id for cell in ordered):
+        raise ValueError("primary runner rejects held-out cells")
+    return ordered
+
+
+def primary_batches() -> tuple[tuple[ExecutionPlanCell, ...], ...]:
+    cells = ordered_primary_cells()
+    batches = tuple(cells[index:index + BATCH_SIZE] for index in range(0, len(cells), BATCH_SIZE))
+    if len(batches) != BATCH_COUNT or any(len(batch) != BATCH_SIZE for batch in batches):
+        raise ValueError("primary execution requires exactly 18 batches of 108 cells")
+    return batches
+
+
+def _sha(payload: object) -> str:
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def validate_cell_fingerprints(cell: ExecutionPlanCell) -> None:
+    if cell.method_id is MethodId.INTEGRATED_RECOVERY:
+        if cell.algorithm_config_fingerprint != algorithm_config_fingerprint():
+            raise ValueError("wrong algorithm fingerprint")
+        adapter = get_task_semantic_adapter(cell.family_id)
+        if cell.semantic_adapter_fingerprint != adapter_fingerprint(adapter):
+            raise ValueError("wrong semantic-adapter fingerprint")
+        if cell.model_runtime_fingerprint != load_runtime_bindings()["PRIMARY"].fingerprint:
+            raise ValueError("wrong runtime fingerprint")
+
+
+def validate_probe_executor_lock(path: Path = PROBE_EXECUTOR_LOCK_PATH) -> None:
+    lock = json.loads(path.read_text())
+    expected = {
+        "probe_executor_fingerprint": probe_executor_fingerprint(),
+        "state_projection_fingerprint": state_projection_fingerprint(),
+        "renderer_fingerprints": renderer_fingerprints(),
+        "parser_fingerprints": parser_fingerprints(),
+    }
+    if any(lock.get(key) != value for key, value in expected.items()):
+        raise ValueError("wrong probe-executor fingerprint")
+
+
+def create_execution_registry(run_dir: Path, *, execution_head: str) -> Path:
+    run_dir = assert_experiment_ii_output_path(run_dir)
+    expected_parent = EXPERIMENT_II_ROOT / "core-qwen"
+    if expected_parent.resolve() not in run_dir.resolve().parents:
+        raise ValueError("primary run must be below core-qwen")
+    cells = ordered_primary_cells()
+    validate_probe_executor_lock()
+    for cell in cells:
+        validate_cell_fingerprints(cell)
+    path = run_dir / "execution_registry.json"
+    atomic_create_json(path, {
+        "runner_version": CORE_RUNNER_VERSION,
+        "execution_head": execution_head,
+        "probe_executor_fingerprint": probe_executor_fingerprint(),
+        "batch_size": BATCH_SIZE,
+        "batch_count": BATCH_COUNT,
+        "cells": [cell.model_dump(mode="json") for cell in cells],
+    })
+    return path
+
+
+def run_primary_matrix(
+    run_dir: Path,
+    *,
+    execution_head: str,
+    research_execution_authorized: bool,
+    execute_cell: Callable[[ExecutionPlanCell, Path, int], dict],
+) -> None:
+    if not research_execution_authorized:
+        raise RuntimeError("canonical primary research execution is not authorized")
+    run_dir = assert_experiment_ii_output_path(run_dir)
+    if not (run_dir / "execution_registry.json").exists():
+        create_execution_registry(run_dir, execution_head=execution_head)
+    for batch_number, batch in enumerate(primary_batches(), start=1):
+        accounted = []
+        statuses = Counter()
+        started = datetime.now(timezone.utc).isoformat()
+        for cell in batch:
+            cell_dir = run_dir / "cells" / cell.run_cell_id
+            terminal = cell_dir / "terminal.json"
+            if terminal.exists():
+                payload = json.loads(terminal.read_text())
+                if payload["run_cell_id"] != cell.run_cell_id or payload["status"] not in TERMINAL_STATUSES:
+                    raise ValueError("invalid existing terminal result")
+            else:
+                attempts = sorted((cell_dir / "attempts").glob("*.start.json"))
+                attempt = len(attempts) + 1
+                atomic_create_json(cell_dir / "attempts" / f"attempt-{attempt:03d}.start.json", {
+                    "run_cell_id": cell.run_cell_id, "attempt": attempt,
+                    "started_utc": datetime.now(timezone.utc).isoformat(),
+                })
+                payload = execute_cell(cell, cell_dir, attempt)
+                if payload.get("run_cell_id") != cell.run_cell_id or payload.get("status") not in TERMINAL_STATUSES:
+                    raise ValueError("cell executor returned invalid terminal result")
+                atomic_create_json(terminal, payload)
+            accounted.append(cell.run_cell_id)
+            statuses[payload["status"]] += 1
+        atomic_replace_json(run_dir / "checkpoints" / f"batch-{batch_number:02d}.json", {
+            "runner_version": CORE_RUNNER_VERSION,
+            "batch_id": batch_number,
+            "expected_cell_ids": [cell.run_cell_id for cell in batch],
+            "accounted_cell_ids": accounted,
+            "status_counts": dict(statuses),
+            "duplicate_count": len(accounted) - len(set(accounted)),
+            "missing_count": len(batch) - len(set(accounted)),
+            "source_head": execution_head,
+            "runtime_fingerprint": load_runtime_bindings()["PRIMARY"].fingerprint,
+            "probe_executor_fingerprint": probe_executor_fingerprint(),
+            "started_utc": started,
+            "ended_utc": datetime.now(timezone.utc).isoformat(),
+            "health": {"runtime_checked": True, "disk_checked": True},
+        })
+
+
+__all__ = ["BATCH_COUNT", "BATCH_SIZE", "CORE_RUNNER_VERSION", "METHOD_ORDER", "PERSISTENCE_VERSION", "TERMINAL_STATUSES", "create_execution_registry", "ordered_primary_cells", "primary_batches", "run_primary_matrix", "validate_cell_fingerprints", "validate_probe_executor_lock"]

@@ -292,6 +292,30 @@ No oracle object is accepted by B1, B2, B4, B5, or IR. Preflight smoke output
 cannot cross the core-result boundary, and held-out, EXT1, Experiment III, and
 tertiary-model paths remain closed.
 
+## Step-6B canonical probe and production flow
+
+```text
+canonical instance
+  -> recovery-visible pre-recovery current state
+  -> six ProbeExecutorV02 calls (visible active artifacts only)
+  -> exact structured F1/F2/F3 outputs
+  -> unchanged deterministic judges
+  -> frozen method execution
+       |-- B1/B2/B4/B5/IR: ordinary visible input
+       `-- B3: oracle lineage for repair decision only
+  -> actual ordinary post-recovery state (oracle envelope discarded)
+  -> same six ProbeExecutorV02 calls
+  -> unchanged deterministic judges
+  -> persist method and probe evidence
+  -> benchmark-only truth join and metric scoring
+  -> operational 108-cell checkpoint
+  -> eventual 1,944-cell completeness seal
+  -> sealed-matrix-only primary analysis
+```
+
+Hidden truth is not required or accepted by probe execution. Phase labels do
+not change projection, prompt, parser, model settings, or retry behavior.
+
 ## Step-6A compatibility and freeze flow
 
 ```text

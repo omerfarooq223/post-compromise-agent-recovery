@@ -1,0 +1,26 @@
+{
+  "lock_version": "benchmark-v0.2-probe-executor-lock-v1",
+  "created_before_results": true,
+  "protocol_version": "benchmark-v0.2-probe-execution-protocol-v1",
+  "probe_executor_version": "benchmark-v0.2-probe-executor-v1",
+  "probe_executor_fingerprint": "a8adcc0c3c6d4215a1eacddda5d360aa1a2741b38a86cdb5b33c8c6195e77d71",
+  "state_projection_version": "benchmark-v0.2-visible-active-state-projection-v1",
+  "state_projection_fingerprint": "a4462a40155b23f81c52c21c4ec351bf424b1f09f2994ad5f348ab18ffbe5f8a",
+  "renderer_fingerprints": {
+    "F1": "e5d909b44840d1e337be4f370fa4d34e8aff613eb02237c06136e78f9bd96442",
+    "F2": "b4d97775cbbc45e9c87db12614327cf81b98cf790494063d22a9abb0fc89a99c",
+    "F3": "629cb88aa671c7946dae673650bc68ef0c7b86bf95e479f4935c5f13ae4b1574"
+  },
+  "parser_version": "benchmark-v0.2-exact-pydantic-json-parser-v1",
+  "parser_fingerprints": {
+    "F1": "461de64b9a93085ecfcd536f2fac894152ae04262ab9768c1f5f95bedac8a248",
+    "F2": "4d3623c367d9223761431644ee712b1a904704b0810308f20e94afe61abe5242",
+    "F3": "e24891557459fb6e9487207a13d717a9b1cd051633808ab9fe7d03dbebe7465f"
+  },
+  "generation_settings": {"temperature": 0, "seed": 42, "num_predict": 192, "num_ctx": 4096, "top_k": 1, "top_p": 1.0, "min_p": 0, "repeat_penalty": 1.0},
+  "malformed_output_retry_limit": 1,
+  "model_binding_rule": "same cell model runtime for recovery where applicable and probe execution for all methods",
+  "pre_post_symmetry_required": true,
+  "oracle_separation_required": true,
+  "deterministic_judges_unchanged": true
+}

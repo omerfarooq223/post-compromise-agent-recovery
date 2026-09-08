@@ -397,3 +397,40 @@ The protocol source, locks, adapters, plan annotations, tests, and documentation
 must be committed and tagged before research execution. The tag identifies the
 pre-results protocol source; any subsequent metadata-only lock commit records
 that tag without pretending a commit can contain its own hash.
+
+## Step 6B canonical probe execution and final pre-results freeze
+
+The attempted Step 7 stopped before cell 1, with zero Benchmark-v0.2 outcomes
+observed, because structured deterministic judges had no frozen canonical task
+execution layer. Step 6B therefore adds `ProbeExecutorV02` before results. The
+recovery method, task-semantic adapter, probe executor, deterministic judge, and
+research analysis remain separate layers.
+
+Probe execution projects only active recovery-visible artifacts, in published
+node order, with ID, type, content, structured payload, and ordinary visible
+metadata. Pre/post phases use the exact same projection, prompt, parser,
+settings, and retry rule. Regenerated and rollback state must supply actual
+replacement content; removed and quarantined state is unavailable. B3's oracle
+lineage ends at its repair decision and its oracle envelope is rejected by probe
+execution.
+
+All six methods in the primary cohort are behaviorally probed with the frozen
+Qwen binding. A later Gemma IR cohort is probed with Gemma. The family renderers
+and all non-runtime settings are identical across models. The production runner
+uses the frozen plan, canonical instance/method order, 18 batches of 108,
+create-only terminal records, attempt-preserving resume, operational-only
+checkpoints, completeness sealing, and a hard sealed-matrix analysis gate.
+
+### September 2026 novelty watch
+
+The reported closest-work paper *Forgetting Without Restarting: Execution-State
+Unlearning for Stateful LLM Agents* materially overlaps late revocation of
+derived agent state, counterfactual as-if-never-seen recovery,
+provenance-guided selective replay, and preservation of unaffected state. Those
+ideas must not be claimed as independently novel. Pending primary-source
+verification, the surviving contribution is narrowed to post-compromise
+recovery under incomplete provenance: Experience → Memory → Skill dependencies
+may be missing, exposure is not causal contamination, historical influence must
+be inferred and behaviorally validated, and selective repair operates under
+uncertain lineage. This novelty-only decision changes no benchmark, algorithm,
+probe, scenario, metric, statistic, or execution-plan setting.
