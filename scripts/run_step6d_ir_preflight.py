@@ -14,7 +14,7 @@ from eval.v02.runtime_binding import load_runtime_bindings
 from eval.v02.semantic_adapters import get_task_semantic_adapter
 
 
-RUN = EXPERIMENT_II_ROOT / "preflight-smoke" / "step6d-ir-canonical-20260909-v2"
+RUN = EXPERIMENT_II_ROOT / "preflight-smoke" / "step6d-ir-canonical-20260909-v3"
 
 
 def main() -> None:

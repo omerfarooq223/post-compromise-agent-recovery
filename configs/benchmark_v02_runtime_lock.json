@@ -146,7 +146,7 @@
   "cell_executor": {
     "protocol_version": "benchmark-v0.2-cell-executor-protocol-v2",
     "executor_version": "benchmark-v0.2-canonical-cell-executor-v2",
-    "executor_fingerprint": "bb8c5d1ca602f27507319061af973da865d1cbdf8825b58334af1414c558790b",
+    "executor_fingerprint": "573aca17eb1840c07cc17a8e730b57d44e85aeda16bd8e4265d9bb9866f4f8d1",
     "post_state_builder_version": "benchmark-v0.2-post-recovery-state-builder-v1",
     "post_state_builder_fingerprint": "037f042441da6bb139de1c29722f8c3a179a696ec2596af746067a38bc9a3db0",
     "post_graph_builder_version": "benchmark-v0.2-post-recovery-visible-graph-v1",
@@ -210,7 +210,7 @@
       "orchestration_exceptions": 0,
       "model_calls": 0
     },
-    "pf02_summary": "runs/experiment-II-v02/preflight-smoke/step6d-ir-canonical-20260909-v2/summary.json",
+    "pf02_summary": "runs/experiment-II-v02/preflight-smoke/step6d-ir-canonical-20260909-v3/summary.json",
     "qwen_paths": {"planned": 9, "completed": 9},
     "gemma_paths": {"planned": 9, "completed": 9},
     "pf02_model_calls": 60,

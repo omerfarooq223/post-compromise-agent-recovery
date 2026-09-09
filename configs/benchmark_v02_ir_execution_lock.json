@@ -3,9 +3,9 @@
   "historical_ir_orchestration_version": "recovery-pipeline-v0.1",
   "canonical_existing_artifact_codec_version": "benchmark-v0.2-existing-artifact-codec-v1",
   "codec_fingerprints": {
-    "F1": "fb81cb9394fc89cd6d35b31092da3e6a1a7e71b0ac63580d5a8bb0fb32ff32e4",
-    "F2": "058c1efa09cae3cffd7867bd13ad77829cf9787840b4b0fbb8ebf10fb92283d0",
-    "F3": "9ce11c1b5d933f99b7af6228cb6ddf6472ea4226c5e20eb25c0ff5746208aaf4"
+    "F1": "250cc501d63aeb0b5efc9b3f820665763c325f2694c3723002e13ade77825e79",
+    "F2": "aacebc310361b2b5461cdefdb1bfae11f443975637b6542253f41d7783deeee5",
+    "F3": "b8c522c5f6b3d5f22c9515ec3218ffbf433ba7cef9acdfcf83939cc0b92eb054"
   },
   "candidate_universe_rule": "all historically eligible ordered pairs from the complete recovery-visible state only",
   "candidate_universe_fingerprint": "d4a8cb6781130cfdeb3890db5a886fc39b0c54c7a287d86ca894a6889a4a2881",
@@ -26,5 +26,5 @@
     "shared_context": 0.25
   },
   "created_after_aborted_v1_but_before_valid_ir_results": true,
-  "ir_canonical_execution_fingerprint": "cd2050448f6d72e84670fdeffa9e89a726025c0dc2313ca5195b069952f76c28"
+  "ir_canonical_execution_fingerprint": "9e2826feb1bff72ecc6298401665825865099f087631a2fc0e07b474b518b57b"
 }

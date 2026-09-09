@@ -62,6 +62,9 @@ def test_ordinary_existing_text_uses_codec_not_generated_parser(family):
         target, get_task_semantic_adapter(family), codec.semantic_supports(())
     )
     assert decoded is not None
+    if family is FamilyId.AUTHORIZATION:
+        assert decoded.original_content == target.content
+        assert "rules" not in decoded.model_dump()
 
 
 def test_codec_contract_has_visible_structure_but_no_expected_or_truth():
@@ -153,4 +156,3 @@ def test_startup_self_test_resolves_everything_without_model(tmp_path, monkeypat
         READY_FOR_IR_EXECUTION: 198, READY_ZERO_CANDIDATE_OUTCOME: 126,
     }
     assert result["model_calls"] == result["representation_blockers"] == result["orchestration_exceptions"] == 0
-

@@ -3,14 +3,14 @@
   "created_before_valid_ir_results": true,
   "aborted_v1_baseline_outcomes_excluded": true,
   "canonical_cell_executor_version": "benchmark-v0.2-canonical-cell-executor-v2",
-  "cell_executor_fingerprint": "bb8c5d1ca602f27507319061af973da865d1cbdf8825b58334af1414c558790b",
+  "cell_executor_fingerprint": "573aca17eb1840c07cc17a8e730b57d44e85aeda16bd8e4265d9bb9866f4f8d1",
   "component_fingerprints": {
     "instance_materializer": "ee22c32c3c3d83feed44b6ec7ea180b32540161731a76587c11afb86bb85a964",
     "probe_pack_materializer": "960ce53916813212eb041b84db3bf130aa541cbbd05db9449d0a1702cb47c184",
     "pre_state": "a4462a40155b23f81c52c21c4ec351bf424b1f09f2994ad5f348ab18ffbe5f8a",
     "post_state_builder": "037f042441da6bb139de1c29722f8c3a179a696ec2596af746067a38bc9a3db0",
     "post_graph_builder": "12296253fb4c33c9327828220109ca9d88aa978920ebbd96c77fd79c02163038",
-    "method_dispatch": "cfdebf17cc21f5ae977bc9465cf51780c28c14ebe1bd71c8cf0eb977e75439dd",
+    "method_dispatch": "227cdfabf86a81ccda57ae817c4b6f7c7d627530c06d1708d0737be489edc391",
     "truth_boundary": "bb9400be41682ee6525039e6276c99f9fcd2995c90cb688adf6502b08fe97df8",
     "terminal_schema": "0d06fb53d366cf069d476529ab2a1725bc2a62fee138476fc4a65b0a41ea71b9"
   },
