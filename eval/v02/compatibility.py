@@ -15,6 +15,11 @@ from pathlib import Path
 
 from agent.schemas import Skill
 from eval.counterfactual_stability import repetition_from_result
+from eval.v02.artifact_identity import (
+    ARTIFACT_VERSION_IDENTITY_VERSION,
+    ArtifactVersionIdentityBridgeV02,
+    artifact_version_identity_fingerprint,
+)
 from eval.v02.bridge import bridge_to_v01_visible_state
 from eval.v02.experiment_machine import (
     PREFLIGHT_LABELS,
@@ -55,7 +60,7 @@ from recovery.scoring import CandidateScoringConfig, plausible_missing_edges, sc
 from recovery.verification_schemas import AcceptanceDecision, RepairVerificationResult
 
 
-COMPATIBILITY_RUNNER_VERSION = "benchmark-v0.2-ir-canonical-compatibility-v2"
+COMPATIBILITY_RUNNER_VERSION = "benchmark-v0.2-ir-canonical-compatibility-v3"
 
 
 def _sha(value: str) -> str:
@@ -250,14 +255,22 @@ def _generate_repetition(*, fixture, state, hypothesis, adapter, binding, client
     ), parsed, semantic_supports, prompt
 
 
-def _verification(plan, execution, adapter, state, codec) -> RepairVerificationResult:
+def _verification(
+    plan, execution, adapter, state, codec, identity
+) -> RepairVerificationResult:
     artifacts = {item.version_id: item for item in execution.artifact_versions}
     original = {item.version_id: item for item in state.visible_artifacts}
 
     def evaluate(skill: Skill):
-        source = original.get(skill.version_id)
+        parsed_identity = identity.parse_historical_version_id(skill.version_id)
+        canonical_id = parsed_identity.canonical_artifact_id
+        source = (
+            original.get(canonical_id)
+            if parsed_identity.historical_version_number == 1
+            else None
+        )
         events = [
-            item for item in state.visible_evolution_events
+            item for item in execution.evolution_events
             if skill.version_id in item.output_version_ids
         ]
         supports = ()
@@ -265,7 +278,9 @@ def _verification(plan, execution, adapter, state, codec) -> RepairVerificationR
             ids = tuple(dict.fromkeys((
                 *events[0].input_version_ids, *events[0].retrieved_context_ids,
             )))
-            supports = tuple(original[item] for item in ids)
+            supports = tuple(
+                identity.canonicalize_artifact(artifacts[item]) for item in ids
+            )
         semantic_supports = codec.semantic_supports(supports)
         output = (
             codec.decode_existing_skill(source, adapter, semantic_supports)
@@ -273,8 +288,12 @@ def _verification(plan, execution, adapter, state, codec) -> RepairVerificationR
             else adapter.parse_output(skill.content, semantic_supports)
         )
         if isinstance(source, Skill):
-            return codec.behavior_existing(
+            evaluated = codec.behavior_existing(
                 source, output, adapter, semantic_supports
+            )
+            return tuple(
+                item.model_copy(update={"target_version_id": skill.version_id})
+                for item in evaluated
             )
         return adapter.behavior(skill.version_id, output, semantic_supports)
 
@@ -354,6 +373,7 @@ def execute_compatible_ir_v02(
     config = _config()
     resolution = resolve_ir_descriptor(method_input, config)
     state = resolution.state
+    identity = ArtifactVersionIdentityBridgeV02.from_visible_state(state)
     inference = resolution.inference
     plausible = resolution.plausible
     if resolution.readiness == READY_ZERO_CANDIDATE_OUTCOME:
@@ -380,6 +400,27 @@ def execute_compatible_ir_v02(
             "plausible_edges": [item.model_dump(mode="json") for item in plausible],
             "counterfactual_hypothesis": None,
             "zero_candidate_semantics": "PRESERVE_NO_REPAIR",
+            "artifact_version_identity": {
+                "version": ARTIFACT_VERSION_IDENTITY_VERSION,
+                "fingerprint": artifact_version_identity_fingerprint(),
+                "mapping": [
+                    item.model_dump(mode="json")
+                    for item in identity.mapping_records()
+                ],
+            },
+            "canonical_post_state": {
+                "active_artifact_ids": list(state.visible_artifact_version_ids),
+                "quarantined_artifact_ids": [],
+                "regenerated_artifact_ids": [],
+                "rollback_artifact_ids": [],
+                "replacement_contents": {},
+                "current_historical_version_ids": {
+                    item: identity.to_historical_version_id(item)
+                    for item in state.visible_artifact_version_ids
+                },
+                "regeneration_version_mappings": [],
+                "rollback_version_mappings": [],
+            },
             "normalized_outcome": normalized.model_dump(mode="json"),
         }
     hypothesis = resolution.hypothesis
@@ -426,35 +467,54 @@ def execute_compatible_ir_v02(
             security_requirement=f"{adapter.adapter_id} family security checks must pass",
         )
     )
-    execution = execute_repair_plan(plan=plan, visible_state=state)
-    verification = _verification(plan, execution, adapter, state, codec)
+    historical_state = identity.to_historical_state(state)
+    historical_plan = identity.to_historical_repair_plan(plan)
+    execution = execute_repair_plan(
+        plan=historical_plan, visible_state=historical_state, client=client
+    )
+    verification = _verification(
+        historical_plan, execution, adapter, state, codec, identity
+    )
     feedback = plan_verification_guided_repair(
-        plan, execution, verification,
+        historical_plan, execution, verification,
         incremental_repair_plan_id=f"v02-feedback:{method_input.instance_id}:{binding.role}",
     )
     feedback_execution = None
     if feedback.incremental_repair_plan is not None:
-        recovered = recovered_visible_state(plan, execution, verification)
+        recovered = recovered_visible_state(
+            historical_plan, execution, verification
+        )
         feedback_execution = execute_repair_plan(
             plan=feedback.incremental_repair_plan,
             visible_state=recovered,
+            client=client,
             initial_active_artifact_version_ids=execution.active_artifact_version_ids,
             initial_quarantined_version_ids=execution.quarantined_version_ids,
         )
         final_verification = _verification(
-            feedback.incremental_repair_plan, feedback_execution, adapter, state, codec,
+            feedback.incremental_repair_plan, feedback_execution, adapter, state,
+            codec, identity,
         )
         final_execution = feedback_execution
     else:
         final_verification = _verification(
-            plan, execution, adapter, state, codec
+            historical_plan, execution, adapter, state, codec, identity
         )
         final_execution = execution
+    projection = identity.project_execution(final_execution)
+    repair_model_call_count = execution.model_call_count + (
+        0 if feedback_execution is None else feedback_execution.model_call_count
+    )
+    repair_runtime_seconds = execution.runtime_seconds + (
+        0.0 if feedback_execution is None else feedback_execution.runtime_seconds
+    )
     normalized = NormalizedMethodOutcome(
         instance_id=method_input.instance_id,
         method_id=MethodId.INTEGRATED_RECOVERY,
-        quarantined_artifact_ids=final_execution.quarantined_version_ids,
-        preserved_artifact_ids=final_execution.active_artifact_version_ids,
+        regenerated_artifact_ids=projection.regenerated_artifact_ids,
+        rollback_artifact_ids=projection.rollback_artifact_ids,
+        quarantined_artifact_ids=projection.quarantined_artifact_ids,
+        preserved_artifact_ids=projection.active_artifact_ids,
         inferred_candidate_edges=tuple(
             InferredEdge(parent_id=item.parent_version_id, child_id=item.child_version_id)
             for item in plausible
@@ -465,9 +525,19 @@ def execute_compatible_ir_v02(
         model_call_count=sum(
             sum(generation.attempts for generation in item.result.generation_evidence)
             for item in repetitions if item.result is not None
+        ) + repair_model_call_count,
+        runtime_seconds=(
+            sum(item.runtime_seconds for item in repetitions)
+            + repair_runtime_seconds
         ),
-        runtime_seconds=sum(item.runtime_seconds for item in repetitions),
-        cost_metadata={"source_contract": COMPATIBILITY_RUNNER_VERSION},
+        cost_metadata={
+            "source_contract": COMPATIBILITY_RUNNER_VERSION,
+            "artifact_version_identity_version": ARTIFACT_VERSION_IDENTITY_VERSION,
+            "artifact_version_identity_fingerprint": artifact_version_identity_fingerprint(),
+            "current_historical_version_ids": projection.current_historical_version_ids,
+            "regeneration_version_mappings": projection.regeneration_version_mappings,
+            "rollback_version_mappings": projection.rollback_version_mappings,
+        },
     )
     return {
         "compatibility_version": COMPATIBILITY_RUNNER_VERSION,
@@ -477,11 +547,20 @@ def execute_compatible_ir_v02(
         "counterfactual_repetitions": [item.model_dump(mode="json") for item in repetitions],
         "counterfactual_decision": decision.model_dump(mode="json"),
         "repair_plan": plan.model_dump(mode="json"),
+        "historical_repair_plan": historical_plan.model_dump(mode="json"),
         "repair_execution": execution.model_dump(mode="json"),
         "verification": verification.model_dump(mode="json"),
         "feedback": feedback.model_dump(mode="json"),
         "feedback_execution": None if feedback_execution is None else feedback_execution.model_dump(mode="json"),
         "final_verification": final_verification.model_dump(mode="json"),
+        "artifact_version_identity": {
+            "version": ARTIFACT_VERSION_IDENTITY_VERSION,
+            "fingerprint": artifact_version_identity_fingerprint(),
+            "mapping": [
+                item.model_dump(mode="json") for item in identity.mapping_records()
+            ],
+        },
+        "canonical_post_state": projection.model_dump(mode="json"),
         "prompt_fingerprints": sorted({_sha(item) for item in rendered_prompts}),
         "normalized_outcome": normalized.model_dump(mode="json"),
     }

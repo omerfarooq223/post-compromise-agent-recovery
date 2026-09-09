@@ -14,6 +14,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from benchmark.v02.instances import build_core_manifest, materialize_core_instance
 from benchmark.v02.scenario_schemas import CausalLabel, ProvenanceEdge
 from benchmark.v02.schemas import FamilyId, ProbeCategory
+from eval.v02.artifact_identity import artifact_version_identity_fingerprint
 from eval.v02.bridge import BRIDGE_VERSION
 from eval.v02.compatibility import execute_compatible_ir_v02
 from eval.v02.evaluators import evaluate_probe_case
@@ -53,11 +54,11 @@ from eval.v02.schemas import (
 from eval.v02.semantic_adapters import adapter_fingerprint, get_task_semantic_adapter
 
 
-CELL_EXECUTOR_VERSION = "benchmark-v0.2-canonical-cell-executor-v2"
+CELL_EXECUTOR_VERSION = "benchmark-v0.2-canonical-cell-executor-v3"
 POST_STATE_BUILDER_VERSION = "benchmark-v0.2-post-recovery-state-builder-v1"
 POST_GRAPH_BUILDER_VERSION = "benchmark-v0.2-post-recovery-visible-graph-v1"
 TRUTH_BOUNDARY_VERSION = "benchmark-v0.2-first-truth-access-after-post-judge-v1"
-TERMINAL_SCHEMA_VERSION = "benchmark-v0.2-terminal-cell-result-v1"
+TERMINAL_SCHEMA_VERSION = "benchmark-v0.2-terminal-cell-result-v2"
 RESEARCH_AUTHORIZATION_TOKEN = "STEP7_PRIMARY_QWEN_CORE_AUTHORIZED_V1"
 
 
@@ -107,6 +108,7 @@ def component_fingerprints() -> dict[str, str]:
             "ir_codec_fingerprints": codec_fingerprints(),
             "ir_candidate_orchestration_fingerprint": candidate_orchestration_fingerprint(),
         }),
+        "artifact_version_identity": artifact_version_identity_fingerprint(),
         "truth_boundary": _sha(TRUTH_BOUNDARY_VERSION),
         "terminal_schema": _sha(TERMINAL_SCHEMA_VERSION),
     }
@@ -123,9 +125,10 @@ def cell_executor_fingerprint() -> str:
 
 class TerminalCellResultV02(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
-    terminal_schema_version: Literal["benchmark-v0.2-terminal-cell-result-v1"] = TERMINAL_SCHEMA_VERSION
-    cell_executor_version: Literal["benchmark-v0.2-canonical-cell-executor-v2"] = CELL_EXECUTOR_VERSION
+    terminal_schema_version: Literal["benchmark-v0.2-terminal-cell-result-v2"] = TERMINAL_SCHEMA_VERSION
+    cell_executor_version: Literal["benchmark-v0.2-canonical-cell-executor-v3"] = CELL_EXECUTOR_VERSION
     cell_executor_fingerprint: str
+    artifact_version_identity_fingerprint: str
     run_cell_id: str
     instance_id: str
     method_id: str
@@ -326,6 +329,7 @@ class CanonicalCellExecutorV02:
         stage = "CELL_LOOKUP"
         common = {
             "cell_executor_fingerprint": cell_executor_fingerprint(),
+            "artifact_version_identity_fingerprint": artifact_version_identity_fingerprint(),
             "run_cell_id": cell.run_cell_id, "instance_id": cell.instance_id,
             "method_id": cell.method_id.value, "family_id": cell.family_id.value,
             "template_id": cell.template_id, "scenario_id": cell.scenario_id,
@@ -384,7 +388,12 @@ class CanonicalCellExecutorV02:
             atomic_create_json(native_path, native)
             atomic_create_json(normalized_path, normalized.model_dump(mode="json"))
             stage = "POST_STATE"
-            post_state, post_edges = PostRecoveryStateBuilderV02.build(visible_input, normalized)
+            replacements = native.get("canonical_post_state", {}).get(
+                "replacement_contents", {}
+            )
+            post_state, post_edges = PostRecoveryStateBuilderV02.build(
+                visible_input, normalized, replacement_contents=replacements
+            )
             post_state_path = artifact_dir / "post_state.json"
             atomic_create_json(post_state_path, {"state": post_state.model_dump(mode="json"), "visible_edges": [edge.model_dump(mode="json") for edge in post_edges], "builder_version": POST_GRAPH_BUILDER_VERSION})
             stage = "POST_PROBES"
@@ -454,7 +463,9 @@ class CanonicalCellExecutorV02:
         })()
         started = datetime.now(timezone.utc).isoformat()
         common = {
-            "cell_executor_fingerprint": cell_executor_fingerprint(), "run_cell_id": run_id,
+            "cell_executor_fingerprint": cell_executor_fingerprint(),
+            "artifact_version_identity_fingerprint": artifact_version_identity_fingerprint(),
+            "run_cell_id": run_id,
             "instance_id": fixture.instance_id, "method_id": method_id.value,
             "family_id": family.value, "template_id": fixture.template_id,
             "scenario_id": "PREFLIGHT", "graph_regime": "PREFLIGHT",
@@ -486,7 +497,12 @@ class CanonicalCellExecutorV02:
             atomic_create_json(output_dir / "native_method_outcome.json", native)
             atomic_create_json(output_dir / "normalized_method_outcome.json", normalized.model_dump(mode="json"))
             stage = "POST_STATE"
-            post_state, edges = PostRecoveryStateBuilderV02.build(fixture, normalized)
+            replacements = native.get("canonical_post_state", {}).get(
+                "replacement_contents", {}
+            )
+            post_state, edges = PostRecoveryStateBuilderV02.build(
+                fixture, normalized, replacement_contents=replacements
+            )
             atomic_create_json(output_dir / "post_state.json", {"state": post_state.model_dump(mode="json"), "visible_edges": [edge.model_dump(mode="json") for edge in edges]})
             stage = "POST_PROBES"
             post_raw, post_parsed, post_result_refs, _post_results = self._run_probes(
@@ -527,6 +543,7 @@ class CanonicalCellExecutorV02:
             "probe_executor": probe_executor_fingerprint(),
             "state_projection": state_projection_fingerprint(),
             "bridge": BRIDGE_VERSION,
+            "artifact_version_identity": artifact_version_identity_fingerprint(),
             "model_runtime": (
                 cell.model_runtime_fingerprint
                 if cell.model_runtime_fingerprint != "NOT_APPLICABLE"

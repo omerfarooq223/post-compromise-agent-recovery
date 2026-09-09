@@ -1,11 +1,12 @@
 {
-  "protocol_version": "benchmark-v0.2-cell-executor-protocol-v2",
+  "protocol_version": "benchmark-v0.2-cell-executor-protocol-v3",
   "created_before_valid_ir_results": true,
   "aborted_v1_baseline_outcomes_excluded": true,
+  "aborted_v2_outcomes_excluded": true,
   "step7_v1_completed_baseline_cells": 8,
   "step7_v1_valid_ir_cells": 0,
   "aggregate_or_comparative_outcomes_inspected": false,
-  "reason": "Step-7 v1 exposed an existing-state IR parsing defect; v2 adds the frozen canonical codec and zero-candidate boundary before valid IR results.",
+  "reason": "Step-7 v2 exposed an artifact/version rehydration mismatch before valid IR results; v3 adds only the frozen Step-6E repair-boundary identity projection.",
   "canonical_layers": [
     "EXECUTION_PLAN_CELL_LOOKUP",
     "CANONICAL_INSTANCE_MATERIALIZATION",
@@ -16,6 +17,7 @@
     "VISIBLE_ONLY_METHOD_INPUT_CONSTRUCTION",
     "FROZEN_METHOD_DISPATCH",
     "IR_CANONICAL_EXISTING_STATE_DECODING",
+    "IR_REPAIR_BOUNDARY_ARTIFACT_VERSION_IDENTITY",
     "ACTUAL_POST_RECOVERY_STATE_CONSTRUCTION",
     "SIX_POST_RECOVERY_PROBE_EXECUTIONS",
     "DETERMINISTIC_POST_RECOVERY_JUDGING",

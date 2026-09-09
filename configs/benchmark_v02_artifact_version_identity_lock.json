@@ -1,0 +1,14 @@
+{
+  "lock_version": "benchmark-v0.2-artifact-version-identity-lock-v1",
+  "created_after_aborted_v2_before_valid_core_ir_results": true,
+  "identity_adapter_version": "benchmark-v0.2-artifact-version-identity-bridge-v1",
+  "historical_identity_schema_version": "historical-artifact-version-id-v1",
+  "canonical_to_historical_policy": "canonical node ID -> same historical artifact_id -> <canonical>:v1",
+  "initial_version_policy": "all imported recovery-visible Benchmark-v0.2 artifacts enter the detached historical execution state as v1",
+  "regeneration_version_policy": "unchanged ArtifactLifecycle successor creation advances vN to v(N+1) for the same artifact identity",
+  "rollback_policy": "activate only an actually present distinct earlier historical version; never synthesize v0 or a favorable state",
+  "inverse_mapping_policy": "validate terminal :vN, retain its artifact_id as the stable canonical Benchmark-v0.2 identity, and record current historical version metadata",
+  "candidate_identity_policy": "Step-6D inference and counterfactual orchestration retain canonical IDs; translation begins only at frozen repair execution",
+  "task_semantics_policy": "artifact content and Benchmark-v0.2 probe state remain unchanged",
+  "artifact_version_identity_fingerprint": "e807d7ea200c9f25012536f60d6b806fbe225d6feea3be34f597f7aa509740e1"
+}

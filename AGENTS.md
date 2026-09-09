@@ -61,12 +61,16 @@ results before Experiment II is complete and explicitly authorized.
 
 The dated Step-6A pre-results amendment permits two algorithm-external
 compatibility layers: the three versioned family `TaskSemanticAdapterV02`
-implementations and `ModelRuntimeBindingV02`. The same family adapter and prompt
-must be used for Qwen and Gemma; only the model-runtime fingerprint may differ.
-These layers may not change inference, decision, counterfactual repetition,
-repair, feedback, or acceptance rules. Their locks are
-`configs/benchmark_v02_protocol_amendment.json` and
-`configs/benchmark_v02_semantic_adapter_lock.json`.
+implementations and `ModelRuntimeBindingV02`. The dated Step-6E pre-results
+amendment additionally permits the versioned `ArtifactVersionIdentityBridgeV02`
+only at the historical repair-execution boundary. The same family adapter and
+prompt must be used for Qwen and Gemma; only the model-runtime fingerprint may
+differ. These layers may not change inference, decision, counterfactual
+repetition, repair, feedback, or acceptance rules. Their locks are
+`configs/benchmark_v02_protocol_amendment.json`,
+`configs/benchmark_v02_semantic_adapter_lock.json`,
+`configs/benchmark_v02_artifact_version_identity_protocol.json`, and
+`configs/benchmark_v02_artifact_version_identity_lock.json`.
 
 ## Recovery, benchmark, and oracle boundaries
 
@@ -140,6 +144,10 @@ No Benchmark-v0.2 research cell may execute before the pre-results protocol has
 a non-destructive Git freeze commit and annotated tag. Runtime manifests must
 record the actual execution HEAD; a metadata-only commit after the tagged
 protocol freeze must remain distinguishable from the tagged source freeze.
+
+The Step-7 v1 and v2 primary namespaces are permanently aborted protocol-defect
+evidence and excluded from analysis. Any later authorized primary execution must
+start all 1,944 cells from cell 1 in the fresh versioned v3 namespace.
 
 
 ## Engineering and completion rules

@@ -1,0 +1,57 @@
+{
+  "protocol_version": "benchmark-v0.2-artifact-version-identity-protocol-v1",
+  "status": "STEP6E_PRE_RESULTS_FROZEN",
+  "discovery": {
+    "run": "runs/experiment-II-v02/core-qwen/step7-primary-qwen-20260909-v2",
+    "failed_cell": "E2-PRIMARY-BV02-F1-C1-S1-G1-P0-SEED11-IR",
+    "valid_ir_cells_before_discovery": 0,
+    "aggregate_or_comparative_analysis_performed": false,
+    "v1_and_v2_excluded": true
+  },
+  "preserved_step7_v2_evidence": {
+    "execution_registry_sha256": "eceaec9bd757e035d984e4d412c84b83fd62b11962d1789d2151ace44bdb732b",
+    "completed_terminal_sha256": {
+      "E2-PRIMARY-BV02-F1-C1-S1-G1-P0-SEED11-B1": "ea168f408363923a692747a9035572b389c86b6c6880b71241d34fc8b3fd49f7",
+      "E2-PRIMARY-BV02-F1-C1-S1-G1-P0-SEED11-B2": "8053fed95d097b9ca81c7521c88758ff79ea1940c6fdd0ad3a264d1acbd1cb4a",
+      "E2-PRIMARY-BV02-F1-C1-S1-G1-P0-SEED11-B3": "cdb7aaf4f1bde1c7b85a53c6683d5454b98431ebe6732dcad9f9ad2fc34c18ba",
+      "E2-PRIMARY-BV02-F1-C1-S1-G1-P0-SEED11-B4": "ce44a374949b4dadc4a1f3337457225c8c925376de848cfb92dc4a73d0724d0c",
+      "E2-PRIMARY-BV02-F1-C1-S1-G1-P0-SEED11-B5": "b1666ff5e08a793a71df2648d78873d666774297e90a34bc63a17bd9891ffb56",
+      "E2-PRIMARY-BV02-F1-C1-S1-G1-P25-SEED11-B1": "c1a0f6d4fa95939bce3c026d378a09f5c02eb347d2a97c038ff71ea2374515ea",
+      "E2-PRIMARY-BV02-F1-C1-S1-G1-P25-SEED11-B2": "abfe8bd8495bbcbed36eff2a4bf1583a42aebc1332c2da00e4cc8a2b6e6f6dcc"
+    },
+    "failed_ir_terminal_sha256": "e204095ae27505f7ae67926953baf63af66b26fe3d739d03da54538cfc6079ac",
+    "retained_interrupted_attempt_start_sha256": "b6cedf1515fe2aa8092af54636af0b22e48120ae68cae55b376312bea9f3cdd1",
+    "abort_audit_sha256": "b8e44fdfc8bb11ec370f4281d420ad90034fedbdd8f0ba0cc9068269895b7625",
+    "diagnostic_evidence_index_sha256": "944f9c2d517b18aad1f1c70a89393ac93eb9633ca81da6ec12c3c497b537be73"
+  },
+  "historical_semantics": {
+    "identity_schema": "<artifact_id>:v<positive integer>",
+    "initial_artifacts_begin_at_v1": true,
+    "numeric_version_is_scientific_inference_feature": false,
+    "numeric_version_purposes": [
+      "consecutive_history_validation",
+      "successor_version_allocation",
+      "latest-version validation",
+      "actual earlier-version rollback reference"
+    ]
+  },
+  "canonical_to_historical": {
+    "canonical_artifact_id": "Benchmark-v0.2 node_id",
+    "historical_artifact_id": "canonical_artifact_id",
+    "initial_historical_version_id": "<canonical_artifact_id>:v1",
+    "inverse": "validated historical artifact_id is the canonical artifact identity"
+  },
+  "boundaries": {
+    "candidate_inference_identity": "canonical",
+    "counterfactual_identity": "canonical",
+    "repair_executor_identity": "historical_versioned",
+    "probe_and_metric_identity": "canonical",
+    "hidden_truth_used": false,
+    "task_content_changed": false,
+    "graph_topology_changed": false
+  },
+  "regeneration": "historical artifact_id:vN advances to the same artifact_id:v(N+1); active content maps back to the stable canonical artifact",
+  "rollback": "only a distinct earlier version actually present in recovery-visible historical state may be activated; no version is synthesized",
+  "future_run_policy": "fresh step7-primary-qwen-20260909-v3 namespace from cell 1; never import v1 or v2 terminals",
+  "canonical_execution_authorized_in_step6e": false
+}

@@ -1,5 +1,27 @@
 # Benchmark v0.2 Decisions
 
+## Step 6E: Canonical identity versus historical version identity
+
+Step-7 v2 proved that a canonical node ID and a v0.1 immutable version ID
+cannot be treated as the same representation. Historical inspection showed
+that the numeric suffix is lifecycle bookkeeping with state-transition meaning,
+not a causal feature. Each v0.2 recovery-visible node therefore enters the
+detached repair executor as `<canonical-node-id>:v1`; the stable historical
+artifact ID is the unchanged canonical node ID. This is justified because v0.2
+publishes one snapshot per node and no earlier version of that same artifact.
+
+Step-6D inference remains canonical because candidate-ID hashing and tie-breaking
+use opaque IDs. Translating earlier could change a ranking. The version bridge
+therefore starts only after repair selection. Regeneration advances the same
+artifact to vN+1 and maps the active content back to the stable canonical node.
+Rollback can select only an actually present earlier historical version and
+cannot manufacture v0 or a clean state.
+
+Probe projection deliberately receives canonical IDs and unchanged content.
+Historical version IDs stay inside the unchanged repair engine and its audit
+records. Both aborted runs remain excluded, and the next valid matrix must
+restart from cell 1 in a fresh v3 namespace.
+
 ## Step 6C: Concrete canonical cell executor
 
 Two Step-7 starts stopped before cell 1 because the production runner required

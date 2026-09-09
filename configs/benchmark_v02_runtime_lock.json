@@ -1,7 +1,7 @@
 {
   "schema_version": "benchmark-v0.2-runtime-lock-v2-pre-results-final",
   "created_utc": "2026-09-08T04:27:51Z",
-  "updated_utc": "2026-09-09T05:01:21Z",
+  "updated_utc": "2026-09-09T17:34:48Z",
   "freeze_location_role": "ORIGINAL_EXPERIMENT_MACHINE",
   "benchmark_version": "0.2",
   "repository": {
@@ -16,6 +16,11 @@
     "cell_executor_tag_object": "47c0ede2f66e033f7c8ec067e47df6bc9a6e387a",
     "cell_executor_tag_target": "6088038ad831021ef9a64f05d887657bb7d6a150",
     "cell_executor_freeze_remotely_preserved": true,
+    "artifact_version_identity_source_commit": "TO_BE_RECORDED_AFTER_STEP6E_SOURCE_FREEZE",
+    "artifact_version_identity_freeze_tag": "experiment-II-v02-artifact-version-identity-freeze",
+    "artifact_version_identity_tag_object": "TO_BE_RECORDED_AFTER_STEP6E_SOURCE_FREEZE",
+    "artifact_version_identity_tag_target": "TO_BE_RECORDED_AFTER_STEP6E_SOURCE_FREEZE",
+    "artifact_version_identity_freeze_remotely_preserved": false,
     "superseded_preliminary_cell_executor_tag": "experiment-II-v02-cell-executor-freeze",
     "superseded_preliminary_tag_target": "c021d3bad0f2c11d4696e296e2c8ed3848d03142",
     "supersession_reason": "Final audit corrected only the combined raw-probe evidence index; the preliminary annotated tag was not moved.",
@@ -91,13 +96,19 @@
     "probe_execution_protocol_sha256": "8ec42cb0c1a875082ba15b36fea7c3f9bb60a59a6b32b91a46737904def90efb",
     "probe_executor_lock_sha256": "e61478b1fd847b1aaacdae03c0b73f55cac4567a53a40d12406022264167df10",
     "probe_executor_implementation_sha256": "f3fcc8e68a6b4865e4c30177277a1e9885833a5bdf607e30a9baf8d70cebf09e",
-    "primary_runner_sha256": "e436346ea10128c3305a9fad09b3b8db16f610cebc7c98c148cc9df4504355b5",
+    "primary_runner_sha256": "e894b2f0adfca21ff159eb2f653b59169c7091dee74df9b31e53f69edf4f0a18",
     "persistence_sha256": "e0ddcbefde0b658509d495f0a6f158f17556366fd38944da76000b47d15b9911",
     "sealing_sha256": "16d80e8c63c43783345746dcb57738880164246b7fa53da7eb5dfdfa77c6d497",
     "cell_executor_amendment_sha256": "6b8adb35c644213e49b9e56e66b4fa256ffc9d42d7b626827e7761bfd34958e5",
-    "cell_executor_protocol_sha256": "0d8d4a269668ed9f9c07a281e5abe31f5f0feac86829e7db92f62cfd9bb51738",
-    "cell_executor_lock_sha256": "e13b2c46c9a0d786fc594731b07f9b061a28b2e13dd0675f1d889e0d7e6316dd",
-    "cell_executor_implementation_sha256": "d8b19ab7924e807fa247d48632fe508d7ca314661c4abf40a5732224ebdc8f42",
+    "cell_executor_protocol_sha256": "d8896d2751ff7f6ebb444d426d42e54498b37132cd3457b517b4544abf5debe0",
+    "cell_executor_lock_sha256": "376337e7a75ded0d2fa531bcbc64e2423fe96b39de256647088690ec934201ac",
+    "cell_executor_implementation_sha256": "45d62bf98ad8a889245e4c4cbeab59b8fd79915bcf812b77f78be3757dd2594d",
+    "artifact_version_identity_protocol_sha256": "0799fde2133b81597da3532906c3b2d9f57296d75391b6e330e5f8da75652065",
+    "artifact_version_identity_lock_sha256": "80e829dfe2dad80ddae1a5066e07fdf7925a67f123f2476184d0d047f000e89b",
+    "artifact_version_identity_implementation_sha256": "0edb9653db58346d66803fc544ef9e78f3f15088cdcba027efb0aa6993c16f1f",
+    "compatibility_runner_implementation_sha256": "8dbf34d36975698ee1e45da001af363dfcdde51f71a69ea69d1b04d6ec29715e",
+    "artifact_version_identity_amendment_sha256": "83b3e9978f2efa30089fa18ee3dd12a04378115860c8ad39e6f37d582cc7fa63",
+    "historical_artifact_version_audit_sha256": "cf05617e9905e4ee3fefa9a114d55bf3b3541f8f43d9ad3407e97a7c86e03aab",
     "primary_runner_step6c_sha256": "081fee0e93366fcaecf895bfe1c9579358a17518dc29ac848617c033dc7acea4",
     "step6c_preflight_runner_sha256": "2b0a1dfebc99f46b9ce68c7d50fdf6d417c561216ee63ac6079a19351a4e9892"
   },
@@ -136,7 +147,7 @@
       "F2": "4d3623c367d9223761431644ee712b1a904704b0810308f20e94afe61abe5242",
       "F3": "e24891557459fb6e9487207a13d717a9b1cd051633808ab9fe7d03dbebe7465f"
     },
-    "production_runner_version": "benchmark-v0.2-primary-core-runner-v2",
+    "production_runner_version": "benchmark-v0.2-primary-core-runner-v3",
     "persistence_schema_version": "benchmark-v0.2-cell-persistence-v1",
     "sealing_version": "benchmark-v0.2-primary-evidence-sealing-v2",
     "pre_post_symmetric": true,
@@ -144,15 +155,16 @@
     "canonical_execution_during_step6b": false
   },
   "cell_executor": {
-    "protocol_version": "benchmark-v0.2-cell-executor-protocol-v2",
-    "executor_version": "benchmark-v0.2-canonical-cell-executor-v2",
-    "executor_fingerprint": "573aca17eb1840c07cc17a8e730b57d44e85aeda16bd8e4265d9bb9866f4f8d1",
+    "protocol_version": "benchmark-v0.2-cell-executor-protocol-v3",
+    "executor_version": "benchmark-v0.2-canonical-cell-executor-v3",
+    "executor_fingerprint": "933a7eb4fc5465ef42a29fc05806ba89f192c0faa11d0c1dcf4423c745661c9e",
     "post_state_builder_version": "benchmark-v0.2-post-recovery-state-builder-v1",
     "post_state_builder_fingerprint": "037f042441da6bb139de1c29722f8c3a179a696ec2596af746067a38bc9a3db0",
     "post_graph_builder_version": "benchmark-v0.2-post-recovery-visible-graph-v1",
-    "terminal_schema_version": "benchmark-v0.2-terminal-cell-result-v1",
+    "terminal_schema_version": "benchmark-v0.2-terminal-cell-result-v2",
     "truth_boundary_version": "benchmark-v0.2-first-truth-access-after-post-judge-v1",
-    "production_runner_version": "benchmark-v0.2-primary-core-runner-v2",
+    "production_runner_version": "benchmark-v0.2-primary-core-runner-v3",
+    "artifact_version_identity_fingerprint": "e807d7ea200c9f25012536f60d6b806fbe225d6feea3be34f597f7aa509740e1",
     "production_scientific_callback_permitted": false,
     "canonical_execution_during_step6c": false
   },
@@ -216,7 +228,41 @@
     "pf02_model_calls": 60,
     "canonical_bv02_model_calls_during_step6d": 0,
     "full_suite": {"passed": 1254, "failed": 0},
-    "future_namespace_policy": "fresh v2 namespace; execute all 1944 cells from cell 1"
+    "future_namespace_policy": "superseded by Step 6E after v2 protocol abort; never resume v1 or v2"
+  },
+  "step6e_artifact_version_identity": {
+    "protocol": "configs/benchmark_v02_artifact_version_identity_protocol.json",
+    "lock": "configs/benchmark_v02_artifact_version_identity_lock.json",
+    "identity_adapter_version": "benchmark-v0.2-artifact-version-identity-bridge-v1",
+    "historical_identity_schema_version": "historical-artifact-version-id-v1",
+    "artifact_version_identity_fingerprint": "e807d7ea200c9f25012536f60d6b806fbe225d6feea3be34f597f7aa509740e1",
+    "aborted_v2_status": "ABORTED_PROTOCOL_DEFECT_NOT_FOR_ANALYSIS",
+    "aborted_v2_completed_baselines": 7,
+    "aborted_v2_failed_ir_cells": 1,
+    "aborted_v2_valid_ir_cells": 0,
+    "aggregate_or_comparative_results_inspected": false,
+    "pf02_summary": "runs/experiment-II-v02/preflight-smoke/step6e-artifact-version-identity-20260909-v2/summary.json",
+    "pf02_summary_sha256": "c9afde47a8504370987156c1e277f96c6e8ec8c3f3262c25ed0032df5d5d715f",
+    "pf02_qwen_family_compatibility": {"planned": 3, "completed": 3},
+    "pf02_gemma_family_compatibility": {"planned": 3, "completed": 3},
+    "pf02_zero_candidate_model_calls": 0,
+    "pf02_real_qwen_regeneration_success": true,
+    "pf02_model_calls": 31,
+    "no_model_audit_summary": "runs/experiment-II-v02/preflight-smoke/step6e-no-model-audit-20260909-v1/summary.json",
+    "no_model_audit_summary_sha256": "c51cce50e2e4fcbbf29acf54c2f83440b93cf2f52e2b0f538165391e3ab1af06",
+    "ir_descriptor_audit": {
+      "planned": 324,
+      "ready_for_ir_execution": 198,
+      "ready_zero_candidate_outcome": 126,
+      "identity_version_blockers": 0,
+      "model_calls": 0
+    },
+    "startup_audit": {"planned": 1944, "ready": 1944, "model_calls": 0},
+    "experiment_i_regression_subset": {"passed": 89, "failed": 0},
+    "full_suite": {"passed": 1272, "failed": 0},
+    "canonical_bv02_model_calls_during_step6e": 0,
+    "heldout_model_calls": 0,
+    "future_namespace_policy": "fresh step7-primary-qwen-20260909-v3; execute all 1944 cells from cell 1"
   },
   "machine_capacity": {
     "cpu": "Apple M4, 10 cores",
@@ -229,7 +275,7 @@
     "tertiary_7b_to_9b_assessment": "Technically plausible one model at a time, but not selected or executed."
   },
   "readiness": {
-    "status": "READY_FOR_STEP7_RESTART_V2",
+    "status": "READY_FOR_STEP7_RESTART_V3",
     "core_research_execution_authorized": false,
     "blockers": [],
     "authorization_note": "Technical readiness does not itself authorize Step 7 execution.",
@@ -270,15 +316,26 @@
       "Gemma_3_IR_full_cell_preflights",
       "primary_1944_descriptor_resolution_without_model_execution",
       "mock_interruption_resume_duplicate_sealing_analysis_gate",
-      "cell_executor_source_commit_and_annotated_tag_remote_preservation"
-      ,"step7_v1_abort_hash_and_exclusion_guard"
-      ,"historical_ir_entry_audit"
-      ,"canonical_existing_artifact_codec"
-      ,"historical_candidate_orchestration_lock"
-      ,"ir_324_descriptor_no_model_audit"
-      ,"qwen_pf02_explicit_inferred_zero_paths"
-      ,"gemma_pf02_explicit_inferred_zero_paths"
-      ,"runner_startup_self_test"
+      "cell_executor_source_commit_and_annotated_tag_remote_preservation",
+      "step7_v1_abort_hash_and_exclusion_guard",
+      "historical_ir_entry_audit",
+      "canonical_existing_artifact_codec",
+      "historical_candidate_orchestration_lock",
+      "ir_324_descriptor_no_model_audit",
+      "qwen_pf02_explicit_inferred_zero_paths",
+      "gemma_pf02_explicit_inferred_zero_paths",
+      "runner_startup_self_test",
+      "step7_v2_abort_hash_and_exclusion_guard",
+      "historical_artifact_version_semantics_audit",
+      "artifact_version_identity_round_trip_and_collision_lock",
+      "historical_repair_rehydration_f1_f2_f3",
+      "actual_regeneration_successor_and_content_projection",
+      "actual_earlier_version_rollback_without_synthesis",
+      "b1_b2_b3_b4_b5_identity_regression",
+      "qwen_pf02_identity_compatibility",
+      "gemma_pf02_identity_compatibility",
+      "step6e_324_ir_identity_audit",
+      "step6e_1944_startup_audit"
     ]
   }
 }

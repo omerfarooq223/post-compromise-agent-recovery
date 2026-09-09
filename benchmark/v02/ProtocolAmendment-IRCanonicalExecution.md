@@ -7,9 +7,13 @@ generated wire JSON. No comparative or aggregate outcome was inspected. The
 entire v1 attempt is `ABORTED_PROTOCOL_DEFECT_NOT_FOR_ANALYSIS` and is excluded
 from every metric, interval, table, plot, comparison, and paper claim.
 
-This correction is fixed before the first valid Experiment-II IR result. No
-Benchmark-v0.2 result was used to select it. A corrected Step 7 must use a new
-v2 namespace and restart all 1,944 primary cells from cell 1.
+This correction was fixed before the first valid Experiment-II IR result. No
+Benchmark-v0.2 result was used to select it. The subsequent v2 attempt exposed
+the separate artifact/version identity mismatch before any valid IR cell
+completed and is also permanently aborted. The Step-6E identity amendment now
+supersedes only the future namespace instruction: any later authorized Step 7
+must use the fresh v3 namespace and restart all 1,944 primary cells from cell 1.
+All Step-6D candidate, inference, and counterfactual semantics remain frozen.
 
 ## Separated boundaries
 
@@ -50,4 +54,3 @@ earliest reachable visible Skill by `(created_at, version_id)`; all suppressible
 supports reachable from the source are retained in deterministic event order.
 There is no external candidate callback, hidden-label selection, or stop on the
 true contaminated node.
-

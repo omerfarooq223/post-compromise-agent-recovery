@@ -1,5 +1,27 @@
 # Benchmark v0.2 Generation and Materialization Flow
 
+## Step-6E artifact/version identity boundary
+
+```text
+canonical v0.2 node ID (n000)
+  -> Step-6D candidate inference/counterfactual remains canonical
+  -> ArtifactVersionIdentityBridgeV02
+       |-- historical artifact_id: n000
+       `-- historical version_id: n000:v1
+  -> unchanged v0.1 repair selector/executor/feedback
+  -> historical current version (n000:v1 or regenerated n000:v2)
+  -> inverse identity projection
+       |-- stable canonical artifact: n000
+       |-- actual active replacement content
+       `-- explicit historical-version audit metadata
+  -> canonical v0.2 post-state and original visible-edge subset
+  -> unchanged post-recovery probes
+```
+
+The identity boundary adds no node or edge, restores no mask, and reads no
+hidden truth. A future valid run is v3 and starts all 1,944 cells from cell 1;
+aborted v1/v2 evidence cannot enter it.
+
 ## Step 6C concrete execution call graph
 
 ```text

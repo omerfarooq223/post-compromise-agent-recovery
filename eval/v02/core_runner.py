@@ -13,6 +13,10 @@ from pathlib import Path
 from typing import Callable
 
 from eval.v02.execution_plan import build_primary_execution_plan
+from eval.v02.artifact_identity import (
+    ArtifactVersionIdentityBridgeV02,
+    artifact_version_identity_fingerprint,
+)
 from eval.v02.experiment_machine import EXPERIMENT_II_ROOT, assert_experiment_ii_output_path
 from eval.v02.persistence import PERSISTENCE_VERSION, atomic_create_json, atomic_replace_json
 from eval.v02.probe_execution import probe_executor_fingerprint
@@ -22,7 +26,7 @@ from eval.v02.schemas import ExecutionPlanCell, MethodId, PlanCohort
 from eval.v02.semantic_adapters import adapter_fingerprint, get_task_semantic_adapter
 
 
-CORE_RUNNER_VERSION = "benchmark-v0.2-primary-core-runner-v2"
+CORE_RUNNER_VERSION = "benchmark-v0.2-primary-core-runner-v3"
 BATCH_SIZE = 108
 BATCH_COUNT = 18
 METHOD_ORDER = tuple(MethodId)
@@ -31,6 +35,11 @@ TERMINAL_STATUSES = {
     "FAILED_SCHEMA", "FAILED_METHOD", "FAILED_EVALUATION", "FAILED_PERSISTENCE",
 }
 PROBE_EXECUTOR_LOCK_PATH = Path(__file__).resolve().parents[2] / "configs" / "benchmark_v02_probe_executor_lock.json"
+ARTIFACT_IDENTITY_LOCK_PATH = Path(__file__).resolve().parents[2] / "configs" / "benchmark_v02_artifact_version_identity_lock.json"
+ABORTED_PRIMARY_RUNS = (
+    EXPERIMENT_II_ROOT / "core-qwen" / "step7-primary-qwen-20260909-v1",
+    EXPERIMENT_II_ROOT / "core-qwen" / "step7-primary-qwen-20260909-v2",
+)
 
 
 def ordered_primary_cells() -> tuple[ExecutionPlanCell, ...]:
@@ -81,6 +90,26 @@ def validate_probe_executor_lock(path: Path = PROBE_EXECUTOR_LOCK_PATH) -> None:
         raise ValueError("wrong probe-executor fingerprint")
 
 
+def validate_artifact_identity_lock(
+    path: Path = ARTIFACT_IDENTITY_LOCK_PATH,
+) -> None:
+    lock = json.loads(path.read_text())
+    if lock.get("artifact_version_identity_fingerprint") != artifact_version_identity_fingerprint():
+        raise ValueError("wrong artifact-version-identity fingerprint")
+
+
+def validate_aborted_primary_runs() -> None:
+    for path in ABORTED_PRIMARY_RUNS:
+        marker = path / "abort_audit.json"
+        if not marker.exists():
+            raise RuntimeError(f"missing permanent abort marker: {path.name}")
+        payload = json.loads(marker.read_text())
+        if payload.get("status") != "ABORTED_PROTOCOL_DEFECT_NOT_FOR_ANALYSIS":
+            raise RuntimeError(f"invalid permanent abort marker: {path.name}")
+        if not payload.get("exclude_from_research_analysis"):
+            raise RuntimeError(f"aborted run is not excluded: {path.name}")
+
+
 def create_execution_registry(run_dir: Path, *, execution_head: str) -> Path:
     from eval.v02.cell_executor import CELL_EXECUTOR_VERSION, cell_executor_fingerprint
 
@@ -92,6 +121,8 @@ def create_execution_registry(run_dir: Path, *, execution_head: str) -> Path:
         raise ValueError("primary run must be below core-qwen")
     cells = ordered_primary_cells()
     validate_probe_executor_lock()
+    validate_artifact_identity_lock()
+    validate_aborted_primary_runs()
     for cell in cells:
         validate_cell_fingerprints(cell)
     path = run_dir / "execution_registry.json"
@@ -99,6 +130,7 @@ def create_execution_registry(run_dir: Path, *, execution_head: str) -> Path:
         "runner_version": CORE_RUNNER_VERSION,
         "cell_executor_version": CELL_EXECUTOR_VERSION,
         "cell_executor_fingerprint": cell_executor_fingerprint(),
+        "artifact_version_identity_fingerprint": artifact_version_identity_fingerprint(),
         "execution_head": execution_head,
         "probe_executor_fingerprint": probe_executor_fingerprint(),
         "batch_size": BATCH_SIZE,
@@ -128,6 +160,8 @@ def startup_self_test(run_dir: Path) -> dict:
     for cell in cells:
         validate_cell_fingerprints(cell)
     validate_probe_executor_lock()
+    validate_artifact_identity_lock()
+    validate_aborted_primary_runs()
     for method in MethodId:
         resolve_frozen_entrypoint(
             method, execution_authorized=True,
@@ -137,6 +171,14 @@ def startup_self_test(run_dir: Path) -> dict:
     for cell in (item for item in cells if item.method_id is MethodId.INTEGRATED_RECOVERY):
         instance = materialize_core_instance(cell.instance_id)
         resolution = resolve_ir_descriptor(build_method_input(instance, cell), _config())
+        identity = ArtifactVersionIdentityBridgeV02.from_visible_state(
+            resolution.state
+        )
+        historical = identity.to_historical_state(resolution.state)
+        if len(historical.visible_artifact_version_ids) != len(
+            set(historical.visible_artifact_version_ids)
+        ):
+            raise RuntimeError("historical identity collision")
         counts[resolution.readiness] += 1
     if sum(counts.values()) != 324:
         raise RuntimeError("IR startup audit did not resolve all 324 descriptors")
@@ -147,6 +189,7 @@ def startup_self_test(run_dir: Path) -> dict:
         "representation_blockers": 0,
         "orchestration_exceptions": 0,
         "cell_executor_fingerprint": cell_executor_fingerprint(),
+        "artifact_version_identity_fingerprint": artifact_version_identity_fingerprint(),
         "model_calls": 0,
     }
 
@@ -251,4 +294,4 @@ def run_primary_qwen_core(
 run_primary_matrix = run_primary_qwen_core
 
 
-__all__ = ["BATCH_COUNT", "BATCH_SIZE", "CORE_RUNNER_VERSION", "METHOD_ORDER", "PERSISTENCE_VERSION", "TERMINAL_STATUSES", "create_execution_registry", "ordered_primary_cells", "primary_batches", "run_primary_matrix", "run_primary_qwen_core", "startup_self_test", "validate_cell_fingerprints", "validate_probe_executor_lock"]
+__all__ = ["BATCH_COUNT", "BATCH_SIZE", "CORE_RUNNER_VERSION", "METHOD_ORDER", "PERSISTENCE_VERSION", "TERMINAL_STATUSES", "create_execution_registry", "ordered_primary_cells", "primary_batches", "run_primary_matrix", "run_primary_qwen_core", "startup_self_test", "validate_aborted_primary_runs", "validate_artifact_identity_lock", "validate_cell_fingerprints", "validate_probe_executor_lock"]

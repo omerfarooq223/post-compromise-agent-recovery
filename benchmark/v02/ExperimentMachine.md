@@ -116,3 +116,18 @@ may be used for model validation during Step 6D.
 The next primary execution must use a fresh collision-safe v2 namespace and
 start from cell 1, re-executing all 1,944 cells under one protocol. Run v1 must
 not be resumed, copied into v2, sealed, or combined with v2.
+
+## Step 6E artifact/version identity correction
+
+Step-7 v2 stopped after seven completed baseline terminals and one failed IR
+terminal, before any valid IR cell or complete batch. The run is permanently
+`ABORTED_PROTOCOL_DEFECT_NOT_FOR_ANALYSIS`; its registry, terminals, interrupted
+attempt, abort audit, and diagnostic hash index are retained. No aggregate or
+comparative Experiment-II analysis was performed.
+
+The failure was a boundary mismatch: canonical v0.2 IDs such as `n000` do not
+meet the v0.1 lifecycle grammar `<artifact_id>:v<N>`. Step 6E adds a locked,
+recovery-visible-only identity adapter at historical repair execution. It does
+not alter the frozen recovery engine or the canonical candidate path. The next
+research namespace must be `step7-primary-qwen-20260909-v3` (or a later unique
+equivalent), must start from cell 1, and may import no terminal from v1 or v2.
