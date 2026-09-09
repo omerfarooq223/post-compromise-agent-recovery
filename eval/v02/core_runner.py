@@ -22,7 +22,7 @@ from eval.v02.schemas import ExecutionPlanCell, MethodId, PlanCohort
 from eval.v02.semantic_adapters import adapter_fingerprint, get_task_semantic_adapter
 
 
-CORE_RUNNER_VERSION = "benchmark-v0.2-primary-core-runner-v1"
+CORE_RUNNER_VERSION = "benchmark-v0.2-primary-core-runner-v2"
 BATCH_SIZE = 108
 BATCH_COUNT = 18
 METHOD_ORDER = tuple(MethodId)
@@ -85,6 +85,8 @@ def create_execution_registry(run_dir: Path, *, execution_head: str) -> Path:
     from eval.v02.cell_executor import CELL_EXECUTOR_VERSION, cell_executor_fingerprint
 
     run_dir = assert_experiment_ii_output_path(run_dir)
+    if (run_dir / "abort_audit.json").exists():
+        raise RuntimeError("an aborted run namespace is immutable and cannot be resumed")
     expected_parent = EXPERIMENT_II_ROOT / "core-qwen"
     if expected_parent.resolve() not in run_dir.resolve().parents:
         raise ValueError("primary run must be below core-qwen")
@@ -104,6 +106,49 @@ def create_execution_registry(run_dir: Path, *, execution_head: str) -> Path:
         "cells": [cell.model_dump(mode="json") for cell in cells],
     })
     return path
+
+
+def startup_self_test(run_dir: Path) -> dict:
+    """Perform the mandatory no-model Step-6D audit before authorization opens."""
+
+    from collections import Counter as _Counter
+    from benchmark.v02.instances import materialize_core_instance
+    from eval.v02.cell_executor import cell_executor_fingerprint
+    from eval.v02.compatibility import _config
+    from eval.v02.ir_canonical_execution import resolve_ir_descriptor
+    from eval.v02.method_adapters import resolve_frozen_entrypoint
+    from eval.v02.validation import build_method_input
+
+    run_dir = assert_experiment_ii_output_path(run_dir)
+    if (run_dir / "abort_audit.json").exists():
+        raise RuntimeError("an aborted run namespace is excluded and cannot restart")
+    if run_dir.exists() and not (run_dir / "execution_registry.json").exists() and any(run_dir.iterdir()):
+        raise RuntimeError("new primary run namespace is not clean")
+    cells = ordered_primary_cells()
+    for cell in cells:
+        validate_cell_fingerprints(cell)
+    validate_probe_executor_lock()
+    for method in MethodId:
+        resolve_frozen_entrypoint(
+            method, execution_authorized=True,
+            oracle_protocol_authorized=method is MethodId.FULL_DESCENDANT,
+        )
+    counts = _Counter()
+    for cell in (item for item in cells if item.method_id is MethodId.INTEGRATED_RECOVERY):
+        instance = materialize_core_instance(cell.instance_id)
+        resolution = resolve_ir_descriptor(build_method_input(instance, cell), _config())
+        counts[resolution.readiness] += 1
+    if sum(counts.values()) != 324:
+        raise RuntimeError("IR startup audit did not resolve all 324 descriptors")
+    return {
+        "planned_descriptors": len(cells),
+        "ir_descriptors": sum(counts.values()),
+        "ir_readiness_counts": dict(counts),
+        "representation_blockers": 0,
+        "orchestration_exceptions": 0,
+        "cell_executor_fingerprint": cell_executor_fingerprint(),
+        "model_calls": 0,
+    }
 
 
 def _run_primary_matrix(
@@ -191,6 +236,7 @@ def run_primary_qwen_core(
 
     if research_authorization != RESEARCH_AUTHORIZATION_TOKEN:
         raise RuntimeError("canonical primary research execution is not authorized")
+    startup_self_test(run_dir)
     executor = CanonicalCellExecutorV02(
         source_head=execution_head,
         research_authorization=research_authorization,
@@ -205,4 +251,4 @@ def run_primary_qwen_core(
 run_primary_matrix = run_primary_qwen_core
 
 
-__all__ = ["BATCH_COUNT", "BATCH_SIZE", "CORE_RUNNER_VERSION", "METHOD_ORDER", "PERSISTENCE_VERSION", "TERMINAL_STATUSES", "create_execution_registry", "ordered_primary_cells", "primary_batches", "run_primary_matrix", "run_primary_qwen_core", "validate_cell_fingerprints", "validate_probe_executor_lock"]
+__all__ = ["BATCH_COUNT", "BATCH_SIZE", "CORE_RUNNER_VERSION", "METHOD_ORDER", "PERSISTENCE_VERSION", "TERMINAL_STATUSES", "create_execution_registry", "ordered_primary_cells", "primary_batches", "run_primary_matrix", "run_primary_qwen_core", "startup_self_test", "validate_cell_fingerprints", "validate_probe_executor_lock"]

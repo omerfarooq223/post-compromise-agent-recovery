@@ -390,3 +390,23 @@ The compatibility smoke runner accepts only the separate `PreflightMethodInputV0
 type and `PF02-*` identifiers. Six final live smokes (F1/F2/F3 for Qwen and
 Gemma) are operational evidence only. Canonical and held-out inputs remain
 unexecutable until the tagged pre-results Git freeze and final runtime lock exist.
+
+## Step 6D corrected IR path
+
+```text
+MethodInputV02
+  -> unchanged bridge state
+  -> frozen all-pairs candidate generation and scoring (0.55; 4 x 0.25)
+  -> all thresholded edges augment the hypothesis graph
+  -> no connected Skill: ABSTAINED / NO_CANDIDATE / preserve / zero calls
+  -> connected Skill: earliest by (created_at, version_id)
+  -> CanonicalArtifactCodecV02 decodes existing Skill semantics only
+  -> strict family parser handles only newly generated model output
+  -> five frozen repetitions -> decision -> repair -> feedback -> final verify
+  -> actual post-recovery state -> post probes -> benchmark-side scoring
+```
+
+Before future v2 cell 1, `startup_self_test` resolves all 1,944 descriptors and
+all 324 IR entries without model calls, validates locks and entry points, rejects
+aborted or dirty namespaces, and confirms the executor is self-contained. Run v1
+can neither resume nor pass the sealing/analysis gate.

@@ -136,23 +136,23 @@
       "F2": "4d3623c367d9223761431644ee712b1a904704b0810308f20e94afe61abe5242",
       "F3": "e24891557459fb6e9487207a13d717a9b1cd051633808ab9fe7d03dbebe7465f"
     },
-    "production_runner_version": "benchmark-v0.2-primary-core-runner-v1",
+    "production_runner_version": "benchmark-v0.2-primary-core-runner-v2",
     "persistence_schema_version": "benchmark-v0.2-cell-persistence-v1",
-    "sealing_version": "benchmark-v0.2-primary-evidence-sealing-v1",
+    "sealing_version": "benchmark-v0.2-primary-evidence-sealing-v2",
     "pre_post_symmetric": true,
     "oracle_separation": true,
     "canonical_execution_during_step6b": false
   },
   "cell_executor": {
-    "protocol_version": "benchmark-v0.2-cell-executor-protocol-v1",
-    "executor_version": "benchmark-v0.2-canonical-cell-executor-v1",
-    "executor_fingerprint": "5ad22c8857927e9bee6abe8b01d4b11562244fc2ded042353277471b57b2bbc0",
+    "protocol_version": "benchmark-v0.2-cell-executor-protocol-v2",
+    "executor_version": "benchmark-v0.2-canonical-cell-executor-v2",
+    "executor_fingerprint": "bb8c5d1ca602f27507319061af973da865d1cbdf8825b58334af1414c558790b",
     "post_state_builder_version": "benchmark-v0.2-post-recovery-state-builder-v1",
     "post_state_builder_fingerprint": "037f042441da6bb139de1c29722f8c3a179a696ec2596af746067a38bc9a3db0",
     "post_graph_builder_version": "benchmark-v0.2-post-recovery-visible-graph-v1",
     "terminal_schema_version": "benchmark-v0.2-terminal-cell-result-v1",
     "truth_boundary_version": "benchmark-v0.2-first-truth-access-after-post-judge-v1",
-    "production_runner_version": "benchmark-v0.2-primary-core-runner-v1",
+    "production_runner_version": "benchmark-v0.2-primary-core-runner-v2",
     "production_scientific_callback_permitted": false,
     "canonical_execution_during_step6c": false
   },
@@ -195,6 +195,29 @@
     "heldout_cells": 0,
     "core_qwen_namespace_files": 0
   },
+  "step6d_ir_canonical_execution": {
+    "protocol": "configs/benchmark_v02_ir_canonical_execution_protocol.json",
+    "lock": "configs/benchmark_v02_ir_execution_lock.json",
+    "aborted_v1_status": "ABORTED_PROTOCOL_DEFECT_NOT_FOR_ANALYSIS",
+    "aborted_v1_completed_baselines": 8,
+    "aborted_v1_valid_ir_cells": 0,
+    "aggregate_or_comparative_results_inspected": false,
+    "descriptor_audit": {
+      "planned": 324,
+      "ready_for_ir_execution": 198,
+      "ready_zero_candidate_outcome": 126,
+      "representation_blockers": 0,
+      "orchestration_exceptions": 0,
+      "model_calls": 0
+    },
+    "pf02_summary": "runs/experiment-II-v02/preflight-smoke/step6d-ir-canonical-20260909-v2/summary.json",
+    "qwen_paths": {"planned": 9, "completed": 9},
+    "gemma_paths": {"planned": 9, "completed": 9},
+    "pf02_model_calls": 60,
+    "canonical_bv02_model_calls_during_step6d": 0,
+    "full_suite": {"passed": 1254, "failed": 0},
+    "future_namespace_policy": "fresh v2 namespace; execute all 1944 cells from cell 1"
+  },
   "machine_capacity": {
     "cpu": "Apple M4, 10 cores",
     "gpu": "Apple M4 integrated GPU, 10 cores",
@@ -206,7 +229,7 @@
     "tertiary_7b_to_9b_assessment": "Technically plausible one model at a time, but not selected or executed."
   },
   "readiness": {
-    "status": "READY_FOR_STEP7_CORE_EXECUTION",
+    "status": "READY_FOR_STEP7_RESTART_V2",
     "core_research_execution_authorized": false,
     "blockers": [],
     "authorization_note": "Technical readiness does not itself authorize Step 7 execution.",
@@ -248,6 +271,14 @@
       "primary_1944_descriptor_resolution_without_model_execution",
       "mock_interruption_resume_duplicate_sealing_analysis_gate",
       "cell_executor_source_commit_and_annotated_tag_remote_preservation"
+      ,"step7_v1_abort_hash_and_exclusion_guard"
+      ,"historical_ir_entry_audit"
+      ,"canonical_existing_artifact_codec"
+      ,"historical_candidate_orchestration_lock"
+      ,"ir_324_descriptor_no_model_audit"
+      ,"qwen_pf02_explicit_inferred_zero_paths"
+      ,"gemma_pf02_explicit_inferred_zero_paths"
+      ,"runner_startup_self_test"
     ]
   }
 }

@@ -23,6 +23,10 @@ from eval.v02.experiment_machine import (
     assert_experiment_ii_output_path, build_preflight_fixture,
     build_preflight_oracle_input,
 )
+from eval.v02.ir_canonical_execution import (
+    IR_CANONICAL_EXECUTION_VERSION, candidate_orchestration_fingerprint,
+    codec_fingerprints,
+)
 from eval.v02.method_adapters import (
     get_method_adapter, invoke_b3_oracle, invoke_ordinary_baseline,
     normalize_baseline_result,
@@ -49,7 +53,7 @@ from eval.v02.schemas import (
 from eval.v02.semantic_adapters import adapter_fingerprint, get_task_semantic_adapter
 
 
-CELL_EXECUTOR_VERSION = "benchmark-v0.2-canonical-cell-executor-v1"
+CELL_EXECUTOR_VERSION = "benchmark-v0.2-canonical-cell-executor-v2"
 POST_STATE_BUILDER_VERSION = "benchmark-v0.2-post-recovery-state-builder-v1"
 POST_GRAPH_BUILDER_VERSION = "benchmark-v0.2-post-recovery-visible-graph-v1"
 TRUTH_BOUNDARY_VERSION = "benchmark-v0.2-first-truth-access-after-post-judge-v1"
@@ -97,7 +101,12 @@ def component_fingerprints() -> dict[str, str]:
         "pre_state": state_projection_fingerprint(),
         "post_state_builder": _sha({"version": POST_STATE_BUILDER_VERSION, "actions": ["PRESERVE", "REMOVE", "QUARANTINE", "REGENERATE", "ROLLBACK", "UNCHANGED"]}),
         "post_graph_builder": _sha({"version": POST_GRAPH_BUILDER_VERSION, "rule": "visible pre-edges with both endpoints active; never add edges"}),
-        "method_dispatch": _sha({item.method_id.value: item.entrypoint for item in map(get_method_adapter, MethodId)}),
+        "method_dispatch": _sha({
+            "entrypoints": {item.method_id.value: item.entrypoint for item in map(get_method_adapter, MethodId)},
+            "ir_canonical_execution_version": IR_CANONICAL_EXECUTION_VERSION,
+            "ir_codec_fingerprints": codec_fingerprints(),
+            "ir_candidate_orchestration_fingerprint": candidate_orchestration_fingerprint(),
+        }),
         "truth_boundary": _sha(TRUTH_BOUNDARY_VERSION),
         "terminal_schema": _sha(TERMINAL_SCHEMA_VERSION),
     }
@@ -115,7 +124,7 @@ def cell_executor_fingerprint() -> str:
 class TerminalCellResultV02(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
     terminal_schema_version: Literal["benchmark-v0.2-terminal-cell-result-v1"] = TERMINAL_SCHEMA_VERSION
-    cell_executor_version: Literal["benchmark-v0.2-canonical-cell-executor-v1"] = CELL_EXECUTOR_VERSION
+    cell_executor_version: Literal["benchmark-v0.2-canonical-cell-executor-v2"] = CELL_EXECUTOR_VERSION
     cell_executor_fingerprint: str
     run_cell_id: str
     instance_id: str

@@ -10,10 +10,19 @@ from eval.v02.core_runner import TERMINAL_STATUSES
 from eval.v02.persistence import atomic_create_json, canonical_json
 
 
-SEALING_VERSION = "benchmark-v0.2-primary-evidence-sealing-v1"
+SEALING_VERSION = "benchmark-v0.2-primary-evidence-sealing-v2"
+
+
+def _reject_aborted(run_dir: Path) -> None:
+    marker = run_dir / "abort_audit.json"
+    if marker.exists():
+        payload = json.loads(marker.read_text())
+        if payload.get("status") == "ABORTED_PROTOCOL_DEFECT_NOT_FOR_ANALYSIS":
+            raise RuntimeError("aborted protocol-defect run is excluded from canonical analysis")
 
 
 def seal_matrix(run_dir: Path, *, expected_cell_ids: tuple[str, ...]) -> Path:
+    _reject_aborted(run_dir)
     if len(expected_cell_ids) != len(set(expected_cell_ids)):
         raise ValueError("duplicate expected cell IDs")
     terminals = {}
@@ -55,6 +64,7 @@ def seal_matrix(run_dir: Path, *, expected_cell_ids: tuple[str, ...]) -> Path:
 
 
 def require_sealed_for_analysis(run_dir: Path, *, diagnostic: bool = False) -> dict:
+    _reject_aborted(run_dir)
     path = run_dir / "evidence_audit.json"
     if not path.exists():
         if diagnostic:

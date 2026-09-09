@@ -97,3 +97,22 @@ MemoRepair is classified `BLOCKED_NO_REPRODUCIBLE_IMPLEMENTATION`; this remains
 a publication-strengthening requirement and does not expand or block the frozen
 core. Final readiness is recorded only after the protocol source is committed
 and tagged. No core or held-out cell was run during Step 6A.
+
+## Step 6D abort and restart boundary
+
+Step-7 v1 at `runs/experiment-II-v02/core-qwen/step7-primary-qwen-20260909-v1`
+is permanently `ABORTED_PROTOCOL_DEFECT_NOT_FOR_ANALYSIS`: eight completed
+baseline terminals, one failed IR terminal, one started attempt without a
+terminal, and zero completed batches. No aggregate/comparative result was
+inspected. Its pre-abort files are covered by the immutable marker's SHA-256
+index and must never enter final evidence.
+
+The correction separates ordinary existing-state decoding from strict generated
+wire parsing and freezes historical whole-state candidate orchestration. The
+no-model audit resolves 198 descriptors to ordinary IR execution and 126 to the
+legitimate no-candidate path, with zero technical blockers. Only PF02 fixtures
+may be used for model validation during Step 6D.
+
+The next primary execution must use a fresh collision-safe v2 namespace and
+start from cell 1, re-executing all 1,944 cells under one protocol. Run v1 must
+not be resumed, copied into v2, sealed, or combined with v2.

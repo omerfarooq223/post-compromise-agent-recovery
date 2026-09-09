@@ -462,3 +462,24 @@ may be missing, exposure is not causal contamination, historical influence must
 be inferred and behaviorally validated, and selective repair operates under
 uncertain lineage. This novelty-only decision changes no benchmark, algorithm,
 probe, scenario, metric, statistic, or execution-plan setting.
+
+## Step 6D canonical IR correction
+
+Step-7 run v1 is aborted in full because its first IR cell exposed an incomplete
+canonical execution contract after eight baseline completions. Keeping those
+baselines while changing the IR boundary would mix protocols, so the eight are
+historical abort evidence only. The future v2 run restarts all 1,944 cells.
+
+Existing-state decoding is now separate from new-output parsing. The codec reads
+only visible content/payload/metadata and the public task structure named by the
+visible template ID; it never reads expected behavior or benchmark truth. The
+strict generated-output parsers are unchanged. Inference runs first over
+unchanged bridge content, so the codec cannot improve candidate scores.
+
+Historical orchestration remains one whole-state call: all eligible ordered
+visible pairs are scored, all edges at 0.55 or above augment the graph, and the
+earliest reachable Skill is chosen deterministically. Multiple candidates are
+not evaluated using hidden truth. When no connected Skill exists, v0.2 records
+`ABSTAINED / NO_CANDIDATE / PRESERVE_NO_REPAIR` with zero model calls. This
+preserves the meaningful absence of usable visible provenance without claiming
+an infrastructure failure, repair, or successful recovery.

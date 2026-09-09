@@ -1,0 +1,28 @@
+{
+  "protocol_version": "benchmark-v0.2-ir-canonical-execution-protocol-v1",
+  "created_after_aborted_v1_before_valid_ir_results": true,
+  "aborted_run": {
+    "namespace": "runs/experiment-II-v02/core-qwen/step7-primary-qwen-20260909-v1",
+    "status": "ABORTED_PROTOCOL_DEFECT_NOT_FOR_ANALYSIS",
+    "completed_baseline_terminals": 8,
+    "failed_ir_terminals": 1,
+    "valid_ir_terminals": 0,
+    "aggregate_or_comparative_outcome_inspected": false,
+    "exclude_from_analysis": true
+  },
+  "boundaries": [
+    "benchmark_artifact_representation",
+    "canonical_to_historical_ir_state_conversion",
+    "candidate_and_hypothesis_enumeration",
+    "frozen_missing_edge_inference",
+    "counterfactual_validation",
+    "repair",
+    "post_recovery_evaluation"
+  ],
+  "existing_state_decoder": "CanonicalArtifactCodecV02",
+  "new_model_output_parser_remains_strict": true,
+  "candidate_features_consume_unchanged_visible_content": true,
+  "benchmark_results_used_to_choose_fix": false,
+  "future_primary_policy": "fresh namespace and all 1944 cells from cell 1"
+}
+
