@@ -403,7 +403,7 @@ class CanonicalCellExecutorV02:
                 experiment_result_reference=experiment_path.relative_to(output_dir).as_posix(), actionability_class=experiment.actionability_class,
                 cad_stratum=experiment.cad_stratum, truth_boundary_events=truth_events,
                 ended_utc=datetime.now(timezone.utc).isoformat(), status="COMPLETED",
-                raw_probe_result_references=pre_results_refs + post_results_refs,
+                raw_probe_result_references=pre_raw + post_raw,
                 normalized_method_outcome_reference=normalized_path.relative_to(output_dir).as_posix(),
             )
         except Exception as error:
@@ -498,7 +498,7 @@ class CanonicalCellExecutorV02:
                 post_probe_result_references=post_result_refs,
                 truth_boundary_events=("POST_JUDGES_COMPLETE", "TRUTH_NOT_AVAILABLE_PREFLIGHT"),
                 ended_utc=datetime.now(timezone.utc).isoformat(), status="COMPLETED",
-                raw_probe_result_references=pre_result_refs + post_result_refs,
+                raw_probe_result_references=pre_raw + post_raw,
                 normalized_method_outcome_reference="normalized_method_outcome.json",
             )
         except Exception as error:

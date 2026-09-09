@@ -178,6 +178,9 @@ def test_terminal_has_complete_pre_method_post_references(tmp_path, fake_runtime
     assert len(result["post_raw_probe_references"]) == 6
     assert len(result["post_parsed_probe_references"]) == 6
     assert len(result["post_probe_result_references"]) == 6
+    assert result["raw_probe_result_references"] == (
+        result["pre_raw_probe_references"] + result["post_raw_probe_references"]
+    )
 
 
 def test_probe_runtime_failure_becomes_explicit_terminal(tmp_path, monkeypatch):
