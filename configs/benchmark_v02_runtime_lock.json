@@ -1,7 +1,7 @@
 {
   "schema_version": "benchmark-v0.2-runtime-lock-v2-pre-results-final",
   "created_utc": "2026-09-08T04:27:51Z",
-  "updated_utc": "2026-09-09T04:54:10Z",
+  "updated_utc": "2026-09-09T05:01:21Z",
   "freeze_location_role": "ORIGINAL_EXPERIMENT_MACHINE",
   "benchmark_version": "0.2",
   "repository": {
@@ -11,11 +11,14 @@
     "probe_execution_freeze_tag": "experiment-II-v02-probe-execution-freeze",
     "probe_execution_tag_object": "68280f1f9e60e6de50d9dce2c081a3c118b90687",
     "probe_execution_freeze_remotely_preserved": true,
-    "cell_executor_source_commit": "c021d3bad0f2c11d4696e296e2c8ed3848d03142",
-    "cell_executor_freeze_tag": "experiment-II-v02-cell-executor-freeze",
-    "cell_executor_tag_object": "5ae747eda7996bfb26a3b4a73abdf5234d1ba545",
-    "cell_executor_tag_target": "c021d3bad0f2c11d4696e296e2c8ed3848d03142",
+    "cell_executor_source_commit": "6088038ad831021ef9a64f05d887657bb7d6a150",
+    "cell_executor_freeze_tag": "experiment-II-v02-cell-executor-freeze-v2",
+    "cell_executor_tag_object": "47c0ede2f66e033f7c8ec067e47df6bc9a6e387a",
+    "cell_executor_tag_target": "6088038ad831021ef9a64f05d887657bb7d6a150",
     "cell_executor_freeze_remotely_preserved": true,
+    "superseded_preliminary_cell_executor_tag": "experiment-II-v02-cell-executor-freeze",
+    "superseded_preliminary_tag_target": "c021d3bad0f2c11d4696e296e2c8ed3848d03142",
+    "supersession_reason": "Final audit corrected only the combined raw-probe evidence index; the preliminary annotated tag was not moved.",
     "branch": "week9",
     "remote_divergence_at_start": {
       "ahead": 0,
@@ -94,7 +97,7 @@
     "cell_executor_amendment_sha256": "6b8adb35c644213e49b9e56e66b4fa256ffc9d42d7b626827e7761bfd34958e5",
     "cell_executor_protocol_sha256": "0d8d4a269668ed9f9c07a281e5abe31f5f0feac86829e7db92f62cfd9bb51738",
     "cell_executor_lock_sha256": "e13b2c46c9a0d786fc594731b07f9b061a28b2e13dd0675f1d889e0d7e6316dd",
-    "cell_executor_implementation_sha256": "dc26093c06ad80a163cad6751146f0793b1573004bc0fa26077cbe362c9373d6",
+    "cell_executor_implementation_sha256": "d8b19ab7924e807fa247d48632fe508d7ca314661c4abf40a5732224ebdc8f42",
     "primary_runner_step6c_sha256": "081fee0e93366fcaecf895bfe1c9579358a17518dc29ac848617c033dc7acea4",
     "step6c_preflight_runner_sha256": "2b0a1dfebc99f46b9ce68c7d50fdf6d417c561216ee63ac6079a19351a4e9892"
   },
