@@ -1,5 +1,33 @@
 # Benchmark v0.2 Decisions
 
+## Step 6C: Concrete canonical cell executor
+
+Two Step-7 starts stopped before cell 1 because the production runner required
+an externally supplied, outcome-determining callback. Although the surrounding
+ordering and persistence machinery was frozen, that callback was scientifically
+material and had no canonical implementation. `CanonicalCellExecutorV02` is now
+the sole production implementation, frozen before any research result. The
+production `run_primary_qwen_core` API creates it internally and exposes no
+method, probe, post-state, scoring, or cell-outcome callback. A private injected
+runner exists only behind an explicit test-only gate.
+
+The post-state builder treats physical state, not action labels, as evidence.
+Preserved and unchanged artifacts keep their visible content; removed and
+quarantined artifacts are inactive; regeneration and rollback require actual
+replacement content. A missing replacement fails state construction. The v1
+post-repair graph retains only originally visible edges with two active
+endpoints. It cannot restore a masked edge, add evaluator truth, or leave a
+dangling active edge.
+
+Pre and post probes use the same frozen executor and differ only in active
+state. Ordinary methods receive detached `MethodInputV02`; the B3 oracle input
+is isolated to B3 dispatch and is rejected by probe projection. Evaluator-only
+truth for actionability, CAD/depth, causal recovery, minimality, and hidden-edge
+metrics is first read after post-probe judging. Terminal failures are retained
+with an explicit stage/category and are never silently removed or converted to
+security failures. Attempt artifacts and terminal records are atomic and
+create-only.
+
 ## Canonical identifiers
 
 Runtime code uses the Step-2 IDs (`F1-S1`, `F1-U1`, `F1-C1`, and `F1-H1`

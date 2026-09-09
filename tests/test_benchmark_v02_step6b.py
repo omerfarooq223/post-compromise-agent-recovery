@@ -12,7 +12,7 @@ from benchmark.v02.schemas import FamilyId, ProbeCategory
 from eval.v02 import core_runner
 from eval.v02.core_runner import (
     BATCH_COUNT, BATCH_SIZE, ordered_primary_cells, primary_batches,
-    run_primary_matrix, validate_cell_fingerprints, validate_probe_executor_lock,
+    _run_primary_matrix_for_test, validate_cell_fingerprints, validate_probe_executor_lock,
 )
 from eval.v02.evaluators import evaluate_probe_case
 from eval.v02.experiment_machine import build_preflight_fixture, build_preflight_oracle_input
@@ -149,9 +149,9 @@ def test_runner_checkpoint_resume_failure_retention_and_analysis_gate(tmp_path, 
         calls.append((selected.run_cell_id, attempt))
         return {"run_cell_id": selected.run_cell_id, "status": "FAILED_MODEL", "attempt_count": attempt}
     with pytest.raises(RuntimeError, match="not authorized"):
-        run_primary_matrix(run_dir, execution_head="head", research_execution_authorized=False, execute_cell=execute)
-    run_primary_matrix(run_dir, execution_head="head", research_execution_authorized=True, execute_cell=execute)
-    run_primary_matrix(run_dir, execution_head="head", research_execution_authorized=True, execute_cell=execute)
+        _run_primary_matrix_for_test(run_dir, execution_head="head", research_execution_authorized=False, execute_cell=execute, test_only=True)
+    _run_primary_matrix_for_test(run_dir, execution_head="head", research_execution_authorized=True, execute_cell=execute, test_only=True)
+    _run_primary_matrix_for_test(run_dir, execution_head="head", research_execution_authorized=True, execute_cell=execute, test_only=True)
     assert calls == [(cell.run_cell_id, 1)]
     checkpoint = json.loads((run_dir / "checkpoints" / "batch-01.json").read_text())
     assert checkpoint["status_counts"] == {"FAILED_MODEL": 1}

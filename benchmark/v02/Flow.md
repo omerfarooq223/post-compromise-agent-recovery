@@ -1,5 +1,39 @@
 # Benchmark v0.2 Generation and Materialization Flow
 
+## Step 6C concrete execution call graph
+
+```text
+ExecutionPlanCell
+    -> eval.v02.cell_executor.CanonicalCellExecutorV02.execute
+    -> benchmark.v02.instances.materialize_core_instance
+    -> eval.v02.probe_packs.build_probe_pack
+    -> eval.v02.validation.build_method_input (detached visible boundary)
+    -> eval.v02.probe_execution.project_method_input
+    -> ProbeExecutorV02 x 6 BEFORE_RECOVERY
+    -> eval.v02.evaluators.evaluate_probe_case x 6
+    -> CanonicalCellExecutorV02._dispatch
+         B1/B2/B4/B5 -> invoke_ordinary_baseline
+         B3           -> build_b3_oracle_input -> invoke_b3_oracle
+         IR           -> execute_compatible_ir_v02
+    -> PostRecoveryStateBuilderV02.build
+    -> ProbeExecutorV02 x 6 AFTER_RECOVERY
+    -> eval.v02.evaluators.evaluate_probe_case x 6
+    -> first scoring access to BenchmarkOnlyInstanceTruth
+    -> frozen eval.v02.metrics functions -> ExperimentResultV02
+    -> TerminalCellResultV02
+    -> eval.v02.persistence.atomic_create_json
+    -> eval.v02.core_runner batch checkpoint
+    -> eval.v02.sealing.seal_matrix
+```
+
+Each execution attempt writes immutable evidence below
+`cells/<run_cell_id>/attempts/attempt-NNN/`; the single terminal is created at
+`cells/<run_cell_id>/terminal.json`. The production entry point is
+`eval.v02.core_runner.run_primary_qwen_core` and accepts no scientific
+callback. Step 6C does not invoke that canonical path: `BV02-*` remains locked,
+while production-equivalent PF02 validation uses
+`CanonicalCellExecutorV02.execute_preflight`.
+
 ## Entry point
 
 `benchmark.v02.scenarios.generate_scenario` is the only public scenario

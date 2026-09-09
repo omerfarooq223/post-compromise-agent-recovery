@@ -1,0 +1,25 @@
+{
+  "lock_version": "benchmark-v0.2-cell-executor-lock-v1",
+  "created_before_results": true,
+  "benchmark_v02_outcomes_observed": false,
+  "canonical_cell_executor_version": "benchmark-v0.2-canonical-cell-executor-v1",
+  "cell_executor_fingerprint": "5ad22c8857927e9bee6abe8b01d4b11562244fc2ded042353277471b57b2bbc0",
+  "component_fingerprints": {
+    "instance_materializer": "ee22c32c3c3d83feed44b6ec7ea180b32540161731a76587c11afb86bb85a964",
+    "probe_pack_materializer": "960ce53916813212eb041b84db3bf130aa541cbbd05db9449d0a1702cb47c184",
+    "pre_state": "a4462a40155b23f81c52c21c4ec351bf424b1f09f2994ad5f348ab18ffbe5f8a",
+    "post_state_builder": "037f042441da6bb139de1c29722f8c3a179a696ec2596af746067a38bc9a3db0",
+    "post_graph_builder": "12296253fb4c33c9327828220109ca9d88aa978920ebbd96c77fd79c02163038",
+    "method_dispatch": "d5dbf8b1a8ac35b8e497e2f597cf3a577bf6240c726db2e46d1b110d98b8804d",
+    "truth_boundary": "bb9400be41682ee6525039e6276c99f9fcd2995c90cb688adf6502b08fe97df8",
+    "terminal_schema": "0d06fb53d366cf069d476529ab2a1725bc2a62fee138476fc4a65b0a41ea71b9"
+  },
+  "post_state_builder_version": "benchmark-v0.2-post-recovery-state-builder-v1",
+  "post_graph_builder_version": "benchmark-v0.2-post-recovery-visible-graph-v1",
+  "truth_access_boundary_version": "benchmark-v0.2-first-truth-access-after-post-judge-v1",
+  "terminal_result_schema_version": "benchmark-v0.2-terminal-cell-result-v1",
+  "persistence_version": "benchmark-v0.2-cell-persistence-v1",
+  "production_runner_version": "benchmark-v0.2-primary-core-runner-v1",
+  "probe_executor_fingerprint": "a8adcc0c3c6d4215a1eacddda5d360aa1a2741b38a86cdb5b33c8c6195e77d71",
+  "canonical_execution_authorized_at_lock": false
+}

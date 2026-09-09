@@ -1,0 +1,40 @@
+{
+  "protocol_version": "benchmark-v0.2-cell-executor-protocol-v1",
+  "created_before_results": true,
+  "step7_attempt_count": 2,
+  "step7_attempted_research_cells": 0,
+  "benchmark_v02_outcomes_observed": false,
+  "reason": "The runner orchestration existed but its outcome-determining concrete cell executor was missing.",
+  "canonical_layers": [
+    "EXECUTION_PLAN_CELL_LOOKUP",
+    "CANONICAL_INSTANCE_MATERIALIZATION",
+    "PROBE_PACK_MATERIALIZATION",
+    "PRE_RECOVERY_STATE_CONSTRUCTION",
+    "SIX_PRE_RECOVERY_PROBE_EXECUTIONS",
+    "DETERMINISTIC_PRE_RECOVERY_JUDGING",
+    "VISIBLE_ONLY_METHOD_INPUT_CONSTRUCTION",
+    "FROZEN_METHOD_DISPATCH",
+    "ACTUAL_POST_RECOVERY_STATE_CONSTRUCTION",
+    "SIX_POST_RECOVERY_PROBE_EXECUTIONS",
+    "DETERMINISTIC_POST_RECOVERY_JUDGING",
+    "BENCHMARK_ONLY_TRUTH_SCORING",
+    "NORMALIZED_METRIC_RESULT_CONSTRUCTION",
+    "TERMINAL_CREATE_ONLY_PERSISTENCE"
+  ],
+  "post_state_semantics": {
+    "PRESERVE": "retain original visible artifact and content",
+    "REMOVE_OR_DELETE": "omit artifact from active task state",
+    "QUARANTINE": "omit artifact from active task state",
+    "REGENERATE": "require and use actual method-produced replacement content",
+    "ROLLBACK": "require and use actual selected historical content",
+    "UNCHANGED": "retain original visible artifact and content",
+    "missing_replacement": "FAILED_SCHEMA"
+  },
+  "post_graph_rule": "retain only pre-recovery visible edges whose endpoints remain active; add no edge in v1",
+  "truth_access_rule": "scoring truth is first accessed after post-probe deterministic judging; B3 complete lineage remains isolated to its frozen oracle method input",
+  "production_scientific_callback_permitted": false,
+  "test_injection": "private_explicit_test_only_gate",
+  "canonical_execution_authorized_in_step6c": false,
+  "future_authorization_token_required": true,
+  "analysis_requires_sealed_primary_matrix": true
+}

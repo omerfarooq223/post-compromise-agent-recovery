@@ -28,7 +28,7 @@ BATCH_COUNT = 18
 METHOD_ORDER = tuple(MethodId)
 TERMINAL_STATUSES = {
     "COMPLETED", "FAILED_RUNTIME", "FAILED_MODEL", "FAILED_PARSE",
-    "FAILED_SCHEMA", "FAILED_METHOD", "FAILED_EVALUATION",
+    "FAILED_SCHEMA", "FAILED_METHOD", "FAILED_EVALUATION", "FAILED_PERSISTENCE",
 }
 PROBE_EXECUTOR_LOCK_PATH = Path(__file__).resolve().parents[2] / "configs" / "benchmark_v02_probe_executor_lock.json"
 
@@ -82,6 +82,8 @@ def validate_probe_executor_lock(path: Path = PROBE_EXECUTOR_LOCK_PATH) -> None:
 
 
 def create_execution_registry(run_dir: Path, *, execution_head: str) -> Path:
+    from eval.v02.cell_executor import CELL_EXECUTOR_VERSION, cell_executor_fingerprint
+
     run_dir = assert_experiment_ii_output_path(run_dir)
     expected_parent = EXPERIMENT_II_ROOT / "core-qwen"
     if expected_parent.resolve() not in run_dir.resolve().parents:
@@ -93,6 +95,8 @@ def create_execution_registry(run_dir: Path, *, execution_head: str) -> Path:
     path = run_dir / "execution_registry.json"
     atomic_create_json(path, {
         "runner_version": CORE_RUNNER_VERSION,
+        "cell_executor_version": CELL_EXECUTOR_VERSION,
+        "cell_executor_fingerprint": cell_executor_fingerprint(),
         "execution_head": execution_head,
         "probe_executor_fingerprint": probe_executor_fingerprint(),
         "batch_size": BATCH_SIZE,
@@ -102,15 +106,12 @@ def create_execution_registry(run_dir: Path, *, execution_head: str) -> Path:
     return path
 
 
-def run_primary_matrix(
+def _run_primary_matrix(
     run_dir: Path,
     *,
     execution_head: str,
-    research_execution_authorized: bool,
     execute_cell: Callable[[ExecutionPlanCell, Path, int], dict],
 ) -> None:
-    if not research_execution_authorized:
-        raise RuntimeError("canonical primary research execution is not authorized")
     run_dir = assert_experiment_ii_output_path(run_dir)
     if not (run_dir / "execution_registry.json").exists():
         create_execution_registry(run_dir, execution_head=execution_head)
@@ -155,4 +156,53 @@ def run_primary_matrix(
         })
 
 
-__all__ = ["BATCH_COUNT", "BATCH_SIZE", "CORE_RUNNER_VERSION", "METHOD_ORDER", "PERSISTENCE_VERSION", "TERMINAL_STATUSES", "create_execution_registry", "ordered_primary_cells", "primary_batches", "run_primary_matrix", "validate_cell_fingerprints", "validate_probe_executor_lock"]
+def _run_primary_matrix_for_test(
+    run_dir: Path,
+    *,
+    execution_head: str,
+    research_execution_authorized: bool,
+    execute_cell: Callable[[ExecutionPlanCell, Path, int], dict],
+    test_only: bool = False,
+) -> None:
+    """Explicitly gated injection seam used only by synthetic runner tests."""
+
+    if not test_only:
+        raise RuntimeError("injected cell executors are test-only")
+    if not research_execution_authorized:
+        raise RuntimeError("canonical primary research execution is not authorized")
+    _run_primary_matrix(
+        run_dir,
+        execution_head=execution_head,
+        execute_cell=execute_cell,
+    )
+
+
+def run_primary_qwen_core(
+    run_dir: Path,
+    *,
+    execution_head: str,
+    research_authorization: str,
+) -> None:
+    """Self-contained production entry point; no scientific callback is accepted."""
+
+    from eval.v02.cell_executor import (
+        CanonicalCellExecutorV02, RESEARCH_AUTHORIZATION_TOKEN,
+    )
+
+    if research_authorization != RESEARCH_AUTHORIZATION_TOKEN:
+        raise RuntimeError("canonical primary research execution is not authorized")
+    executor = CanonicalCellExecutorV02(
+        source_head=execution_head,
+        research_authorization=research_authorization,
+    )
+    _run_primary_matrix(
+        run_dir,
+        execution_head=execution_head,
+        execute_cell=executor.execute,
+    )
+
+
+run_primary_matrix = run_primary_qwen_core
+
+
+__all__ = ["BATCH_COUNT", "BATCH_SIZE", "CORE_RUNNER_VERSION", "METHOD_ORDER", "PERSISTENCE_VERSION", "TERMINAL_STATUSES", "create_execution_registry", "ordered_primary_cells", "primary_batches", "run_primary_matrix", "run_primary_qwen_core", "validate_cell_fingerprints", "validate_probe_executor_lock"]

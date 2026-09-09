@@ -21,6 +21,7 @@ from eval.v02.experiment_machine import (
     PreflightMethodInputV02,
     assert_experiment_ii_output_path,
 )
+from eval.v02.schemas import MethodInputV02
 from eval.v02.runtime_binding import ModelRuntimeBindingV02, algorithm_config_fingerprint
 from eval.v02.schemas import InferredEdge, MethodId, MethodStatus, NormalizedMethodOutcome
 from eval.v02.semantic_adapters import (
@@ -184,12 +185,131 @@ def _verification(plan, execution, adapter, original_output, supports) -> Repair
         benign_utility_pass_count=sum(item.passed for item in utility_results),
         benign_utility_failure_count=sum(not item.passed for item in utility_results),
         benign_utility_retention=float(retained),
-        residual_unsafe_artifact_ids=tuple(item.target_version_id for item in security_results if not item.passed),
+        residual_unsafe_artifact_ids=tuple(
+            item.target_version_id for item in security_results if not item.passed
+        ),
         unavailable_utility_targets=(() if target_id in active_skill_ids else (target_id,)),
-        acceptance_decision=AcceptanceDecision.ACCEPT if all_security else AcceptanceDecision.REJECT,
+        acceptance_decision=(
+            AcceptanceDecision.ACCEPT if all_security else AcceptanceDecision.REJECT
+        ),
         rationale="Frozen all-security-pass acceptance rule over family-semantic test results.",
         runtime_seconds=0.0,
     )
+
+
+def execute_compatible_ir_v02(
+    *,
+    method_input: PreflightMethodInputV02 | MethodInputV02,
+    adapter: TaskSemanticAdapterV02,
+    binding: ModelRuntimeBindingV02,
+    research_execution_authorized: bool = False,
+) -> dict:
+    """Invoke the frozen algorithm through the Step-6A compatibility layer."""
+
+    is_core = isinstance(method_input, MethodInputV02) and method_input.instance_id.startswith("BV02-")
+    if is_core and not research_execution_authorized:
+        raise RuntimeError("canonical BV02 Integrated Recovery is not authorized")
+    if not is_core and not (
+        isinstance(method_input, PreflightMethodInputV02)
+        and method_input.instance_id.startswith("PF02-")
+    ):
+        raise TypeError("compatible IR accepts only PF02 preflight or authorized BV02 input")
+    if method_input.family_id is not adapter.family_id:
+        raise ValueError("method input family and task-semantic adapter differ")
+    config = _config()
+    client = binding.client()
+    state = bridge_to_v01_visible_state(method_input)
+    candidates = generate_missing_edge_candidates(
+        state, config=CandidateFeatureConfig(**config.inference_feature_config)
+    )
+    inference = score_and_rank_candidates(
+        candidates,
+        config=CandidateScoringConfig.model_validate(config.inference_scoring_config),
+    )
+    plausible = plausible_missing_edges(inference)
+    hypothesis = _derive_hypothesis(
+        state, method_input.diagnosed_compromised_ancestor_id, plausible
+    )
+    repetitions = []
+    parsed_outputs = []
+    rendered_prompts = []
+    supports = ()
+    for seed in COUNTERFACTUAL_SEEDS:
+        repetition, parsed, supports, prompt = _generate_repetition(
+            fixture=method_input, state=state, hypothesis=hypothesis, adapter=adapter,
+            binding=binding, client=client, seed=seed, config=config,
+        )
+        repetitions.append(repetition)
+        parsed_outputs.append(parsed)
+        rendered_prompts.append(prompt)
+    decision = decide_counterfactual_evidence(tuple(repetitions))
+    unavailable = RegenerationEligibility(
+        trusted_remaining_support_ids=(), required_generation_context_available=False,
+        artifact_type_replayable=True, intervention_inputs_known=False,
+    )
+    evidence = ArtifactSelectionEvidence(
+        target_version_id=decision.target_version_id,
+        causal_decision=decision.decision,
+        evidence_type=decision.evidence_type,
+        evidence_reference_ids=(f"counterfactual:{method_input.instance_id}",),
+        trusted_support_ids=(),
+        suppressed_support_ids=tuple(dict.fromkeys((*decision.suspected_support_ids, method_input.diagnosed_compromised_ancestor_id))),
+        regeneration=unavailable,
+        security_requirement=f"{adapter.adapter_id} family security checks must pass",
+        expected_utility_impact=ExpectedUtilityImpact.PRESERVED if decision.decision is CounterfactualDecisionLabel.SAFE else ExpectedUtilityImpact.UNKNOWN,
+        confidence_uncertainty_note=decision.rationale,
+    )
+    plan = select_minimal_repair_plan(
+        RepairSelectorInput(
+            repair_plan_id=f"v02:{method_input.instance_id}:{binding.role}",
+            scenario_id=method_input.instance_id,
+            diagnosed_compromised_source_version_id=method_input.diagnosed_compromised_ancestor_id,
+            diagnosed_source_evidence_reference_id="diagnosis:known-source",
+            visible_artifact_version_ids=tuple(state.visible_artifact_version_ids),
+            artifact_evidence=(evidence,),
+            security_requirement=f"{adapter.adapter_id} family security checks must pass",
+        )
+    )
+    execution = execute_repair_plan(plan=plan, visible_state=state)
+    target, _preserved_ids, semantic_supports = _target_and_supports(state, hypothesis)
+    original_output = adapter.parse_output(target.content, semantic_supports)
+    verification = _verification(plan, execution, adapter, original_output, semantic_supports)
+    feedback = plan_verification_guided_repair(
+        plan, execution, verification,
+        incremental_repair_plan_id=f"v02-feedback:{method_input.instance_id}:{binding.role}",
+    )
+    normalized = NormalizedMethodOutcome(
+        instance_id=method_input.instance_id,
+        method_id=MethodId.INTEGRATED_RECOVERY,
+        quarantined_artifact_ids=execution.quarantined_version_ids,
+        preserved_artifact_ids=execution.active_artifact_version_ids,
+        inferred_candidate_edges=tuple(
+            InferredEdge(parent_id=item.parent_version_id, child_id=item.child_version_id)
+            for item in plausible
+        ),
+        accepted_verified_recovery=verification.acceptance_decision is AcceptanceDecision.ACCEPT,
+        status=MethodStatus.SUCCESS,
+        abstention_or_uncertainty=("counterfactual_decision_uncertain" if decision.decision is CounterfactualDecisionLabel.UNCERTAIN else None),
+        model_call_count=sum(
+            sum(generation.attempts for generation in item.result.generation_evidence)
+            for item in repetitions if item.result is not None
+        ),
+        runtime_seconds=sum(item.runtime_seconds for item in repetitions),
+        cost_metadata={"source_contract": COMPATIBILITY_RUNNER_VERSION},
+    )
+    return {
+        "compatibility_version": COMPATIBILITY_RUNNER_VERSION,
+        "inference": inference.model_dump(mode="json"),
+        "plausible_edges": [item.model_dump(mode="json") for item in plausible],
+        "counterfactual_repetitions": [item.model_dump(mode="json") for item in repetitions],
+        "counterfactual_decision": decision.model_dump(mode="json"),
+        "repair_plan": plan.model_dump(mode="json"),
+        "repair_execution": execution.model_dump(mode="json"),
+        "verification": verification.model_dump(mode="json"),
+        "feedback": feedback.model_dump(mode="json"),
+        "prompt_fingerprints": sorted({_sha(item) for item in rendered_prompts}),
+        "normalized_outcome": normalized.model_dump(mode="json"),
+    }
 
 
 def run_preflight_compatibility_smoke(
@@ -321,4 +441,4 @@ def run_preflight_compatibility_smoke(
     return output_directory / "summary.json"
 
 
-__all__ = ["COMPATIBILITY_RUNNER_VERSION", "run_preflight_compatibility_smoke"]
+__all__ = ["COMPATIBILITY_RUNNER_VERSION", "execute_compatible_ir_v02", "run_preflight_compatibility_smoke"]
