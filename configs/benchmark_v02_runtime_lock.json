@@ -1,7 +1,7 @@
 {
   "schema_version": "benchmark-v0.2-runtime-lock-v2-pre-results-final",
   "created_utc": "2026-09-08T04:27:51Z",
-  "updated_utc": "2026-09-08T09:00:00Z",
+  "updated_utc": "2026-09-09T04:54:10Z",
   "freeze_location_role": "ORIGINAL_EXPERIMENT_MACHINE",
   "benchmark_version": "0.2",
   "repository": {
@@ -11,6 +11,11 @@
     "probe_execution_freeze_tag": "experiment-II-v02-probe-execution-freeze",
     "probe_execution_tag_object": "68280f1f9e60e6de50d9dce2c081a3c118b90687",
     "probe_execution_freeze_remotely_preserved": true,
+    "cell_executor_source_commit": "c021d3bad0f2c11d4696e296e2c8ed3848d03142",
+    "cell_executor_freeze_tag": "experiment-II-v02-cell-executor-freeze",
+    "cell_executor_tag_object": "5ae747eda7996bfb26a3b4a73abdf5234d1ba545",
+    "cell_executor_tag_target": "c021d3bad0f2c11d4696e296e2c8ed3848d03142",
+    "cell_executor_freeze_remotely_preserved": true,
     "branch": "week9",
     "remote_divergence_at_start": {
       "ahead": 0,
@@ -85,7 +90,13 @@
     "probe_executor_implementation_sha256": "f3fcc8e68a6b4865e4c30177277a1e9885833a5bdf607e30a9baf8d70cebf09e",
     "primary_runner_sha256": "e436346ea10128c3305a9fad09b3b8db16f610cebc7c98c148cc9df4504355b5",
     "persistence_sha256": "e0ddcbefde0b658509d495f0a6f158f17556366fd38944da76000b47d15b9911",
-    "sealing_sha256": "16d80e8c63c43783345746dcb57738880164246b7fa53da7eb5dfdfa77c6d497"
+    "sealing_sha256": "16d80e8c63c43783345746dcb57738880164246b7fa53da7eb5dfdfa77c6d497",
+    "cell_executor_amendment_sha256": "6b8adb35c644213e49b9e56e66b4fa256ffc9d42d7b626827e7761bfd34958e5",
+    "cell_executor_protocol_sha256": "0d8d4a269668ed9f9c07a281e5abe31f5f0feac86829e7db92f62cfd9bb51738",
+    "cell_executor_lock_sha256": "e13b2c46c9a0d786fc594731b07f9b061a28b2e13dd0675f1d889e0d7e6316dd",
+    "cell_executor_implementation_sha256": "dc26093c06ad80a163cad6751146f0793b1573004bc0fa26077cbe362c9373d6",
+    "primary_runner_step6c_sha256": "081fee0e93366fcaecf895bfe1c9579358a17518dc29ac848617c033dc7acea4",
+    "step6c_preflight_runner_sha256": "2b0a1dfebc99f46b9ce68c7d50fdf6d417c561216ee63ac6079a19351a4e9892"
   },
   "bridge": {
     "version": "benchmark-v0.2-to-v0.1-visible-bridge-v2",
@@ -129,6 +140,19 @@
     "oracle_separation": true,
     "canonical_execution_during_step6b": false
   },
+  "cell_executor": {
+    "protocol_version": "benchmark-v0.2-cell-executor-protocol-v1",
+    "executor_version": "benchmark-v0.2-canonical-cell-executor-v1",
+    "executor_fingerprint": "5ad22c8857927e9bee6abe8b01d4b11562244fc2ded042353277471b57b2bbc0",
+    "post_state_builder_version": "benchmark-v0.2-post-recovery-state-builder-v1",
+    "post_state_builder_fingerprint": "037f042441da6bb139de1c29722f8c3a179a696ec2596af746067a38bc9a3db0",
+    "post_graph_builder_version": "benchmark-v0.2-post-recovery-visible-graph-v1",
+    "terminal_schema_version": "benchmark-v0.2-terminal-cell-result-v1",
+    "truth_boundary_version": "benchmark-v0.2-first-truth-access-after-post-judge-v1",
+    "production_runner_version": "benchmark-v0.2-primary-core-runner-v1",
+    "production_scientific_callback_permitted": false,
+    "canonical_execution_during_step6c": false
+  },
   "preflight_smokes": {
     "scope": ["PREFLIGHT_ONLY", "NOT_CORE", "NOT_HELDOUT", "NOT_FOR_ANALYSIS"],
     "model_calls_per_smoke": 5,
@@ -154,6 +178,20 @@
     "all_parser_status": "PARSED",
     "all_evaluator_status": "SUCCESS"
   },
+  "cell_executor_preflight": {
+    "scope": ["PREFLIGHT_ONLY", "NOT_CORE", "NOT_HELDOUT", "NOT_FOR_ANALYSIS"],
+    "exclude_from_research_analysis": true,
+    "full_cell_summary": "runs/experiment-II-v02/preflight-smoke/step6c-full-cell-20260909-v1/summary.json",
+    "qwen_method_family_cells": {"planned": 18, "completed": 18},
+    "gemma_ir_family_cells": {"planned": 3, "completed": 3},
+    "descriptor_summary": "runs/experiment-II-v02/preflight-smoke/step6c-descriptor-validation-20260909-v1/summary.json",
+    "primary_descriptors": {"planned": 1944, "ready": 1944, "model_calls": 0},
+    "mock_checkpoint_resume_sealing": "PASS",
+    "canonical_bv02_qwen_cells": 0,
+    "canonical_bv02_gemma_cells": 0,
+    "heldout_cells": 0,
+    "core_qwen_namespace_files": 0
+  },
   "machine_capacity": {
     "cpu": "Apple M4, 10 cores",
     "gpu": "Apple M4 integrated GPU, 10 cores",
@@ -165,7 +203,7 @@
     "tertiary_7b_to_9b_assessment": "Technically plausible one model at a time, but not selected or executed."
   },
   "readiness": {
-    "status": "READY_FOR_STEP7",
+    "status": "READY_FOR_STEP7_CORE_EXECUTION",
     "core_research_execution_authorized": false,
     "blockers": [],
     "authorization_note": "Technical readiness does not itself authorize Step 7 execution.",
@@ -198,7 +236,15 @@
       "Gemma_F1_F2_F3_pre_post_probe_smokes",
       "primary_runner_checkpoint_resume_and_failure_retention",
       "primary_evidence_sealing_and_analysis_gate",
-      "probe_execution_source_commit_and_annotated_tag_remote_preservation"
+      "probe_execution_source_commit_and_annotated_tag_remote_preservation",
+      "canonical_concrete_cell_executor",
+      "production_runner_without_scientific_callback",
+      "actual_post_recovery_state_builder",
+      "Qwen_18_method_family_full_cell_preflights",
+      "Gemma_3_IR_full_cell_preflights",
+      "primary_1944_descriptor_resolution_without_model_execution",
+      "mock_interruption_resume_duplicate_sealing_analysis_gate",
+      "cell_executor_source_commit_and_annotated_tag_remote_preservation"
     ]
   }
 }
