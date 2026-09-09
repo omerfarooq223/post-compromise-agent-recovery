@@ -1,7 +1,7 @@
 {
   "schema_version": "benchmark-v0.2-runtime-lock-v2-pre-results-final",
   "created_utc": "2026-09-08T04:27:51Z",
-  "updated_utc": "2026-09-09T17:45:19Z",
+  "updated_utc": "2026-09-09T17:49:38Z",
   "freeze_location_role": "ORIGINAL_EXPERIMENT_MACHINE",
   "benchmark_version": "0.2",
   "repository": {
@@ -20,8 +20,9 @@
     "artifact_version_identity_freeze_tag": "experiment-II-v02-artifact-version-identity-freeze",
     "artifact_version_identity_tag_object": "d14f8b59255c71996a911a5d2b3b15860930e566",
     "artifact_version_identity_tag_target": "57ac7503569c86e5d0cd614c686625e1ceb292b8",
-    "artifact_version_identity_freeze_remotely_preserved": false,
-    "artifact_version_identity_remote_push_status": "BLOCKED_PENDING_EXPLICIT_EXTERNAL_DESTINATION_APPROVAL",
+    "artifact_version_identity_freeze_remotely_preserved": true,
+    "artifact_version_identity_remote_push_status": "VERIFIED_NORMAL_NON_FORCE_PUSH",
+    "artifact_version_identity_remote_verified_utc": "2026-09-09T17:49:38Z",
     "superseded_preliminary_cell_executor_tag": "experiment-II-v02-cell-executor-freeze",
     "superseded_preliminary_tag_target": "c021d3bad0f2c11d4696e296e2c8ed3848d03142",
     "supersession_reason": "Final audit corrected only the combined raw-probe evidence index; the preliminary annotated tag was not moved.",
@@ -276,11 +277,9 @@
     "tertiary_7b_to_9b_assessment": "Technically plausible one model at a time, but not selected or executed."
   },
   "readiness": {
-    "status": "BLOCKED_STEP6E_REMOTE_PRESERVATION",
+    "status": "READY_FOR_STEP7_RESTART_V3",
     "core_research_execution_authorized": false,
-    "blockers": [
-      "Push week9 and experiment-II-v02-artifact-version-identity-freeze to the configured GitHub origin after explicit external-publication approval."
-    ],
+    "blockers": [],
     "authorization_note": "Technical readiness does not itself authorize Step 7 execution.",
     "publication_strengthening_requirements": [
       "EXT1 MemoRepair remains BLOCKED_NO_REPRODUCIBLE_IMPLEMENTATION and outside the 2,268-cell core."
