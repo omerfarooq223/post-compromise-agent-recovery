@@ -152,3 +152,11 @@ canonical for this amendment.
 A future Step-8 run requires a clean remotely preserved freeze, must create a
 fresh `robustness-gemma` run identifier, and must begin from cell 1. Step 8A
 created no BV02 Qwen, Gemma, held-out, EXT1, or Experiment-III evidence.
+
+The source freeze is commit
+`f26acb2bb6444aa9928959c81e0c9d12cd6c7eab`, annotated tag
+`experiment-II-v02-secondary-gemma-runner-freeze`, tag object
+`1ff20168cd5c1ee9ec6c86c7eec547b3aba7bd1e`, and tag target equal to the source
+freeze. Both branch and tag were verified after normal non-force pushes. The
+metadata follow-up remains distinct, and the future execution registry must
+record the actual Step-8 HEAD.

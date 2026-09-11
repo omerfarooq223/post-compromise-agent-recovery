@@ -1,6 +1,6 @@
 {
   "lock_version": "benchmark-v0.2-secondary-execution-lock-v1",
-  "status": "BLOCKED_STEP8_SECONDARY_RUNNER_PENDING_FREEZE",
+  "status": "READY_FOR_STEP8_GEMMA_IR",
   "amendment_timing": "POST_PRIMARY_RESULTS_PRE_SECONDARY_RESULTS",
   "primary_results_observed": true,
   "gemma_bv02_cells_before_amendment": 0,
@@ -69,11 +69,12 @@
   "pf02_status": "PASS",
   "secondary_execution_fingerprint": "df1e0687aef1ca201df19e8cbccee83f7861dcdbabca098ef09309ab316d0ad6",
   "git_freeze": {
-    "source_commit": "PENDING",
+    "source_commit": "f26acb2bb6444aa9928959c81e0c9d12cd6c7eab",
     "annotated_tag": "experiment-II-v02-secondary-gemma-runner-freeze",
-    "tag_object": "PENDING",
-    "tag_target": "PENDING",
-    "remote_preservation": "PENDING",
-    "final_execution_head": "PENDING_METADATA_FOLLOW_UP"
+    "tag_object": "1ff20168cd5c1ee9ec6c86c7eec547b3aba7bd1e",
+    "tag_target": "f26acb2bb6444aa9928959c81e0c9d12cd6c7eab",
+    "remote_preservation": "VERIFIED_NORMAL_NON_FORCE_PUSH",
+    "metadata_follow_up_commit_required": true,
+    "execution_manifest_must_record_actual_head": true
   }
 }
