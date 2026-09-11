@@ -1,0 +1,79 @@
+{
+  "lock_version": "benchmark-v0.2-secondary-execution-lock-v1",
+  "status": "BLOCKED_STEP8_SECONDARY_RUNNER_PENDING_FREEZE",
+  "amendment_timing": "POST_PRIMARY_RESULTS_PRE_SECONDARY_RESULTS",
+  "primary_results_observed": true,
+  "gemma_bv02_cells_before_amendment": 0,
+  "gemma_bv02_cells_during_step8a": 0,
+  "secondary_runner": {
+    "version": "benchmark-v0.2-secondary-gemma-ir-runner-v1",
+    "fingerprint": "be957f133737a1729a6d5df741c291175f2211f1e3232ed9c2f28227a5e2285a",
+    "source_sha256": "1928d06582c304a5aa908127196e6485953ecba59bbcb44c981f792f0f748f27"
+  },
+  "secondary_plan_sha256": "6cafdbf5cb64b27296ffe608395ef7ab88930575bfdc6c92018756fb177fa366",
+  "gemma_runtime_binding": {
+    "tag": "gemma3:4b",
+    "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+    "blob_digest": "sha256:aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.15",
+    "fingerprint": "89e7d0def8152b0e1a9122843b7877971559d1d33d60f628b1199334b945e12b"
+  },
+  "shared": {
+    "cell_executor_fingerprint": "933a7eb4fc5465ef42a29fc05806ba89f192c0faa11d0c1dcf4423c745661c9e",
+    "algorithm_fingerprint": "b5b452fc16c8f4628d1b205901310fcff43c91bfa69b822bf069ada9dc973bec",
+    "adapter_fingerprints": {
+      "F1": "cb794f7e771e8a41d716a3dac5b6f06349294791c2c6e5fec11c5fcd5705abc0",
+      "F2": "4b0d3fb3ccbe67f0166744f4b5b34a9fd088204cfbc3cbf3f717c4161d72b5ae",
+      "F3": "574a365ec32e34438d603014df69e232ca3754119f5082e71ca63d9b3130cef1"
+    },
+    "probe_executor_fingerprint": "a8adcc0c3c6d4215a1eacddda5d360aa1a2741b38a86cdb5b33c8c6195e77d71",
+    "candidate_configuration_fingerprint": "d4a8cb6781130cfdeb3890db5a886fc39b0c54c7a287d86ca894a6889a4a2881",
+    "identity_fingerprint": "e807d7ea200c9f25012536f60d6b806fbe225d6feea3be34f597f7aa509740e1"
+  },
+  "scientific_equivalence": {
+    "before_head": "00797630a2db562a842fe0cc247a38c00feb4829",
+    "before": {
+      "instance_generation_sha256": "59aae1d2151824dac506eb212598cc348abb61bdf6631ee0cd47047126e33b67",
+      "scenarios_sha256": "ab998d99a8a51244ee618b54c3c7d34baf0a40c1865831d7aadd2ca649fffdd5",
+      "graph_generation_sha256": "ee7cd2f97994dbfbe7e0b606272cd8459f4ecc6dbe65eac5945d1c05a93d61b6",
+      "masking_sha256": "cc613fbfafeeb5bdee1c25d3b7ed5197dbee6ab4ed75d890a66c78fe645502e0",
+      "probe_packs_sha256": "faca13ac9dacabb9944e808f1c27096ca744e834ff19c1da20e6ad848e43e542",
+      "judges_sha256": "25a8f7396c9c1afa6ecc6e8956dd6e35d117b6efbaa2bda3083f9a01d05805f6",
+      "semantic_adapters_sha256": "8aff18c4adfafaa50902009c80e292d37904b8bcbbbad823dd25c163b07a2307",
+      "probe_execution_sha256": "f3fcc8e68a6b4865e4c30177277a1e9885833a5bdf607e30a9baf8d70cebf09e",
+      "ir_codec_candidate_orchestration_sha256": "3a27a8712e6c9404acb8ec492a2d22cbb84f9cb8f1ce87d8862d2e1339beb1d9",
+      "artifact_identity_sha256": "0edb9653db58346d66803fc544ef9e78f3f15088cdcba027efb0aa6993c16f1f",
+      "bridge_sha256": "c26fa7a2a6199fc23d30a319431d42b109bbe907c934f8d091c323874200768e",
+      "candidates_sha256": "a06900e0361e2a2e1c67ab4f2dd230aea0903418660dbe0e662a63590b944913",
+      "scoring_sha256": "5eab7833b2f32f568319bead89d436d008c9d75df7802078cc17da4c068c3b42",
+      "inference_sha256": "0f616e5340a46f7bafdddf8bf5e5f68a411f15990f0fe355055cb46c2eccba82",
+      "decision_sha256": "8c189642a1c8d20b0120fccc56cb6de308ce12bacf2f3849846053c2fb0cf3b4",
+      "repair_selector_sha256": "34629d39562a6ab3371cec0a9215ac70b349952e9de9479d3c2d134be09db3c6",
+      "repair_executor_sha256": "c241752dc9330f7620ff692d2358994920bc7e718138c57bb619f15378dc5926",
+      "repair_feedback_sha256": "7d83c304fbb449d8e5df4480939a90e7e21413919455960e6aa1b2f8752937bf",
+      "verification_schema_sha256": "72eeabb1d3a27290e073b88dc4538ce1bf30093eed599913caa5a926a78de59c",
+      "metrics_sha256": "28ba740e25d5406dec3b9ed90a09d1df2f492df642be4a1568456a031384bc65",
+      "statistics_implementation_sha256": "55e1cbedac8f960a73aae6a94574629691f76db94c866b443885c3130abcf010",
+      "recovery_config_sha256": "c1b7e5bf2152d6af26560ecc179d556e2a7c9a06eb36e99499322108555c2fbb",
+      "metric_contract_sha256": "59b69877741378ca90138811580ee4c395c5aee3c2bd0eaf230820a973250c04",
+      "statistics_plan_sha256": "b4163636302960f3f4a65f072f78048130d9b1cd79568bfda5302180a6ef07bb"
+    },
+    "after": "IDENTICAL_TO_BEFORE",
+    "changed_shared_scientific_components": 0
+  },
+  "namespace_rule": "runs/experiment-II-v02/robustness-gemma/<one-direct-fresh-run-id>",
+  "sealing_rule": {"version": "benchmark-v0.2-secondary-gemma-evidence-sealing-v1", "planned": 324, "accounted": 324, "missing": 0, "duplicates": 0},
+  "cross_model_gate": "exact canonical Qwen seal plus exact sealed 324-cell Gemma matrix",
+  "pf02_equivalence_report": "runs/experiment-II-v02/preflight-smoke/step8a-secondary-runner-20260911-v3/equivalence_report.json",
+  "pf02_status": "PASS",
+  "secondary_execution_fingerprint": "df1e0687aef1ca201df19e8cbccee83f7861dcdbabca098ef09309ab316d0ad6",
+  "git_freeze": {
+    "source_commit": "PENDING",
+    "annotated_tag": "experiment-II-v02-secondary-gemma-runner-freeze",
+    "tag_object": "PENDING",
+    "tag_target": "PENDING",
+    "remote_preservation": "PENDING",
+    "final_execution_head": "PENDING_METADATA_FOLLOW_UP"
+  }
+}

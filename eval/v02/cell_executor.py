@@ -18,7 +18,10 @@ from eval.v02.artifact_identity import artifact_version_identity_fingerprint
 from eval.v02.bridge import BRIDGE_VERSION
 from eval.v02.compatibility import execute_compatible_ir_v02
 from eval.v02.evaluators import evaluate_probe_case
-from eval.v02.execution_plan import build_primary_execution_plan
+from eval.v02.execution_plan import (
+    build_primary_execution_plan,
+    build_secondary_execution_plan,
+)
 from eval.v02.experiment_machine import (
     EXPERIMENT_II_ROOT, PREFLIGHT_LABELS, PreflightMethodInputV02,
     assert_experiment_ii_output_path, build_preflight_fixture,
@@ -49,7 +52,7 @@ from eval.v02.schemas import (
     AuthorizationProbeOutput, DataHandlingProbeOutput, EvaluationPhase,
     ExecutionPlanCell, ExperimentResultV02, InferredEdge, MethodId,
     MethodInputV02, NormalizedMethodOutcome, ProbeResult,
-    WorkflowProbeOutput,
+    PlanCohort, WorkflowProbeOutput,
 )
 from eval.v02.semantic_adapters import adapter_fingerprint, get_task_semantic_adapter
 
@@ -60,6 +63,7 @@ POST_GRAPH_BUILDER_VERSION = "benchmark-v0.2-post-recovery-visible-graph-v1"
 TRUTH_BOUNDARY_VERSION = "benchmark-v0.2-first-truth-access-after-post-judge-v1"
 TERMINAL_SCHEMA_VERSION = "benchmark-v0.2-terminal-cell-result-v2"
 RESEARCH_AUTHORIZATION_TOKEN = "STEP7_PRIMARY_QWEN_CORE_AUTHORIZED_V1"
+SECONDARY_RESEARCH_AUTHORIZATION_TOKEN = "STEP8_SECONDARY_GEMMA_IR_AUTHORIZED_V1"
 
 
 class _ProbeModelFailure(RuntimeError):
@@ -254,9 +258,37 @@ def _pf_cases(fixture: PreflightMethodInputV02) -> tuple[PreflightProbeCaseV02, 
 class CanonicalCellExecutorV02:
     version = CELL_EXECUTOR_VERSION
 
-    def __init__(self, *, source_head: str, research_authorization: str | None = None):
+    def __init__(
+        self,
+        *,
+        source_head: str,
+        research_authorization: str | None = None,
+        execution_cohort: PlanCohort = PlanCohort.PRIMARY,
+    ):
         self.source_head = source_head
         self.research_authorization = research_authorization
+        self.execution_cohort = PlanCohort(execution_cohort)
+
+    @property
+    def runtime_binding_role(self) -> str:
+        if self.execution_cohort is PlanCohort.PRIMARY:
+            return "PRIMARY"
+        return "SECONDARY_ROBUSTNESS_IR_ONLY"
+
+    @property
+    def required_authorization(self) -> str:
+        if self.execution_cohort is PlanCohort.PRIMARY:
+            return RESEARCH_AUTHORIZATION_TOKEN
+        return SECONDARY_RESEARCH_AUTHORIZATION_TOKEN
+
+    @property
+    def research_execution_authorized(self) -> bool:
+        return self.research_authorization == self.required_authorization
+
+    def _canonical_cells(self) -> tuple[ExecutionPlanCell, ...]:
+        if self.execution_cohort is PlanCohort.PRIMARY:
+            return build_primary_execution_plan().cells
+        return build_secondary_execution_plan().cells
 
     def _binding(self, role: str) -> ModelRuntimeBindingV02:
         return load_runtime_bindings()[role]
@@ -267,7 +299,7 @@ class CanonicalCellExecutorV02:
         reference_root = output_dir if reference_root is None else reference_root
         executor = ProbeExecutorV02(
             binding=binding, client=binding.client(),
-            allow_research_execution=self.research_authorization == RESEARCH_AUTHORIZATION_TOKEN,
+            allow_research_execution=self.research_execution_authorized,
         )
         raw_refs, parsed_refs, result_refs, results = [], [], [], []
         for case in cases:
@@ -307,7 +339,7 @@ class CanonicalCellExecutorV02:
                 method_input=method_input,
                 adapter=get_task_semantic_adapter(method_input.family_id),
                 binding=binding,
-                research_execution_authorized=self.research_authorization == RESEARCH_AUTHORIZATION_TOKEN,
+                research_execution_authorized=self.research_execution_authorized,
             )
             normalized = NormalizedMethodOutcome.model_validate(native["normalized_outcome"])
             return native, normalized
@@ -323,7 +355,7 @@ class CanonicalCellExecutorV02:
         return result.model_dump(mode="json"), normalize_baseline_result(instance_id=method_input.instance_id, method_id=cell.method_id, result=result)
 
     def execute(self, cell: ExecutionPlanCell, output_dir: Path, attempt: int) -> dict:
-        if cell.instance_id.startswith("BV02-") and self.research_authorization != RESEARCH_AUTHORIZATION_TOKEN:
+        if cell.instance_id.startswith("BV02-") and not self.research_execution_authorized:
             raise RuntimeError("canonical BV02 cell execution is not authorized")
         started = datetime.now(timezone.utc).isoformat()
         stage = "CELL_LOOKUP"
@@ -340,7 +372,7 @@ class CanonicalCellExecutorV02:
             "started_utc": started,
         }
         try:
-            canonical = {item.run_cell_id: item for item in build_primary_execution_plan().cells}
+            canonical = {item.run_cell_id: item for item in self._canonical_cells()}
             if canonical.get(cell.run_cell_id) != cell:
                 raise ValueError("execution cell differs from canonical frozen plan")
             stage = "INSTANCE_MATERIALIZATION"
@@ -370,7 +402,11 @@ class CanonicalCellExecutorV02:
             state = project_method_input(visible_input)
             pre_state_path = artifact_dir / "pre_state.json"
             atomic_create_json(pre_state_path, state.model_dump(mode="json"))
-            binding = self._binding("PRIMARY")
+            binding = self._binding(self.runtime_binding_role)
+            if cell.model_runtime_binding != self.runtime_binding_role:
+                raise ValueError("execution cell runtime binding differs from its authorized cohort")
+            if cell.model_runtime_fingerprint != binding.fingerprint:
+                raise ValueError("execution cell runtime fingerprint differs from its authorized cohort")
             stage = "PRE_PROBES"
             pre_raw, pre_parsed, pre_results_refs, pre_results = self._run_probes(
                 state=state, cases=pack.probe_cases, binding=binding,
@@ -643,4 +679,4 @@ def validate_all_primary_descriptors() -> dict:
     }
 
 
-__all__ = ["CELL_EXECUTOR_VERSION", "POST_GRAPH_BUILDER_VERSION", "POST_STATE_BUILDER_VERSION", "RESEARCH_AUTHORIZATION_TOKEN", "TERMINAL_SCHEMA_VERSION", "TRUTH_BOUNDARY_VERSION", "CanonicalCellExecutorV02", "PostRecoveryStateBuilderV02", "TerminalCellResultV02", "cell_executor_fingerprint", "component_fingerprints", "validate_all_primary_descriptors", "_pf_cases"]
+__all__ = ["CELL_EXECUTOR_VERSION", "POST_GRAPH_BUILDER_VERSION", "POST_STATE_BUILDER_VERSION", "RESEARCH_AUTHORIZATION_TOKEN", "SECONDARY_RESEARCH_AUTHORIZATION_TOKEN", "TERMINAL_SCHEMA_VERSION", "TRUTH_BOUNDARY_VERSION", "CanonicalCellExecutorV02", "PostRecoveryStateBuilderV02", "TerminalCellResultV02", "cell_executor_fingerprint", "component_fingerprints", "validate_all_primary_descriptors", "_pf_cases"]

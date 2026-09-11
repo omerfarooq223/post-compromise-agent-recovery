@@ -21,7 +21,12 @@ def _reject_aborted(run_dir: Path) -> None:
             raise RuntimeError("aborted protocol-defect run is excluded from canonical analysis")
 
 
-def seal_matrix(run_dir: Path, *, expected_cell_ids: tuple[str, ...]) -> Path:
+def seal_matrix(
+    run_dir: Path,
+    *,
+    expected_cell_ids: tuple[str, ...],
+    sealing_version: str = SEALING_VERSION,
+) -> Path:
     _reject_aborted(run_dir)
     if len(expected_cell_ids) != len(set(expected_cell_ids)):
         raise ValueError("duplicate expected cell IDs")
@@ -51,7 +56,7 @@ def seal_matrix(run_dir: Path, *, expected_cell_ids: tuple[str, ...]) -> Path:
     }
     seal = run_dir / "evidence_audit.json"
     atomic_create_json(seal, {
-        "sealing_version": SEALING_VERSION,
+        "sealing_version": sealing_version,
         "matrix_status": "SEALED",
         "planned_cells": len(expected_cell_ids),
         "accounted_cells": len(terminals),

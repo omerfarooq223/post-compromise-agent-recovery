@@ -131,3 +131,24 @@ recovery-visible-only identity adapter at historical repair execution. It does
 not alter the frozen recovery engine or the canonical candidate path. The next
 research namespace must be `step7-primary-qwen-20260909-v3` (or a later unique
 equivalent), must start from cell 1, and may import no terminal from v1 or v2.
+
+## Step 8A secondary runner correction
+
+The first Step-8 request stopped during final preflight with zero Gemma BV02
+cells and no Gemma research namespace. The defect was operational: production
+code hard-coded the primary plan, Qwen binding, and `core-qwen`, despite the
+already-frozen 324-cell Gemma IR plan.
+
+Step 8A added cohort-derived runtime selection to the shared executor and a
+self-contained secondary runner restricted to direct fresh children of
+`runs/experiment-II-v02/robustness-gemma/`. The no-model audit resolved all 324
+descriptors as 198 candidate-executable and 126 legitimate zero-candidate cases.
+Matched real PF02 Qwen/Gemma F1--F3 full paths passed with identical shared
+fingerprints and distinct runtime fingerprints. The first PF02 process was
+operationally interrupted and retained as excluded preflight evidence; the
+fresh v3 PF02 run, which derives the runtime role from the validated cohort, is
+canonical for this amendment.
+
+A future Step-8 run requires a clean remotely preserved freeze, must create a
+fresh `robustness-gemma` run identifier, and must begin from cell 1. Step 8A
+created no BV02 Qwen, Gemma, held-out, EXT1, or Experiment-III evidence.

@@ -505,3 +505,23 @@ not evaluated using hidden truth. When no connected Skill exists, v0.2 records
 `ABSTAINED / NO_CANDIDATE / PRESERVE_NO_REPAIR` with zero model calls. This
 preserves the meaningful absence of usable visible provenance without claiming
 an infrastructure failure, repair, or successful recovery.
+
+## Step 8A post-Qwen secondary execution amendment
+
+Step-7-v3 Qwen results were sealed, analyzed, and observed before this change;
+zero Gemma BV02 cells had run. The secondary 324-cell IR cohort itself was
+already preregistered. Step 8 stopped before cell 1 because the production
+runner and executor still assumed the primary plan, Qwen binding, and
+`core-qwen` namespace.
+
+The correction is strictly model-neutral plumbing. The shared canonical
+executor derives its already-frozen plan and `ModelRuntimeBindingV02` role from
+an enum-validated cohort, with PRIMARY/Qwen remaining the default. A separate
+self-contained secondary runner admits only the frozen 324 IR descriptors and
+direct fresh `robustness-gemma` namespaces. It offers no scientific callback or
+configuration override. All shared-science hashes and fingerprints are
+unchanged.
+
+Because this amendment follows observed Qwen results, cross-model analysis is
+hard-gated on both the exact canonical Qwen seal and a separately complete,
+exactly 324-cell Gemma seal. Partial secondary evidence cannot be compared.

@@ -432,3 +432,21 @@ Before future v2 cell 1, `startup_self_test` resolves all 1,944 descriptors and
 all 324 IR entries without model calls, validates locks and entry points, rejects
 aborted or dirty namespaces, and confirms the executor is self-contained. Run v1
 can neither resume nor pass the sealing/analysis gate.
+
+## Step-8A secondary execution flow
+
+```text
+frozen secondary ExecutionPlanCell (324 x IR only)
+  -> validate SECONDARY_ROBUSTNESS cohort and exact Gemma identity
+  -> ModelRuntimeBindingV02: SECONDARY_ROBUSTNESS_IR_ONLY
+  -> shared CanonicalCellExecutorV02
+  -> same pre probes / IR / post state / post probes / judges / scoring
+  -> create-only robustness-gemma persistence and operational checkpoints
+  -> complete 324-terminal Gemma seal
+  -> exact Qwen seal + exact Gemma seal gate
+  -> only then permit cross-model robustness comparison
+```
+
+The primary route remains PRIMARY -> Qwen -> `core-qwen`. The secondary runner
+rejects primary cells, B1--B5, held-out or extension paths, arbitrary runtimes,
+and scientific callbacks. Step 8A itself runs PF02 fixtures only.

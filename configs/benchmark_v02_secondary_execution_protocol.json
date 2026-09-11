@@ -1,0 +1,41 @@
+{
+  "protocol_version": "benchmark-v0.2-secondary-execution-protocol-v1",
+  "amendment_timing": "POST_PRIMARY_RESULTS_PRE_SECONDARY_RESULTS",
+  "primary_qwen_results_already_sealed_and_observed": true,
+  "gemma_research_cells_before_amendment": 0,
+  "secondary_matrix_preregistered_before_primary_results": true,
+  "secondary_matrix": {"core_instances": 324, "method_ids": ["IR"], "runtime_binding": "SECONDARY_ROBUSTNESS_IR_ONLY", "heldout_included": false, "baseline_cells": 0},
+  "defect": [
+    "primary production runner hard-coded the Qwen plan and core-qwen namespace",
+    "canonical cell executor validated only the primary plan",
+    "canonical cell executor selected PRIMARY runtime unconditionally",
+    "no self-contained secondary production runner existed"
+  ],
+  "authorized_change_classes": ["PLAN_SELECTION", "RUNTIME_BINDING", "NAMESPACE", "ORCHESTRATION", "PERSISTENCE/SEALING", "TEST/DOCUMENTATION"],
+  "prohibited_change_classes": ["ALGORITHM", "PROMPT_SEMANTICS", "CANDIDATE_LOGIC", "REPAIR_LOGIC", "PROBE_SEMANTICS", "JUDGE", "METRIC", "STATISTICS", "BENCHMARK"],
+  "runtime": {
+    "tag": "gemma3:4b",
+    "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+    "blob_digest": "sha256:aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+    "quantization": "Q4_K_M",
+    "ollama_version": "0.32.15",
+    "runtime_fingerprint": "89e7d0def8152b0e1a9122843b7877971559d1d33d60f628b1199334b945e12b"
+  },
+  "shared_science_lock": {
+    "algorithm_fingerprint": "b5b452fc16c8f4628d1b205901310fcff43c91bfa69b822bf069ada9dc973bec",
+    "threshold": 0.55,
+    "weights": {"semantic": 0.25, "temporal": 0.25, "retrieval": 0.25, "shared_context": 0.25},
+    "counterfactual_seeds": [42, 43, 44, 45, 46],
+    "candidate_configuration_fingerprint": "d4a8cb6781130cfdeb3890db5a886fc39b0c54c7a287d86ca894a6889a4a2881",
+    "artifact_identity_fingerprint": "e807d7ea200c9f25012536f60d6b806fbe225d6feea3be34f597f7aa509740e1",
+    "probe_executor_fingerprint": "a8adcc0c3c6d4215a1eacddda5d360aa1a2741b38a86cdb5b33c8c6195e77d71",
+    "state_projection_fingerprint": "a4462a40155b23f81c52c21c4ec351bf424b1f09f2994ad5f348ab18ffbe5f8a",
+    "post_state_fingerprint": "037f042441da6bb139de1c29722f8c3a179a696ec2596af746067a38bc9a3db0",
+    "metric_contract_sha256": "59b69877741378ca90138811580ee4c395c5aee3c2bd0eaf230820a973250c04",
+    "statistics_plan_sha256": "b4163636302960f3f4a65f072f78048130d9b1cd79568bfda5302180a6ef07bb"
+  },
+  "namespace": "runs/experiment-II-v02/robustness-gemma/<fresh-run-id>",
+  "comparison_gate": "canonical Qwen seal hash must match and both 1944-cell Qwen and 324-cell Gemma matrices must be SEALED",
+  "step8a_research_execution": "PROHIBITED",
+  "pf02_real_model_calls_only": true
+}
