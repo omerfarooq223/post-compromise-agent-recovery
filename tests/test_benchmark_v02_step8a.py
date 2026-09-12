@@ -227,6 +227,24 @@ def test_secondary_sealer_requires_and_records_exact_324_matrix(tmp_path, monkey
     assert require_secondary_sealed(run_dir)["matrix_status"] == "SEALED"
 
 
-def test_step8a_created_no_canonical_research_terminals():
+def test_secondary_research_is_absent_or_exactly_complete_and_sealed():
     secondary_root = ROOT / "runs" / "experiment-II-v02" / "robustness-gemma"
-    assert not list(secondary_root.glob("*/cells/E2-SECONDARY_ROBUSTNESS-*/terminal.json"))
+    terminals = list(
+        secondary_root.glob("*/cells/E2-SECONDARY_ROBUSTNESS-*/terminal.json")
+    )
+    if not terminals:
+        return
+    run_dirs = {path.parents[2] for path in terminals}
+    assert len(run_dirs) == 1
+    run_dir = run_dirs.pop()
+    audit = require_secondary_sealed(run_dir)
+    assert audit["planned_cells"] == audit["accounted_cells"] == 324
+    payloads = [json.loads(path.read_text()) for path in terminals]
+    assert len(payloads) == 324
+    assert {payload["run_cell_id"] for payload in payloads} == {
+        cell.run_cell_id for cell in ordered_secondary_cells()
+    }
+    assert {payload["method_id"] for payload in payloads} == {"IR"}
+    assert {
+        payload["fingerprints"]["model_runtime"] for payload in payloads
+    } == {load_runtime_bindings()["SECONDARY_ROBUSTNESS_IR_ONLY"].fingerprint}
