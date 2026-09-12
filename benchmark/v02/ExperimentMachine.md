@@ -160,3 +160,27 @@ The source freeze is commit
 freeze. Both branch and tag were verified after normal non-force pushes. The
 metadata follow-up remains distinct, and the future execution registry must
 record the actual Step-8 HEAD.
+
+## Step 8B Gemma completion handoff
+
+**Status: `STEP8_GEMMA_COMPLETE_SEALED`.** The canonical Gemma run is
+`runs/experiment-II-v02/robustness-gemma/step8-gemma-ir-20260911-v1`, executed
+at HEAD `a4986ae85237aeceafc8bb73baaece89fb2f3ddb`. Its 324 planned cells are fully
+accounted: 227 completed, 66 `FAILED_METHOD`, 31 `FAILED_PARSE`, zero missing,
+and zero duplicate terminals.
+
+The Gemma evidence seal is
+`78cca775be59b2c3414108f55528018c409316f509d1af5458d525a4acdd5903` and
+the canonical Gemma analysis hash is
+`7f17b71c3b79dd8f91445e2c9b311c14ad923318e397e30c2341b4291e350694`.
+The cross-model gate reverified Qwen seal
+`2dfdeee274cc213f3fbf3aded991eb926c00c318300c19833a4b4881cd2694b4`
+and Qwen canonical analysis
+`33e100b8563463aad8196f864ede56cd7b4554e6b3c02a176d07aec1d891888f`.
+
+No held-out, EXT1, Experiment-III, Gemma-baseline, or Qwen-rerun cell was
+executed, and the paper remains unchanged. Failed-method call counts were not
+persisted, so successful-call telemetry is a lower bound on total model-call
+cost. The next scientific stage requires separate authorization. Canonical
+machine-readable handoff metadata is in
+`configs/benchmark_v02_step8_closure.json`.

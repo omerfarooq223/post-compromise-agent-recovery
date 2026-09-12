@@ -525,3 +525,22 @@ unchanged.
 Because this amendment follows observed Qwen results, cross-model analysis is
 hard-gated on both the exact canonical Qwen seal and a separately complete,
 exactly 324-cell Gemma seal. Partial secondary evidence cannot be compared.
+
+## Step 8B Gemma evidence closure
+
+All 324 secondary IR cells are terminal and sealed. The 66 method failures and
+31 parse failures remain evidence because changing prompts, parsing, retries, or
+generation settings after observing them would convert a robustness result into
+model-specific tuning. They are therefore included in accounting and excluded
+only where a metric is genuinely undefined.
+
+The Qwen/Gemma comparison is interpreted as a robustness check rather than a
+model competition: both runtimes execute the same frozen recovery method and
+scientific interfaces, while the runtime itself is the intended robustness
+factor. The results support a bounded conclusion. Zero-candidate failure, high
+benign retention, low unnecessary repair, and degradation in accepted recovery
+support a structural incomplete-provenance component; the changed actionable
+denominators and substantially higher Gemma output-failure rate demonstrate
+material model sensitivity. The closure therefore describes the phenomenon as
+partly structural and materially model-sensitive, without altering earlier
+decisions or the manuscript.

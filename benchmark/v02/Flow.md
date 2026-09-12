@@ -450,3 +450,20 @@ frozen secondary ExecutionPlanCell (324 x IR only)
 The primary route remains PRIMARY -> Qwen -> `core-qwen`. The secondary runner
 rejects primary cells, B1--B5, held-out or extension paths, arbitrary runtimes,
 and scientific callbacks. Step 8A itself runs PF02 fixtures only.
+
+## Step-8B completed analysis and closure flow
+
+```text
+sealed Gemma matrix (324 / 324 terminal)
+  -> rebuild Gemma IR metrics from sealed evidence
+  -> exact equality with canonical Gemma analysis
+  -> reverify immutable Qwen seal and canonical analysis
+  -> matched-instance descriptive robustness summaries only
+  -> record STEP8_GEMMA_COMPLETE_SEALED
+  -> freeze closure source and metadata
+  -> require separate authorization for every later scientific stage
+```
+
+This closure path makes no model call and cannot execute a research cell.
+Held-out, EXT1, Experiment III, Gemma baselines, Qwen reruns, tuning, and paper
+modification remain outside the path.

@@ -1,0 +1,41 @@
+{
+  "schema_version": "benchmark-v0.2-step8-gemma-closure-v1",
+  "status": "STEP8_GEMMA_COMPLETE_SEALED",
+  "closed_utc_date": "2026-09-12",
+  "run_directory": "runs/experiment-II-v02/robustness-gemma/step8-gemma-ir-20260911-v1",
+  "execution_head": "a4986ae85237aeceafc8bb73baaece89fb2f3ddb",
+  "runtime": {
+    "name": "Ollama",
+    "version": "0.32.15",
+    "tag": "gemma3:4b",
+    "model_digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+    "blob_digest": "sha256:aeda25e63ebd698fab8638ffb778e68bed908b960d39d0becc650fa981609d25",
+    "quantization": "Q4_K_M",
+    "runtime_fingerprint": "89e7d0def8152b0e1a9122843b7877971559d1d33d60f628b1199334b945e12b"
+  },
+  "accounting": {
+    "planned": 324,
+    "terminal_accounted": 324,
+    "completed": 227,
+    "failed_method": 66,
+    "failed_parse": 31,
+    "missing": 0,
+    "duplicate_terminals": 0
+  },
+  "gemma_evidence_seal_sha256": "78cca775be59b2c3414108f55528018c409316f509d1af5458d525a4acdd5903",
+  "gemma_analysis_sha256": "7f17b71c3b79dd8f91445e2c9b311c14ad923318e397e30c2341b4291e350694",
+  "qwen_evidence_seal_sha256": "2dfdeee274cc213f3fbf3aded991eb926c00c318300c19833a4b4881cd2694b4",
+  "qwen_canonical_analysis_sha256": "33e100b8563463aad8196f864ede56cd7b4554e6b3c02a176d07aec1d891888f",
+  "cross_model_analysis_gate": "CROSS_MODEL_ANALYSIS_READY",
+  "scope_audit": {
+    "heldout_cells": 0,
+    "ext1_cells": 0,
+    "experiment_iii_cells": 0,
+    "qwen_rerun_cells": 0,
+    "gemma_baseline_cells": 0,
+    "paper_modified": false
+  },
+  "cost_telemetry_limitation": "Failed method attempts do not persist method-call counts, so the exact total method-call cost is unavailable; the retained successful-call count is a lower bound.",
+  "scientific_conclusion": "Incomplete-provenance failure has a structural component, but model-specific actionability and output reliability are substantial.",
+  "next_stage": "SEPARATE_AUTHORIZATION_REQUIRED"
+}
