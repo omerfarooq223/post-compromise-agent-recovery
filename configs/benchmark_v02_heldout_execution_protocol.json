@@ -1,0 +1,36 @@
+{
+  "protocol_version": "benchmark-v0.2-heldout-execution-compatibility-amendment-v1",
+  "status": "POST_RESULTS_COMPATIBILITY_ONLY",
+  "timing": "AFTER_QWEN_CORE_AND_GEMMA_ROBUSTNESS_RESULTS",
+  "heldout_design_status": "FROZEN_BEFORE_RESULTS",
+  "step9a_heldout_model_calls": 0,
+  "scientific_design_immutable": true,
+  "allowed_changes": [
+    "execution cohort representation",
+    "strict cohort-scoped template identity validation",
+    "exact held-out template registry resolution",
+    "held-out plan selection",
+    "held-out orchestration namespace",
+    "held-out persistence, sealing, and analysis gates"
+  ],
+  "forbidden_changes": [
+    "template semantics",
+    "benchmark semantics",
+    "algorithm",
+    "prompt semantics",
+    "candidate logic",
+    "repair logic",
+    "probe semantics",
+    "judges",
+    "metrics",
+    "statistics"
+  ],
+  "cohorts": {
+    "PRIMARY": {"templates": "F*-C*", "runtime": "PRIMARY", "namespace": "core-qwen"},
+    "PRIMARY_HELDOUT": {"templates": "F*-H*", "runtime": "PRIMARY", "namespace": "heldout"},
+    "SECONDARY_ROBUSTNESS": {"templates": "F*-C*", "runtime": "SECONDARY_ROBUSTNESS_IR_ONLY", "namespace": "robustness-gemma"}
+  },
+  "heldout_execution_authorized_in_step9b": false,
+  "pf02_only_model_execution": true,
+  "post_results_no_scientific_change": true
+}

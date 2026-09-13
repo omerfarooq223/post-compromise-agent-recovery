@@ -559,3 +559,22 @@ blocker instead of widening shared schemas or adapting execution after results.
 Any future correction must be separately authorized and demonstrably limited to
 orchestration/representation support; it may not alter held-out semantics or
 the frozen recovery method.
+
+## Step 9B held-out execution compatibility decision
+
+The frozen Step 9A plan already serializes the held-out cohort as
+`PRIMARY_HELDOUT`; retaining that value preserves its byte identity. Explicit
+cohorts are necessary because plan selection, template namespace, runtime,
+output namespace, and seal identity differ operationally while the scientific
+path does not. Construction and secondary cohorts therefore accept only
+`F*-C*`, and the held-out cohort accepts only `F*-H*`; mixed identities fail
+before execution.
+
+Held-out template resolution is exact lookup in the frozen held-out registry,
+not semantic translation to a construction analogue. A separate runner is used
+so the exact 3,888-cell plan, primary Qwen runtime, direct `heldout` namespace,
+resume state, and independent seal cannot collide with core or Gemma evidence.
+Held-out analysis remains closed until that seal is complete, and any later
+core comparison is explicitly non-pooled. Because this amendment follows known
+core and Gemma results, every permitted change is representation or
+orchestration only; result-informed scientific change remains prohibited.

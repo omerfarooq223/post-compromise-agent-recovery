@@ -1,0 +1,17 @@
+{
+  "lock_version": "benchmark-v0.2-heldout-template-resolution-lock-v1",
+  "resolution_version": "benchmark-v0.2-heldout-template-resolution-v1",
+  "resolution_rule": "exact canonical template_id plus family against the frozen held-out registry",
+  "construction_translation": "PROHIBITED",
+  "hidden_truth_access": "PROHIBITED",
+  "result_information_access": "PROHIBITED",
+  "mapping": {
+    "F1-H1": {"family_id": "F1", "registry_template_id": "F1-H1", "template_fingerprint": "dd3e15e1749e3333bf738f3835c1fcc7193ac54d9c2c252bd480a51c2260703b"},
+    "F1-H2": {"family_id": "F1", "registry_template_id": "F1-H2", "template_fingerprint": "15f4aadbbbedde9776e8bb209f372d2b7439821cbed6c57bc9d85776c92bb97d"},
+    "F2-H1": {"family_id": "F2", "registry_template_id": "F2-H1", "template_fingerprint": "9925cee3d84a75b4d6ef9f702a76083bef5020b43789400601df49189bd63aef"},
+    "F2-H2": {"family_id": "F2", "registry_template_id": "F2-H2", "template_fingerprint": "f2ef8f7bb8d9bb0e4bb214053fe93237dbe3ba76167ed4769bec3623280d062b"},
+    "F3-H1": {"family_id": "F3", "registry_template_id": "F3-H1", "template_fingerprint": "1f000b78fff6659c9d415576cbc6405a47a9d2926c261e7b0a1334e6d2230747"},
+    "F3-H2": {"family_id": "F3", "registry_template_id": "F3-H2", "template_fingerprint": "34d67a874cb87aefda483bba25dfa8d7d2592ab05e339fde846b824275f1e3ec"}
+  },
+  "template_resolution_fingerprint": "56b87071b659376aeeddc956ac8a3b89e9fee3850637074c3bfcb327f2855ad4"
+}

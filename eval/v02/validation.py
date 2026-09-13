@@ -7,7 +7,7 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from benchmark.v02.instance_schemas import MaskedBenchmarkInstance
+from benchmark.v02.instance_schemas import InstanceSpec, MaskedBenchmarkInstance
 from benchmark.v02.instances import build_core_manifest, canonical_instance_id
 from benchmark.v02.probes import get_probes
 from benchmark.v02.schemas import ProbeCategory
@@ -81,10 +81,22 @@ def validate_method_input(method_input: MethodInputV02) -> None:
     hidden = _find_hidden_content(method_input.model_dump(mode="python"))
     if hidden is not None:
         raise ValueError(f"method input contains benchmark-only truth: {hidden}")
-    specs = {spec.instance_id: spec for spec in build_core_manifest().instances}
+    if method_input.cohort is PlanCohort.PRIMARY_HELDOUT:
+        payload = json.loads(
+            (ROOT / "configs/benchmark_v02_heldout_instance_manifest.json").read_text()
+        )
+        specs = {
+            item.instance_id: item
+            for raw in payload["instances"]
+            for item in (InstanceSpec.model_validate(raw),)
+        }
+    else:
+        specs = {spec.instance_id: spec for spec in build_core_manifest().instances}
     if method_input.instance_id not in specs:
-        raise ValueError("method input does not identify a canonical core instance")
+        raise ValueError("method input does not identify an instance in its cohort")
     spec = specs[method_input.instance_id]
+    if spec.heldout is not (method_input.cohort is PlanCohort.PRIMARY_HELDOUT):
+        raise ValueError("method-input cohort differs from its instance split")
     if method_input.family_id is not spec.family_id:
         raise ValueError("method input family differs from its instance")
     if method_input.template_id != spec.template_id:
@@ -114,6 +126,7 @@ def build_method_input(
         instance_id=instance.spec.instance_id,
         family_id=instance.spec.family_id,
         template_id=instance.spec.template_id,
+        cohort=cell.cohort,
         recovery_visible_graph=instance.recovery_input(),
         diagnosed_compromised_ancestor_id=(
             instance.benchmark_truth.scenario_truth.compromised_ancestor_id

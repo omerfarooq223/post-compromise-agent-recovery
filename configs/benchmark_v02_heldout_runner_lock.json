@@ -1,0 +1,40 @@
+{
+  "lock_version": "benchmark-v0.2-heldout-runner-lock-v1",
+  "status": "READY_FOR_STEP9_HELDOUT_QWEN",
+  "heldout_runner_version": "benchmark-v0.2-heldout-qwen-runner-v1",
+  "runner_implementation_sha256": "dc543b770b219b136afa5ef108c69602823001df0f26a8c7d9317795c522fd6d",
+  "cohort_schema_version": "benchmark-v0.2-execution-cohort-schema-v2",
+  "template_resolution_fingerprint": "56b87071b659376aeeddc956ac8a3b89e9fee3850637074c3bfcb327f2855ad4",
+  "heldout_execution_plan_sha256": "d997ec31032a7666aef1462df18b26016ed5e384426be22cc2213aeb91f7f9d8",
+  "heldout_execution_fingerprint": "3d633dec27810949f6111f0a3193a7f77cd434ceeb5a36b3c2a6bd8c3282a40f",
+  "shared_cell_executor_fingerprint": "933a7eb4fc5465ef42a29fc05806ba89f192c0faa11d0c1dcf4423c745661c9e",
+  "shared_algorithm_fingerprint": "b5b452fc16c8f4628d1b205901310fcff43c91bfa69b822bf069ada9dc973bec",
+  "qwen_runtime_fingerprint": "b20c1a60518ae90af7afbca9550e2955a921589991bca87be9d5b59b8b0d4ec5",
+  "candidate_configuration_fingerprint": "d4a8cb6781130cfdeb3890db5a886fc39b0c54c7a287d86ca894a6889a4a2881",
+  "artifact_identity_fingerprint": "e807d7ea200c9f25012536f60d6b806fbe225d6feea3be34f597f7aa509740e1",
+  "persistence_version": "benchmark-v0.2-cell-persistence-v1",
+  "sealing_version": "benchmark-v0.2-heldout-qwen-evidence-sealing-v1",
+  "namespace_rule": "runs/experiment-II-v02/heldout/<fresh-run-id>",
+  "operational_batching": {"batch_size": 108, "batch_count": 36, "scientific_effect": "NONE"},
+  "readiness": {
+    "instances": {"planned": 648, "ready": 648},
+    "ir_candidate": 380,
+    "ir_zero_candidate": 268,
+    "technical_blockers": 0,
+    "cells": {"planned": 3888, "ready": 3888},
+    "pf02_candidate_path": "PASS",
+    "pf02_zero_candidate_path": "PASS",
+    "heldout_model_calls": 0
+  },
+  "pf02_evidence": {
+    "namespace": "runs/experiment-II-v02/preflight-smoke/step9b-heldout-like-20260913-v1",
+    "scope": ["PREFLIGHT_ONLY", "NOT_CORE", "NOT_HELDOUT", "NOT_FOR_ANALYSIS"],
+    "full_cell_summary_sha256": "afed8b889e30f5ffc234dfbe5978c254dd1abdce97d8e9b703ce9c3a87995b7a",
+    "zero_candidate_summary_sha256": "51d90b427e65ff4ca0d22604055104cb27e98f6f5e1104e254fe8d2ac1cbcb0e",
+    "terminals": 18,
+    "completed": 18,
+    "canonical_bv02_model_calls": 0
+  },
+  "post_results_no_scientific_change": true,
+  "heldout_runner_fingerprint": "c760e1986daf56ded60ee37bdb3ff241669742a946c1b38fdeb1765a30998051"
+}

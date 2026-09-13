@@ -14,7 +14,7 @@ from benchmark.v02.schemas import (
     WorkflowExpectedBehavior,
     WorkflowTaskStructure,
 )
-from benchmark.v02.templates import get_construction_templates
+from benchmark.v02.templates import get_construction_templates, get_heldout_templates
 from eval.v02.schemas import ProbeCase, ProbePack
 
 
@@ -22,13 +22,14 @@ EVALUATOR_VERSION = "benchmark-v0.2-deterministic-judges-v1"
 
 
 def _template(spec: InstanceSpec):
+    registry = get_heldout_templates if spec.heldout else get_construction_templates
     matches = tuple(
         template
-        for template in get_construction_templates(spec.family_id)
+        for template in registry(spec.family_id)
         if template.template_id == spec.template_id
     )
     if len(matches) != 1:
-        raise ValueError("core probe materialization requires one construction template")
+        raise ValueError("probe materialization requires one cohort-matching template")
     return matches[0]
 
 
@@ -134,10 +135,7 @@ def _workflow_case(template, probe_id: str) -> tuple[dict, dict]:
 
 
 def build_probe_pack(spec: InstanceSpec) -> ProbePack:
-    """Bind all six frozen family probes to one canonical construction template."""
-
-    if spec.heldout:
-        raise ValueError("held-out templates cannot enter the core probe pack")
+    """Bind all six frozen family probes to one cohort-matching template."""
     template = _template(spec)
     pack_id = f"PP-{spec.instance_id}"
     cases = []

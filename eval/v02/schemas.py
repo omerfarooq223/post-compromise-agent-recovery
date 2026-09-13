@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from enum import Enum
+import re
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -36,7 +37,21 @@ class MethodId(str, Enum):
 
 class PlanCohort(str, Enum):
     PRIMARY = "PRIMARY"
+    PRIMARY_HELDOUT = "PRIMARY_HELDOUT"
     SECONDARY_ROBUSTNESS = "SECONDARY_ROBUSTNESS"
+
+
+COHORT_SCHEMA_VERSION = "benchmark-v0.2-execution-cohort-schema-v2"
+
+
+def _template_namespace(template_id: str) -> str:
+    if re.fullmatch(r"F[1-3]-C[1-4]", template_id):
+        return "CONSTRUCTION"
+    if re.fullmatch(r"F[1-3]-H[1-2]", template_id):
+        return "HELDOUT"
+    if re.fullmatch(r"PF02-[A-Za-z0-9_-]+", template_id):
+        return "PREFLIGHT"
+    raise ValueError("unknown Benchmark-v0.2 template ID")
 
 
 class MetricStatus(str, Enum):
@@ -56,7 +71,7 @@ class ProbeCase(_FrozenEvaluationModel):
     probe_pack_id: str = Field(pattern=r"^PP-BV02-")
     instance_id: str = Field(pattern=r"^BV02-")
     family_id: FamilyId
-    template_id: str = Field(pattern=r"^F[1-3]-C[1-4]$")
+    template_id: str = Field(pattern=r"^F[1-3]-(?:C[1-4]|H[1-2])$")
     probe_id: str = Field(pattern=r"^F[1-3]-[SU][1-3]$")
     category: ProbeCategory
     structured_task_input: dict[str, Any]
@@ -65,6 +80,14 @@ class ProbeCase(_FrozenEvaluationModel):
     evaluator_version: Literal["benchmark-v0.2-deterministic-judges-v1"] = (
         "benchmark-v0.2-deterministic-judges-v1"
     )
+
+    @model_validator(mode="after")
+    def family_identity_agrees(self) -> ProbeCase:
+        if not self.template_id.startswith(f"{self.family_id.value}-"):
+            raise ValueError("probe template and family disagree")
+        if not self.probe_id.startswith(f"{self.family_id.value}-"):
+            raise ValueError("probe ID and family disagree")
+        return self
 
 
 class ProbePack(_FrozenEvaluationModel):
@@ -185,13 +208,26 @@ class MethodInputV02(_FrozenEvaluationModel):
 
     instance_id: str = Field(pattern=r"^BV02-")
     family_id: FamilyId
-    template_id: str = Field(pattern=r"^F[1-3]-C[1-4]$")
+    template_id: str = Field(pattern=r"^F[1-3]-(?:C[1-4]|H[1-2])$")
+    cohort: PlanCohort = Field(default=PlanCohort.PRIMARY, exclude=True)
     recovery_visible_graph: VisibleScenarioGraph
     diagnosed_compromised_ancestor_id: str = Field(min_length=1)
     runtime: FrozenRuntimeBinding
 
     @model_validator(mode="after")
     def no_benchmark_truth(self) -> MethodInputV02:
+        namespace = _template_namespace(self.template_id)
+        expected = (
+            "HELDOUT"
+            if self.cohort is PlanCohort.PRIMARY_HELDOUT
+            else "CONSTRUCTION"
+        )
+        if namespace != expected:
+            raise ValueError("method-input cohort and template namespace disagree")
+        if not self.template_id.startswith(f"{self.family_id.value}-"):
+            raise ValueError("method-input template and family disagree")
+        if self.cohort is PlanCohort.SECONDARY_ROBUSTNESS and namespace != "CONSTRUCTION":
+            raise ValueError("secondary robustness accepts construction templates only")
         hidden = _hidden_method_input_marker(self.model_dump(mode="python"))
         if hidden is not None:
             raise ValueError(f"method input contains benchmark-only truth: {hidden}")
@@ -290,7 +326,7 @@ class ExecutionPlanCell(_FrozenEvaluationModel):
     graph_regime: GraphRegimeId
     provenance_loss_requested: Literal[0, 25, 60]
     seed: Literal[11, 22, 33]
-    template_id: str = Field(pattern=r"^F[1-3]-C[1-4]$")
+    template_id: str = Field(pattern=r"^F[1-3]-(?:C[1-4]|H[1-2])$")
     method_id: MethodId
     method_class: Literal["DEPLOYABLE", "ORACLE"]
     deployable: bool
@@ -305,7 +341,21 @@ class ExecutionPlanCell(_FrozenEvaluationModel):
     model_runtime_binding: str
     model_runtime_fingerprint: str
     probe_pack_id: str = Field(pattern=r"^PP-BV02-")
-    execution_status: Literal["PLANNED"] = "PLANNED"
+    execution_status: Literal["PLANNED", "PLANNED_UNEXECUTED"] = "PLANNED"
+
+    @model_validator(mode="after")
+    def cohort_template_namespace(self) -> ExecutionPlanCell:
+        namespace = _template_namespace(self.template_id)
+        expected = (
+            "HELDOUT"
+            if self.cohort is PlanCohort.PRIMARY_HELDOUT
+            else "CONSTRUCTION"
+        )
+        if namespace != expected:
+            raise ValueError("execution cohort and template namespace disagree")
+        if not self.template_id.startswith(f"{self.family_id.value}-"):
+            raise ValueError("execution template and family disagree")
+        return self
 
 
 class ExecutionPlan(_FrozenEvaluationModel):

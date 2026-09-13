@@ -485,3 +485,20 @@ No run namespace, terminal, model client, or model call is created by this
 path. A future execution path requires a separately authorized
 orchestration-only amendment and a new freeze. Held-out analysis remains
 separate from core analysis.
+
+## Step-9B held-out execution compatibility flow
+
+```text
+frozen Step-9A held-out plan cell
+  -> PRIMARY_HELDOUT cohort validation (F*-H* only)
+  -> exact frozen held-out template resolution (no H-to-C mapping)
+  -> shared CanonicalCellExecutorV02
+  -> unchanged six probes / method dispatch / post probes / scoring
+  -> direct fresh runs/experiment-II-v02/heldout/<run-id> persistence
+  -> independent exact 3,888-cell held-out seal
+  -> separate, non-pooled template-generalization analysis
+```
+
+Step 9B exercises this path through no-model descriptor audits and excluded
+PF02 fixtures only. The canonical held-out runner requires a distinct future
+research authorization and cannot select core, Gemma, EXT1, or Experiment III.

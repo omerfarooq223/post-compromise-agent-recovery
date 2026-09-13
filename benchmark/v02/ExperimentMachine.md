@@ -202,3 +202,23 @@ held-out production execution descriptors are currently ready.
 The exact hashes, fingerprints, statistical contract, namespace reservation,
 and blocker are frozen in `configs/benchmark_v02_heldout_execution_lock.json`.
 Any runner amendment and all held-out execution require separate authorization.
+
+## Step 9B held-out execution compatibility handoff
+
+Step 9B corrected only the construction-only representation and orchestration
+boundary recorded by Step 9A. The frozen `PRIMARY_HELDOUT` cohort now validates
+only `F*-H*`, resolves those identities directly from the held-out registry,
+uses the shared canonical cell executor with the primary Qwen binding, and is
+restricted to a direct fresh child of `runs/experiment-II-v02/heldout/`.
+
+No-model validation resolves 648/648 instances, the frozen 380 candidate and
+268 zero-candidate IR split, and 3,888/3,888 cell descriptors. Core remains
+1,944/1,944 and Gemma remains 324/324. Held-out analysis is independently
+blocked until an exact 3,888-cell seal; core comparison is non-pooled and also
+requires the exact canonical Qwen seal.
+
+The future held-out run must use the Step 9B freeze commit, the exact primary
+Qwen tag/digest, the dedicated held-out research authorization, a new direct
+run namespace, and start from cell 1. Step 9B itself executes zero held-out
+research cells. EXT1, Experiment III, and paper modification remain outside
+scope.

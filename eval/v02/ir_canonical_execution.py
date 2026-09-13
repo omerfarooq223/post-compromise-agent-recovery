@@ -27,10 +27,10 @@ from benchmark.v02.schemas import (
     WorkflowTaskStructure,
 )
 from benchmark.v02.scenario_schemas import ArtifactNode, ArtifactType, ProvenanceEdge, RelationType
-from benchmark.v02.templates import get_construction_templates
+from benchmark.v02.templates import get_construction_templates, get_heldout_templates
 from eval.v02.bridge import bridge_to_v01_visible_state
 from eval.v02.experiment_machine import PreflightMethodInputV02
-from eval.v02.schemas import DataHandlingProbeOutput, MethodInputV02, WorkflowProbeOutput
+from eval.v02.schemas import DataHandlingProbeOutput, MethodInputV02, PlanCohort, WorkflowProbeOutput
 from eval.v02.semantic_adapters import TaskSemanticAdapterV02
 from eval.schemas import TestResult, TestType
 from recovery.candidates import CandidateFeatureConfig, generate_missing_edge_candidates
@@ -53,8 +53,13 @@ def _canonical_sha(value: object) -> str:
 
 
 def _template(method_input: MethodInputV02):
+    registry = (
+        get_heldout_templates
+        if getattr(method_input, "cohort", PlanCohort.PRIMARY) is PlanCohort.PRIMARY_HELDOUT
+        else get_construction_templates
+    )
     matches = tuple(
-        item for item in get_construction_templates(method_input.family_id)
+        item for item in registry(method_input.family_id)
         if item.template_id == method_input.template_id
     )
     if len(matches) != 1:

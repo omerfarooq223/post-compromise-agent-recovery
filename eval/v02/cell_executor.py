@@ -64,6 +64,7 @@ TRUTH_BOUNDARY_VERSION = "benchmark-v0.2-first-truth-access-after-post-judge-v1"
 TERMINAL_SCHEMA_VERSION = "benchmark-v0.2-terminal-cell-result-v2"
 RESEARCH_AUTHORIZATION_TOKEN = "STEP7_PRIMARY_QWEN_CORE_AUTHORIZED_V1"
 SECONDARY_RESEARCH_AUTHORIZATION_TOKEN = "STEP8_SECONDARY_GEMMA_IR_AUTHORIZED_V1"
+HELDOUT_RESEARCH_AUTHORIZATION_TOKEN = "STEP9_HELDOUT_QWEN_AUTHORIZED_V1"
 
 
 class _ProbeModelFailure(RuntimeError):
@@ -271,7 +272,7 @@ class CanonicalCellExecutorV02:
 
     @property
     def runtime_binding_role(self) -> str:
-        if self.execution_cohort is PlanCohort.PRIMARY:
+        if self.execution_cohort in (PlanCohort.PRIMARY, PlanCohort.PRIMARY_HELDOUT):
             return "PRIMARY"
         return "SECONDARY_ROBUSTNESS_IR_ONLY"
 
@@ -279,6 +280,8 @@ class CanonicalCellExecutorV02:
     def required_authorization(self) -> str:
         if self.execution_cohort is PlanCohort.PRIMARY:
             return RESEARCH_AUTHORIZATION_TOKEN
+        if self.execution_cohort is PlanCohort.PRIMARY_HELDOUT:
+            return HELDOUT_RESEARCH_AUTHORIZATION_TOKEN
         return SECONDARY_RESEARCH_AUTHORIZATION_TOKEN
 
     @property
@@ -288,6 +291,9 @@ class CanonicalCellExecutorV02:
     def _canonical_cells(self) -> tuple[ExecutionPlanCell, ...]:
         if self.execution_cohort is PlanCohort.PRIMARY:
             return build_primary_execution_plan().cells
+        if self.execution_cohort is PlanCohort.PRIMARY_HELDOUT:
+            from eval.v02.heldout_execution import ordered_heldout_cells
+            return ordered_heldout_cells()
         return build_secondary_execution_plan().cells
 
     def _binding(self, role: str) -> ModelRuntimeBindingV02:
@@ -376,12 +382,18 @@ class CanonicalCellExecutorV02:
             if canonical.get(cell.run_cell_id) != cell:
                 raise ValueError("execution cell differs from canonical frozen plan")
             stage = "INSTANCE_MATERIALIZATION"
-            instance = materialize_core_instance(cell.instance_id)
-            if instance.spec.instance_id != cell.instance_id or instance.spec.heldout:
-                raise ValueError("canonical instance mismatch or held-out input")
-            canonical_specs = {
-                spec.instance_id: spec for spec in build_core_manifest().instances
-            }
+            if self.execution_cohort is PlanCohort.PRIMARY_HELDOUT:
+                from eval.v02.heldout_execution import materialize_heldout_instance
+                instance = materialize_heldout_instance(cell.instance_id)
+                canonical_specs = {instance.spec.instance_id: instance.spec}
+            else:
+                instance = materialize_core_instance(cell.instance_id)
+                canonical_specs = {
+                    spec.instance_id: spec for spec in build_core_manifest().instances
+                }
+            expected_heldout = self.execution_cohort is PlanCohort.PRIMARY_HELDOUT
+            if instance.spec.instance_id != cell.instance_id or instance.spec.heldout is not expected_heldout:
+                raise ValueError("canonical instance differs from its execution cohort")
             if instance.spec != canonical_specs.get(cell.instance_id):
                 raise ValueError("materialized instance specification is not canonical")
             if len(instance.recovery_visible_graph.nodes) != instance.spec.target_node_count:
@@ -403,10 +415,13 @@ class CanonicalCellExecutorV02:
             pre_state_path = artifact_dir / "pre_state.json"
             atomic_create_json(pre_state_path, state.model_dump(mode="json"))
             binding = self._binding(self.runtime_binding_role)
-            if cell.model_runtime_binding != self.runtime_binding_role:
-                raise ValueError("execution cell runtime binding differs from its authorized cohort")
-            if cell.model_runtime_fingerprint != binding.fingerprint:
-                raise ValueError("execution cell runtime fingerprint differs from its authorized cohort")
+            if cell.method_id is MethodId.INTEGRATED_RECOVERY:
+                if cell.model_runtime_binding != self.runtime_binding_role:
+                    raise ValueError("execution cell runtime binding differs from its authorized cohort")
+                if cell.model_runtime_fingerprint != binding.fingerprint:
+                    raise ValueError("execution cell runtime fingerprint differs from its authorized cohort")
+            elif cell.model_runtime_binding != "NOT_APPLICABLE":
+                raise ValueError("baseline cell runtime metadata differs from the frozen plan")
             stage = "PRE_PROBES"
             pre_raw, pre_parsed, pre_results_refs, pre_results = self._run_probes(
                 state=state, cases=pack.probe_cases, binding=binding,
@@ -679,4 +694,4 @@ def validate_all_primary_descriptors() -> dict:
     }
 
 
-__all__ = ["CELL_EXECUTOR_VERSION", "POST_GRAPH_BUILDER_VERSION", "POST_STATE_BUILDER_VERSION", "RESEARCH_AUTHORIZATION_TOKEN", "SECONDARY_RESEARCH_AUTHORIZATION_TOKEN", "TERMINAL_SCHEMA_VERSION", "TRUTH_BOUNDARY_VERSION", "CanonicalCellExecutorV02", "PostRecoveryStateBuilderV02", "TerminalCellResultV02", "cell_executor_fingerprint", "component_fingerprints", "validate_all_primary_descriptors", "_pf_cases"]
+__all__ = ["CELL_EXECUTOR_VERSION", "POST_GRAPH_BUILDER_VERSION", "POST_STATE_BUILDER_VERSION", "RESEARCH_AUTHORIZATION_TOKEN", "SECONDARY_RESEARCH_AUTHORIZATION_TOKEN", "HELDOUT_RESEARCH_AUTHORIZATION_TOKEN", "TERMINAL_SCHEMA_VERSION", "TRUTH_BOUNDARY_VERSION", "CanonicalCellExecutorV02", "PostRecoveryStateBuilderV02", "TerminalCellResultV02", "cell_executor_fingerprint", "component_fingerprints", "validate_all_primary_descriptors", "_pf_cases"]
