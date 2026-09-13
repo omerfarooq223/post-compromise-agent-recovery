@@ -467,3 +467,21 @@ sealed Gemma matrix (324 / 324 terminal)
 This closure path makes no model call and cannot execute a research cell.
 Held-out, EXT1, Experiment III, Gemma baselines, Qwen reruns, tuning, and paper
 modification remain outside the path.
+
+## Step-9A held-out materialization flow
+
+```text
+six preregistered F*-H* templates
+  -> frozen 6 x 6 x 2 x 3 x 3 Cartesian product
+  -> 648 structurally validated held-out instances
+  -> unchanged six-probe materialization (3 security + 3 benign)
+  -> 3,888 planned PRIMARY/Qwen cells (B1--B5 + IR)
+  -> no-model descriptor/component audit
+  -> construction-only codec and primary-runner guards detected
+  -> BLOCKED_STEP9_HELDOUT_RUNNER
+```
+
+No run namespace, terminal, model client, or model call is created by this
+path. A future execution path requires a separately authorized
+orchestration-only amendment and a new freeze. Held-out analysis remains
+separate from core analysis.

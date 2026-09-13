@@ -544,3 +544,18 @@ denominators and substantially higher Gemma output-failure rate demonstrate
 material model sensitivity. The closure therefore describes the phenomenon as
 partly structural and materially model-sensitive, without altering earlier
 decisions or the manuscript.
+
+## Step 9A post-results held-out boundary
+
+The six preregistered held-out templates are materialized exactly as frozen.
+Core and secondary results cannot justify changing their content, probes,
+dimensions, or statistics. The held-out matrix remains separate generalization
+validation and is never pooled with core estimates.
+
+The current production executor and schemas are construction-only. In
+particular, the IR existing-state codec resolves only construction templates,
+and the primary runner rejects held-out identities. Step 9A records this exact
+blocker instead of widening shared schemas or adapting execution after results.
+Any future correction must be separately authorized and demonstrably limited to
+orchestration/representation support; it may not alter held-out semantics or
+the frozen recovery method.

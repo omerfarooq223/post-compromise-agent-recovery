@@ -184,3 +184,21 @@ persisted, so successful-call telemetry is a lower bound on total model-call
 cost. The next scientific stage requires separate authorization. Canonical
 machine-readable handoff metadata is in
 `configs/benchmark_v02_step8_closure.json`.
+
+## Step 9A held-out readiness handoff
+
+**Status: `BLOCKED_STEP9_HELDOUT_RUNNER`.** The preregistered held-out design
+materialized to 648 valid instances, 648 six-probe packs, and 3,888 unexecuted
+primary-Qwen plan cells. No held-out model call or research run directory was
+created. Qwen and Gemma evidence hashes remain unchanged.
+
+The component audit resolved all 3,240 baseline descriptors and 268 legitimate
+IR zero-candidate outcomes. The remaining 380 IR candidate descriptors reach a
+construction-only codec lookup that cannot resolve `F*-H*`. Independently, the
+current plan schemas, canonical executor, and primary runner admit core
+construction identities only and explicitly reject held-out inputs. Thus zero
+held-out production execution descriptors are currently ready.
+
+The exact hashes, fingerprints, statistical contract, namespace reservation,
+and blocker are frozen in `configs/benchmark_v02_heldout_execution_lock.json`.
+Any runner amendment and all held-out execution require separate authorization.
