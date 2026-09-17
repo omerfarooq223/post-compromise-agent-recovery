@@ -60,7 +60,9 @@ def write(path: Path, text: str) -> None:
 def save(fig: plt.Figure, stem: str) -> None:
     FIGURES.mkdir(parents=True, exist_ok=True)
     fig.savefig(FIGURES / f"{stem}.pdf", bbox_inches="tight")
-    fig.savefig(FIGURES / f"{stem}.svg", bbox_inches="tight")
+    svg = FIGURES / f"{stem}.svg"
+    fig.savefig(svg, bbox_inches="tight")
+    svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
 
 

@@ -1,0 +1,27 @@
+{
+  "closure_version": "manuscript-step12-presentation-freeze-v1",
+  "status": "STEP12_PRESENTATION_COMPLETE",
+  "scope": "manuscript_presentation_only",
+  "generator": "paper/figures/scripts/generate_step12_assets.py",
+  "figures": [
+    "figure_1_provenance_loss", "figure_2_candidate_boundary", "figure_3_core_tradeoff", "figure_4_partial_generalization", "figure_5_runtime_robustness"
+  ],
+  "formats_per_figure": ["pdf", "svg"],
+  "generated_tables": [
+    "table_1_protocol.tex", "table_2_methods.tex", "table_3_core_results.tex", "table_4_core_effects.tex", "table_5_failures.tex", "appendix_family_results.tex", "appendix_scenario_results.tex", "appendix_graph_results.tex"
+  ],
+  "canonical_evidence": {
+    "core": {"seal_sha256": "2dfdeee274cc213f3fbf3aded991eb926c00c318300c19833a4b4881cd2694b4", "analysis_sha256": "33e100b8563463aad8196f864ede56cd7b4554e6b3c02a176d07aec1d891888f"},
+    "gemma": {"seal_sha256": "78cca775be59b2c3414108f55528018c409316f509d1af5458d525a4acdd5903", "analysis_sha256": "7f17b71c3b79dd8f91445e2c9b311c14ad923318e397e30c2341b4291e350694"},
+    "heldout": {"seal_sha256": "77fe6484c4a7c993d1b7720650b42f6ec0d456bee00f8a53a8344b62b08f0306", "analysis_sha256": "d5863bcf7b81b15f3493beb508c49141629545953a8710a7a36c16dfc20e56df"}
+  },
+  "validation": {
+    "number_audit": "passed",
+    "visual_audit": "passed",
+    "static_latex": "passed",
+    "latex_compiler": "LATEX_COMPILER_UNAVAILABLE",
+    "research_executions": 0,
+    "scientific_code_changes": 0,
+    "frozen_evidence_changes": 0
+  }
+}
