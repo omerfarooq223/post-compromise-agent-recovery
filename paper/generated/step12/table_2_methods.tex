@@ -1,0 +1,11 @@
+\begin{table*}[t]
+\caption{Recovery methods. B3 is an oracle/nondeployable descriptive reference.}\label{tab:methods}
+\centering\small\begin{tabular}{lllll}\toprule
+Method & Provenance input & Semantic inference & Repair scope & Evaluation role\\\midrule
+B1 Source-only & Diagnosed source & No & Source isolation & Deployable baseline\\
+B2 Snapshot rollback & Clean snapshot & No & Snapshot rollback & Deployable baseline\\
+B3 Oracle & Complete true lineage & No & True descendant closure & Oracle/nondeployable\\
+B4 Explicit-DAG & Surviving explicit edges & No & Explicit descendants & Deployable baseline\\
+B5 Semantic-only & Artifact semantics & Yes & Semantic candidates & Deployable baseline\\
+IR & Visible state and candidates & Yes & Frozen selective policy & Deployable method\\
+\bottomrule\end{tabular}\end{table*}

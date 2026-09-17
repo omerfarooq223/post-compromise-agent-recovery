@@ -13,3 +13,17 @@
 | Held-out evidence supports partial generalization | Core/held-out | `benchmark/v02/Step9HeldOutClosure.md` | PARTIAL | Results/Discussion |
 | PGSR is not a fair direct baseline on this substrate | Step 10A | `benchmark/v02/ExternalBaselineFeasibilityAudit.md` | LIMITATION | Related work |
 | Sealing does not content-hash every referenced artifact | Step 9 | `benchmark/v02/Step9HeldOutClosure.md` | LIMITATION | Limitations |
+
+## Step 12 visual and table traceability
+
+| Visual or table | Claim/data displayed | Canonical artifact/field | Boundary retained | Manuscript location |
+|---|---|---|---|---|
+| Table 1 | Protocol scope, cohort sizes, and separation | Frozen v0.2 plans; `benchmark_v02_execution_plan.json` | Core, Gemma, and held-out are not pooled | Protocol |
+| Table 2 | Method information and B3 role | `benchmark_spec_v0.2.md`, frozen method definitions | B3 is oracle/nondeployable | Methods/Results |
+| Table 3 / Fig. 3 | Core Qwen endpoint trade-off | Core `overall_by_method` | Ratio-of-sums; no significance/ranking claim | Core results |
+| Table 4 | Paired IR-minus-baseline effects and 95% CIs | Core `paired_ir_minus_deployable_baseline` | B3 excluded; 108-cluster paired bootstrap | Core results |
+| Fig. 1 | IR recovery over requested provenance loss | Core/held-out `stratified.provenance_loss_requested` | Separate defined denominators; no pooling | Provenance boundary |
+| Fig. 2 | Candidate-bearing/visible versus zero-candidate recovery | Core/held-out `stratified.ir_candidate_status` | Stratified association, not causal intervention | Candidate boundary |
+| Fig. 4 | Core versus held-out IR endpoints | Core/held-out overall IR fields | Separate templates/cohorts; no pooled estimate | Held-out generalization |
+| Fig. 5 / Table 5 | Runtime endpoints and retained failures | Gemma `overall`, terminal counts; core failure fields | Distinct runtime cohorts/denominators; not a competition | Robustness/failures |
+| Appendix Tables | Family, scenario, and graph strata | Core/held-out/Gemma stratified fields | Dashes are undefined denominators, not zeros; no pooling | Appendix |

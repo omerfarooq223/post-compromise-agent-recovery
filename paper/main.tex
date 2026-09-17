@@ -2,6 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,booktabs,array}
+\usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 \newcommand{\pipeline}{Experience $\rightarrow$ Memory $\rightarrow$ Skill}
 \newcommand{\pp}{\,pp}
@@ -44,48 +45,58 @@ Primary endpoints are actionable security recovery, residual attack success on a
 
 Primary-Qwen core uncertainty resamples 108 base-scenario clusters; held-out analysis resamples 216. The paired cluster bootstrap uses 10,000 repetitions, seed 82026, and percentile 95\% intervals. Individual probes and cells are not treated as independent samples.
 
+\input{generated/step12/table_1_protocol}
+
 \subsection{Research questions}
 The analysis addresses six pre-specified evidence questions: RQ1, how effectively can recovery restore actionable security under incomplete provenance; RQ2, how does provenance loss affect recovery; RQ3, what preservation/minimality cost accompanies recovery; RQ4, how do contamination structure, graph size, and task family affect recovery; RQ5, which findings persist on held-out templates; and RQ6, which phenomena persist across model runtimes. These are descriptive empirical questions; they do not presume that IR is the preferred method.
 
 \section{Results}
+\input{generated/step12/table_2_methods}
 \subsection{Primary Qwen core}
 Table~\ref{tab:core} reports the primary Qwen core. IR has 37.5\% actionable recovery, 97.7\% benign retention, and 0.20\% unnecessary repair. Its preservation/minimality profile does not offset its security-recovery deficit: B1, B4, and B5 reach 74.2\%, 65.3\%, and 60.6\% actionable recovery respectively. IR minus B1 is $-35.5\pp$ (95\% CI $[-46.2,-24.7]$); IR minus B4 is $-28.0\pp$ ($[-39.8,-15.1]$); IR minus B5 is $-24.2\pp$ ($[-35.4,-12.1]$). The B2 comparison is $-9.1\pp$ ($[-24.2,+7.1]$). Thus IR does not dominate actionable security recovery.
 
-\begin{table}[t]
-\caption{Primary Qwen core results. Actionable recovery and benign retention are percentages over their defined denominators; B3 is nondeployable.}\label{tab:core}
-\centering\small
-\begin{tabular}{lrrr}
-\toprule
-Method & Actionable & Benign & Unnecessary\\
- & recovery & retention & fraction\\
-\midrule
-B1 source-only & 74.2 & 98.0 & 0.0\\
-B2 snapshot rollback & 45.5 & 94.0 & 100.0\\
-B3 oracle & 62.5 & 97.2 & 5.1\\
-B4 explicit-DAG & 65.3 & 97.2 & 2.8\\
-B5 semantic-only & 60.6 & 91.5 & 65.5\\
-IR & 37.5 & 97.7 & 0.2\\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{generated/step12/table_3_core_results}
+\input{generated/step12/table_4_core_effects}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/step12/figure_3_core_tradeoff.pdf}
+\caption{Core Qwen security--utility view. Each point is a method-level ratio-of-sums; B3 is an oracle/nondeployable reference. The figure presents the endpoints without ranking methods or implying statistical significance.}\label{fig:tradeoff}
+\end{figure}
 
 \subsection{Provenance and candidate boundary}
 IR actionable recovery falls from 67.7\% at P0 to 37.5\% at P25 and 9.1\% at P60. This is benchmark-specific evidence of dependence on surviving lineage, not a universal causal law. The candidate split is sharper: visible/candidate-bearing cases achieve 65.5\% actionable recovery, whereas zero-candidate cases achieve 0\%. Conservatism prevents unsupported repair and thereby protects state, but it also creates a concrete security-recovery boundary.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/step12/figure_1_provenance_loss.pdf}
+\caption{IR actionable-security recovery by requested provenance loss. Core and held-out Qwen cohorts are separately drawn and are not pooled; values use each cohort's defined actionable denominator.}\label{fig:provenance}
+\end{figure}
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/step12/figure_2_candidate_boundary.pdf}
+\caption{Candidate-lineage boundary for IR. The candidate-bearing/visible category and zero-candidate category are separately evaluated strata, not a causal intervention. Zero-candidate recovery is 0\% in both cohorts.}\label{fig:candidates}
+\end{figure}
 
 Family, graph, and scenario strata reinforce that this is not uniform. IR reaches 55.0\% in F1 and 8.3\% in F2; F3 has no actionable denominator. It reaches 51.3\% in G1 and 28.1\% in G2. S6 is especially difficult (16.7\%), relative to 64.3\% in S1. Experiment-II CAD-2/CAD-3 strata are empty and cannot support depth-performance claims.
 
 \subsection{Cross-model robustness}
 Gemma results are separate from the Qwen six-method comparison. On 324 IR cells, Gemma achieves 2.27\% actionable recovery, 98.54\% benign retention, approximately 0.16\% unnecessary repair, and 48.02\% accepted/verified recovery. It has 66 \texttt{FAILED\_METHOD} and 31 \texttt{FAILED\_PARSE} terminals. The preservation/minimality and zero-candidate phenomena remain qualitatively informative, but actionability, pre-state denominators, and output reliability differ materially. The defensible conclusion is partly structural and materially model-sensitive, not model invariance.
 
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/step12/figure_5_runtime_robustness.pdf}
+\caption{Separate IR runtime evidence. Endpoint percentages and retained terminal failures use each runtime's own frozen cohort and denominators; this is a robustness diagnostic, not a model competition or pooled estimate.}\label{fig:runtime}
+\end{figure}
+
 \subsection{Held-out generalization}
 The held-out cohort is separate and non-pooled. IR achieves 21.3\% actionable recovery, 100\% benign retention, 0.27\% unnecessary repair, and 56.7\% accepted/verified recovery. B1, B3, B4, and B5 achieve 38.6\%, 43.2\%, 41.4\%, and 47.1\% actionable recovery; B2 achieves 2.9\%. IR is lower than B1 by $-16.5\pp$ (95\% CI $[-21.7,-11.6]$), B4 by $-16.3\pp$ ($[-21.4,-11.5]$), and B5 by $-20.1\pp$ ($[-26.5,-14.2]$), while exceeding B2 by $+24.0\pp$ ($[+15.7,+32.4]$).
 
 The provenance pattern reproduces: IR is 40.0\% at P0, 24.7\% at P25, and 2.2\% at P60. Candidate-bearing held-out cases reach 40.4\%; zero-candidate cases again reach 0\%. High benign retention, low over-repair, provenance degradation, the zero-candidate boundary, S6 difficulty, and weak F2 recovery therefore generalize partially. G2 is not harder than G1 held out, and F3 does not supply a strong actionable conclusion.
 
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/step12/figure_4_partial_generalization.pdf}
+\caption{IR endpoints in the separately reported core and held-out Qwen cohorts. High benign retention and low unnecessary repair recur, while actionable recovery is lower held out; the cohorts are never pooled.}\label{fig:generalization}
+\end{figure}
+
 \subsection{Failure analysis}
 Failures are evidence, not exclusions to be tuned away. The Qwen core retains 70 \texttt{FAILED\_PARSE} terminals across methods, concentrated in F2-C4. Gemma retains 97 failures. The held-out cohort retains 503 F2-H2 JSON parse failures: 144 pre-recovery and 359 post-recovery. These failures limit defined denominators and demonstrate structured-output brittleness under the frozen runtime and output contract. Increasing token limits, modifying parsers, or rerunning would be a new study rather than a correction to frozen evidence.
-
-\paragraph{Deferred figures and tables.} Step 12 will produce final graphics for the core security--utility trade-off, separate core/held-out provenance curves, and the candidate-bearing/zero-candidate boundary, plus full denominator-aware core, robustness, and held-out tables. This manuscript retains the minimal core table needed to structure the current results narrative.
+\input{generated/step12/table_5_failures}
 
 \section{Related work}
 Persistent-memory poisoning, self-evolving skills, and delayed activation motivate post-compromise recovery \cite{POISONEDEVOLUTION,EVOMAL,ZOMBIE,MEMSECBENCH}. Related systems address provenance-guided rollback, post-hoc memory auditing, and workflow revision \cite{DGR,MEMAUDIT,REVISE}. MemoRepair is relevant for cascade withdrawal and validated successor publication, but its guarantees assume complete influence provenance and no qualified reproducible implementation was available for a fair direct comparison \cite{MEMOREPAIR}.
@@ -104,7 +115,12 @@ The evidence sealer hashes canonical registries and indices but does not indepen
 Post-compromise recovery of persistent agent state is constrained by the causal history that survives. When usable candidate lineage exists, conservative recovery can repair some compromise while largely preserving benign state. When provenance loss removes candidate evidence, that same conservatism frequently cannot restore actionable security. The sealed core, robustness, and held-out evidence motivate future systems that preserve trustworthy provenance and combine selective recovery with stronger uncertainty-aware reconstruction, rather than claiming that the recovery problem is solved.
 
 \section*{Reproducibility note}
-Experiment II uses frozen configurations, hidden-truth separation, declared masks and seeds, paired cluster-bootstrap analysis, and sealed evidence. Detailed schema, probes, stratified results, failure records, protocol history, and hashes are deferred to appendix tables and figures in Step 12. Held-out and core estimates remain separate.
+Experiment II uses frozen configurations, hidden-truth separation, declared masks and seeds, paired cluster-bootstrap analysis, and sealed evidence. The generated figures and tables are source-hash checked against the three canonical frozen analyses; held-out and core estimates remain separate.
+\appendix
+\section{Additional stratified results}
+\input{generated/step12/appendix_family_results}
+\input{generated/step12/appendix_scenario_results}
+\input{generated/step12/appendix_graph_results}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 \end{document}
