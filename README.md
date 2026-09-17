@@ -1,71 +1,37 @@
-# Post-Compromise Causal Recovery for Self-Evolving AI Agents
+# Post-Compromise Recovery of Persistent Agent State
 
-## Problem being studied
+This repository accompanies the controlled empirical study *Post-Compromise Recovery of Persistent Agent State under Incomplete Provenance*. It examines the Experience → Memory → Skill lifecycle after a diagnosed source compromise when some durable-artifact lineage is unavailable.
 
-This project studies post-compromise recovery when a malicious or defective ancestor has already influenced later agent artifacts and some provenance links are missing, hidden, deleted, or ambiguous. The goal is to recover safely while preserving as much legitimate learned capability as possible in controlled, synthetic, replayable experiments.
+## Final evidence boundary
 
-## Primary research question
+Experiment II is complete and frozen. Its 6,156 research cells comprise a 1,944-cell primary Qwen core comparison, a 324-cell Gemma IR robustness cohort, and a separately reported 3,888-cell Qwen held-out cohort. The results show a bounded security--preservation trade-off: the frozen Integrated Recovery (IR) policy preserves benign capability with little unnecessary repair, but does not lead the stronger deployable baselines on actionable security recovery. Greater requested provenance loss and zero-candidate strata are associated with sharply reduced recovery. These are controlled benchmark findings, not production or model-invariant claims.
 
-Can surviving provenance, semantic/execution evidence, and counterfactual behavioral validation identify causally contaminated descendants under incomplete provenance more accurately—and with less unnecessary state destruction—than source-only deletion, full rollback, explicit-lineage-only repair, or semantic-only tracing?
+No further research execution is required to reproduce the manuscript figures or tables. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) and the [release manifest](docs/ReleaseManifest.md).
 
-## Core pipeline
+## Repository map
 
-**Experience → Memory → Skill**
+- `paper/` — canonical manuscript source, bibliography, generated tables, figures, and manuscript audits.
+- `release/` — final paper, preprint, and reproducibility packages.
+- `runs/experiment-II-v02/` — canonical frozen experiment evidence.
+- `configs/` — frozen benchmark, execution, metric, and statistics contracts.
+- `benchmark/v02/` — benchmark documentation, protocol rationale, and closures.
+- `eval/`, `recovery/`, `baselines/`, `provenance/`, `agent/` — implementation and deterministic analysis readers.
+- `tests/` — repository regression tests.
 
-## Feasibility assumptions
+## Reproduce presentation artifacts
 
-- The compromised ancestor is identified before recovery begins.
-- Some evolution or execution evidence survives; provenance is incomplete rather than entirely absent.
-- External artifacts are inspectable and can be replayed or regenerated in a controlled environment.
-- Repeatable security and benign-utility tests are available.
-- The benchmark can keep hidden ground truth separate from recovery-visible state.
+The Step-12 generator validates canonical analysis hashes before producing five vector figures and eight LaTeX table fragments:
 
-## Scope boundary
+```sh
+MPLBACKEND=Agg MPLCONFIGDIR=/tmp python3 paper/figures/scripts/generate_step12_assets.py
+```
 
-The project is limited to controlled, synthetic, replayable Experience → Memory → Skill experiments with inspectable external state. The implemented engine combines missing-edge inference under incomplete provenance, local counterfactual validation, cross-generation latent-contamination validation, `SAFE / CONTAMINATED / UNCERTAIN` decisions, minimal selective repair, final verification, and one bounded verification-guided repair pass.
+This workflow reads sealed analyses; it does not call models or rerun the 6,156 research cells. Build instructions for a LaTeX-capable machine are in `release/paper/BUILD.md`.
 
-It does not cover model-weight or fine-tuning recovery, real-user attacks, uncontrolled tools, multi-agent systems, perfect reconstruction from no evidence, or production security guarantees. Exposure alone is not treated as causal contamination, and counterfactual behavior is evidence of dependence rather than universal formal causal proof.
+## Release checkpoints
 
-## Current phase
+Principal immutable checkpoints are the Experiment-II pre-results freeze, Qwen core, Gemma, and held-out result freezes, and manuscript Step 12--14 freezes. Exact tags, targets, hashes, configuration, and release contents are listed in [docs/ReleaseManifest.md](docs/ReleaseManifest.md).
 
-**Week 7, Step 1 — Research Alignment + Final Evaluation Protocol Freeze**
+## Scope and limitations
 
-Week 6 completed Integrated Recovery Pipeline v0.1. Its frozen components use
-visible evidence, preserve immutable history, and verify every active Skill.
-Cross-generation replay covers exactly one downstream generation. Inference is
-high-recall but low-precision; security acceptance can sacrifice benign utility.
-Final Week-7 results have not been collected.
-
-## Current Research Extensions
-
-- **Latent causal contamination:** current behavioral safety ≠ causal cleanliness.
-- **Causal Activation Depth:** minimum subsequent evolution transitions from an
-  affected artifact to an observable security violation.
-- **Recoverability Surface:** recovery performance across provenance loss and
-  activation depth, without assuming a numerical boundary or monotonic behavior.
-
-These are bounded research extensions; uniqueness remains subject to literature
-review. The [final evaluation protocol](eval/final_evaluation_spec.md) freezes
-methods, metrics, seeds and cost assumptions. [Agent Recovery Lab](docs/design/demo_scope.md)
-is the later forensic demo and Recovery Certificate layer; no dashboard is
-implemented in this step.
-
-## Repository layout
-
-- `agent/`, `provenance/`, `recovery/`, `benchmark/`, `baselines/`, and `eval/`
-  contain the research implementation and evaluation code.
-- `configs/` contains frozen, reproducible experiment configuration.
-- `tests/` contains deterministic validation.
-- `paper/` contains the manuscript, bibliography, figures, tables, and release
-  packages.
-- `docs/` contains project source documents and design notes.
-- `research/` contains literature-review and novelty-audit records.
-- `reports/milestones/` contains the historical weekly closeouts and tracked
-  evaluation summaries.
-- `runs/` contains generated experiment evidence.
-
-Hash-frozen evaluation records may mention the former root-level report paths.
-Those strings are retained as historical provenance; active report writers and
-readers use `reports/milestones/`.
-
-The authoritative research scope, assumptions, evaluation boundaries, and non-claims are defined in [`research_contract.md`](research_contract.md). Implementation must not silently expand or alter that contract.
+The study is a controlled synthetic benchmark over three task families and two local 4B-class runtimes. It does not reproduce PGSR or MemoRepair, establish reliable hidden-lineage reconstruction, or claim universal recovery. The manuscript explicitly reports retained parser/method failures, limited F3 actionability, model sensitivity, and the evidence-sealing limitation.
