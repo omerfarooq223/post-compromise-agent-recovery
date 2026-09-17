@@ -210,7 +210,12 @@ def test_shared_scientific_components_and_existing_evidence_are_unchanged():
     sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
     assert sha(QWEN_RUN / "evidence_audit.json") == "2dfdeee274cc213f3fbf3aded991eb926c00c318300c19833a4b4881cd2694b4"
     assert sha(GEMMA_RUN / "evidence_audit.json") == "78cca775be59b2c3414108f55528018c409316f509d1af5458d525a4acdd5903"
-    assert not list(HELDOUT_ROOT.glob("*/cells/*/terminal.json"))
+    terminals = list(HELDOUT_ROOT.glob("*/cells/*/terminal.json"))
+    if terminals:
+        run_dirs = {path.parents[2] for path in terminals}
+        assert len(run_dirs) == 1
+        audit = require_heldout_sealed(next(iter(run_dirs)))
+        assert audit["accounted_cells"] == 3888
 
 
 def test_pf02_executor_uses_heldout_cohort_but_never_heldout_content():

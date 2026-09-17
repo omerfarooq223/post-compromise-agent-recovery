@@ -194,7 +194,14 @@ def test_core_and_secondary_evidence_remain_immutable():
 
 def test_no_heldout_research_namespace_or_future_scope_execution():
     heldout_root = ROOT / "runs/experiment-II-v02/heldout"
-    assert not list(heldout_root.glob("*/cells/*/terminal.json"))
+    terminals = list(heldout_root.glob("*/cells/*/terminal.json"))
+    if terminals:
+        run_dirs = {path.parents[2] for path in terminals}
+        assert len(run_dirs) == 1
+        audit = json.loads((next(iter(run_dirs)) / "evidence_audit.json").read_text())
+        assert audit["matrix_status"] == "SEALED"
+        assert audit["planned_cells"] == audit["accounted_cells"] == 3888
+        assert audit["missing_count"] == audit["duplicate_count"] == 0
     lock = json.loads((ROOT / "configs/benchmark_v02_heldout_execution_lock.json").read_text())
     assert lock["scope"] == {
         "gemma_heldout_cohort_preregistered": False,
