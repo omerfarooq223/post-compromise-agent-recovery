@@ -222,3 +222,19 @@ Qwen tag/digest, the dedicated held-out research authorization, a new direct
 run namespace, and start from cell 1. Step 9B itself executes zero held-out
 research cells. EXT1, Experiment III, and paper modification remain outside
 scope.
+
+## Step 9C held-out completion handoff
+
+**Status: `STEP9_HELDOUT_COMPLETE_SEALED`.** The canonical held-out run is
+`runs/experiment-II-v02/heldout/step9-heldout-qwen-20260913-v1`, executed at
+HEAD `708703a4e0bff2be6315277c5e7de008e2de1a67`. All 3,888 planned cells and
+36 checkpoints are accounted: 3,385 completed, 503 retained F2-H2
+`FAILED_PARSE`, zero missing, and zero duplicate terminals across 216 clusters.
+
+The held-out evidence seal is
+`77fe6484c4a7c993d1b7720650b42f6ec0d456bee00f8a53a8344b62b08f0306`
+and the canonical analysis hash is
+`d5863bcf7b81b15f3493beb508c49141629545953a8710a7a36c16dfc20e56df`.
+The analysis rebuild is byte-identical. Qwen core and Gemma hashes remain
+unchanged. EXT1 and Experiment III remain unexecuted, the paper remains
+unchanged, and every later scientific stage requires separate authorization.

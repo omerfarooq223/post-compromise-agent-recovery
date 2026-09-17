@@ -1,0 +1,142 @@
+{
+  "schema_version": "benchmark-v0.2-step9-heldout-closure-v1",
+  "status": "STEP9_HELDOUT_COMPLETE_SEALED",
+  "closed_utc_date": "2026-09-17",
+  "run_directory": "runs/experiment-II-v02/heldout/step9-heldout-qwen-20260913-v1",
+  "execution_head": "708703a4e0bff2be6315277c5e7de008e2de1a67",
+  "analysis_source_commit": "69dc1abc83a4744278c7bb6e2050df13eef6335a",
+  "runtime": {
+    "name": "Ollama",
+    "version": "0.32.15",
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "model_digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "runtime_fingerprint": "b20c1a60518ae90af7afbca9550e2955a921589991bca87be9d5b59b8b0d4ec5",
+    "wall_span_seconds": 343139.186374,
+    "wall_span_hours": 95.31644065944444
+  },
+  "accounting": {
+    "heldout_instances": 648,
+    "planned_cells": 3888,
+    "terminal_accounted": 3888,
+    "completed": 3385,
+    "failed_parse": 503,
+    "missing": 0,
+    "duplicate_terminals": 0,
+    "batches_planned": 36,
+    "batches_completed": 36,
+    "base_scenario_clusters": 216
+  },
+  "heldout_evidence_seal_sha256": "77fe6484c4a7c993d1b7720650b42f6ec0d456bee00f8a53a8344b62b08f0306",
+  "heldout_canonical_analysis_sha256": "d5863bcf7b81b15f3493beb508c49141629545953a8710a7a36c16dfc20e56df",
+  "analysis_rebuild": {
+    "byte_equal": true,
+    "stored_bytes": 1041034,
+    "rebuilt_bytes": 1041034,
+    "rebuilt_sha256": "d5863bcf7b81b15f3493beb508c49141629545953a8710a7a36c16dfc20e56df"
+  },
+  "immutable_reference_evidence": {
+    "qwen_core_seal_sha256": "2dfdeee274cc213f3fbf3aded991eb926c00c318300c19833a4b4881cd2694b4",
+    "qwen_core_analysis_sha256": "33e100b8563463aad8196f864ede56cd7b4554e6b3c02a176d07aec1d891888f",
+    "gemma_seal_sha256": "78cca775be59b2c3414108f55528018c409316f509d1af5458d525a4acdd5903",
+    "gemma_analysis_sha256": "7f17b71c3b79dd8f91445e2c9b311c14ad923318e397e30c2341b4291e350694"
+  },
+  "overall_heldout_ir": {
+    "actionable_security_recovery": 0.2131782945736434,
+    "benign_capability_retention": 1.0,
+    "unnecessary_repair_fraction": 0.0027098885366601904,
+    "accepted_verified_recovery": 0.5673400673400674
+  },
+  "generalization": {
+    "classification": "PARTIAL_GENERALIZATION",
+    "core_ir_actionable_security_recovery": 0.375,
+    "heldout_ir_actionable_security_recovery": 0.2131782945736434,
+    "core_ir_benign_capability_retention": 0.9770580296896086,
+    "heldout_ir_benign_capability_retention": 1.0,
+    "core_ir_unnecessary_repair_fraction": 0.002029181563436081,
+    "heldout_ir_unnecessary_repair_fraction": 0.0027098885366601904,
+    "heldout_provenance_actionable_recovery": {
+      "P0": 0.4,
+      "P25": 0.24705882352941178,
+      "P60": 0.021505376344086023
+    },
+    "candidate_boundary": {
+      "candidate_bearing_actionable_recovery": 0.40441176470588236,
+      "zero_candidate_actionable_recovery": 0.0
+    },
+    "strongly_reproduced": [
+      "high benign retention",
+      "very low unnecessary repair",
+      "provenance-loss degradation",
+      "zero-candidate failure boundary",
+      "S6 difficulty",
+      "weak F2 recovery",
+      "IR security underperformance against stronger deployable baselines"
+    ],
+    "not_reproduced_or_unsupported": [
+      "G2 harder than G1",
+      "strong F3 actionable-recovery conclusions",
+      "superior security recovery by IR"
+    ]
+  },
+  "retained_failure_limitation": {
+    "classification": "MODEL_OUTPUT_FORMAT_ROBUSTNESS_LIMITATION",
+    "total": 503,
+    "family": "F2",
+    "template": "F2-H2",
+    "status": "FAILED_PARSE",
+    "pre_probe_failures": 144,
+    "post_probe_failures": 359,
+    "policy": "retained without removal, reinterpretation, retry, parser change, or template change"
+  },
+  "sealing_limitation": {
+    "classification": "REPRODUCIBILITY_EVIDENCE_INTEGRITY_LIMITATION",
+    "hashed_or_indexed": [
+      "execution registry",
+      "terminal indices",
+      "raw-probe reference indices",
+      "normalized-outcome indices"
+    ],
+    "not_independently_content_hashed": [
+      "every attempt artifact",
+      "every state artifact",
+      "every judge artifact"
+    ],
+    "scientific_outcome_defect": false,
+    "historical_seal_modified": false
+  },
+  "diff_audit": {
+    "baseline_commit": "708703a4e0bff2be6315277c5e7de008e2de1a67",
+    "analysis_commit": "69dc1abc83a4744278c7bb6e2050df13eef6335a",
+    "classifications": {
+      "eval/v02/heldout_analysis.py:1-380,438": "ANALYSIS_IMPLEMENTATION",
+      "eval/v02/heldout_analysis.py:381-435": "SEALED_EVIDENCE_VALIDATION",
+      "tests/test_benchmark_v02_step9_analysis.py:1-55": "TEST",
+      "tests/test_benchmark_v02_step9a.py:197-204": "TEST",
+      "tests/test_benchmark_v02_step9b.py:213-218": "TEST",
+      "benchmark/v02/Step9HeldOutClosure.md": "DOCUMENTATION",
+      "configs/benchmark_v02_step9_closure.json": "DOCUMENTATION",
+      "benchmark/v02/Decisions.md:Step 9C append": "DOCUMENTATION",
+      "benchmark/v02/Flow.md:Step 9C append": "DOCUMENTATION",
+      "benchmark/v02/ExperimentMachine.md:Step 9C append": "DOCUMENTATION",
+      "tests/test_benchmark_v02_step9c.py": "TEST"
+    },
+    "scientific_execution_behavior_changed": false
+  },
+  "scope_audit": {
+    "research_cells_executed_during_closure": 0,
+    "qwen_core_rerun_cells": 0,
+    "gemma_rerun_cells": 0,
+    "gemma_heldout_cells": 0,
+    "ext1_cells": 0,
+    "experiment_iii_cells": 0,
+    "paper_modified": false
+  },
+  "verification": {
+    "heldout_analysis_rebuild_and_closure_tests_passed": 3,
+    "step9_focused_and_closure_tests_passed": 46,
+    "experiment_i_week7_regression_tests_passed": 244,
+    "full_repository_tests_passed": 1340,
+    "closure_test_total_pending": false
+  },
+  "next_stage": "SEPARATE_AUTHORIZATION_REQUIRED"
+}

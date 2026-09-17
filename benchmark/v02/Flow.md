@@ -502,3 +502,21 @@ frozen Step-9A held-out plan cell
 Step 9B exercises this path through no-model descriptor audits and excluded
 PF02 fixtures only. The canonical held-out runner requires a distinct future
 research authorization and cannot select core, Gemma, EXT1, or Experiment III.
+
+## Step-9C completed held-out closure flow
+
+```text
+frozen six-template held-out cohort
+  -> complete 3,888-cell primary-Qwen execution
+  -> exact 3,888-terminal / 36-checkpoint held-out seal
+  -> deterministic frozen held-out analysis rebuild
+  -> byte equality with canonical held-out analysis
+  -> independent, non-pooled core/held-out comparison
+  -> PARTIAL_GENERALIZATION conclusion
+  -> STEP9_HELDOUT_COMPLETE_SEALED results freeze
+```
+
+This closure path makes no model call and executes no research cell. It cannot
+retune F2/F3 semantics, prompts, parsers, inference, repair, probes, judges,
+metrics, or statistics. EXT1 and Experiment III remain unexecuted, and the
+paper remains unchanged.

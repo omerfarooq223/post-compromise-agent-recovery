@@ -578,3 +578,31 @@ Held-out analysis remains closed until that seal is complete, and any later
 core comparison is explicitly non-pooled. Because this amendment follows known
 core and Gemma results, every permitted change is representation or
 orchestration only; result-informed scientific change remains prohibited.
+
+## Step 9C held-out evidence closure decision
+
+The complete 3,888-cell held-out matrix is sealed and its deterministic
+analysis rebuild is byte-identical to the canonical artifact. The held-out
+result is interpreted as partial rather than full generalization because high
+benign retention, very low unnecessary repair, provenance-loss degradation,
+the zero-candidate boundary, S6 difficulty, and weak F2 recovery reproduced,
+while actionable security recovery fell from 37.5% in core to 21.3% held out.
+G2 difficulty did not reproduce, and the F3 held-out templates did not provide
+a populated actionable denominator.
+
+The project therefore abandons any claim that IR provides superior overall
+security recovery. Preservation and minimality remain a major positive result:
+held-out benign retention is 100% and unnecessary repair is approximately
+0.27%. The zero-candidate branch's 0% actionable recovery, compared with 40.4%
+for candidate-bearing IR, is retained as a concrete recoverability boundary
+under incomplete visible provenance rather than repaired through hidden truth
+or threshold changes.
+
+No F2, F3, or held-out-template semantic is changed after observing results.
+All 503 F2-H2 JSON parse failures remain evidence of model/output-format
+robustness; prompts, parsers, retries, and generation settings remain frozen.
+Likewise, the existing sealer is not strengthened retroactively. Its lack of
+independent content hashes for every attempt, state, and judge artifact is
+recorded as a reproducibility/evidence-integrity limitation, not a scientific
+outcome defect. Future experiments may preregister stronger content-addressed
+sealing, but Step 9 remains unchanged.
