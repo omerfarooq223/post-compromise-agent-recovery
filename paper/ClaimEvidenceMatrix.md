@@ -1,4 +1,4 @@
-# Claim–Evidence Matrix — Step 11
+# Claim–Evidence Matrix — Step 13
 
 | Claim | Supporting experiment | Canonical artifact/field | Strength | Manuscript location |
 |---|---|---|---|---|
@@ -27,3 +27,21 @@
 | Fig. 4 | Core versus held-out IR endpoints | Core/held-out overall IR fields | Separate templates/cohorts; no pooled estimate | Held-out generalization |
 | Fig. 5 / Table 5 | Runtime endpoints and retained failures | Gemma `overall`, terminal counts; core failure fields | Distinct runtime cohorts/denominators; not a competition | Robustness/failures |
 | Appendix Tables | Family, scenario, and graph strata | Core/held-out/Gemma stratified fields | Dashes are undefined denominators, not zeros; no pooling | Appendix |
+
+## Step 13 major-claim completion
+
+| Claim / location | Experiment and canonical source | Exact evidence | Classification | Interpretation boundary / linked asset |
+|---|---|---|---|---|
+| Incomplete durable lineage makes selective recovery difficult; exposure differs from contamination | Design + core/held-out | `benchmark_spec_v0.2.md`; evaluator-only truth boundary | SUPPORTED_STRONG | Controlled benchmark formulation, not production prevalence |
+| IR preserves benign capability with little unnecessary repair but has lower primary security recovery than B1/B4/B5 | Core Qwen | Core `overall_by_method`, paired effects | SUPPORTED_STRONG | Defined actionable denominators; Table~`tab:core`, `tab:effects`, Fig.~`fig:tradeoff` |
+| Greater requested loss coincides with reduced IR actionable recovery | Core + held-out Qwen | `stratified.provenance_loss_requested` | SUPPORTED_STRONG | Separate cohorts; descriptive association, not universal causal law; Fig.~`fig:provenance` |
+| Candidate availability is associated with greater recovery; zero-candidate strata are 0% | Core + held-out Qwen | `stratified.ir_candidate_status` | SUPPORTED_STRONG | Not a causal intervention; Fig.~`fig:candidates` |
+| F2 is weak and F3 cannot support a strong efficacy statement | Core + held-out Qwen | family strata and closure failure records | SUPPORTED_PARTIAL | F3 core/held-out actionable denominator is undefined; Appendix `tab:family` |
+| Core G2 decrease does not generalize | Core + held-out Qwen | `stratified.graph_regime` | SUPPORTED_STRONG | No general graph-size-degradation claim; Appendix `tab:graph` |
+| S6 remains difficult | Core + held-out Qwen | `stratified.scenario_id.S6` | SUPPORTED_PARTIAL | Does not establish a replicated full scenario ordering; Appendix `tab:scenario` |
+| Cross-runtime behavior is partly structural and materially model-sensitive | Qwen core + Gemma | Gemma `overall`, terminal counts; `Step8GemmaClosure.md` | INTERPRETATION_WITH_LIMITS | Distinct denominators/cohorts, not a model ranking; Fig.~`fig:runtime` |
+| Held-out results show partial, not complete, generalization | Core + held-out | `Step9HeldOutClosure.md`, overall/stratified fields | SUPPORTED_PARTIAL | Non-pooled cohorts; Fig.~`fig:generalization` |
+| Failures constrain scope and are retained | All Experiment-II cohorts | terminal counts; Step 8/9 closures | SUPPORTED_STRONG | Terminal/accounted differs from successfully completed; Table~`tab:failures` |
+| B3 is an oracle/nondeployable reference, not PGSR or MemoRepair | Frozen protocol + literature audit | `OracleMethodInputV02`; external-baseline audit | SUPPORTED_STRONG | No direct prior-work reproduction or numerical comparison |
+| PGSR and MemoRepair are not fair direct baselines on this substrate | Literature + feasibility audit | `closest_work.csv`; `ExternalBaselineFeasibilityAudit.md` | SUPPORTED_STRONG | Claims are positioning, not comparative performance |
+| The study does not establish hidden-lineage reconstruction, CAD-2/3 efficacy, model invariance, or production validity | Closures and analyses | `PublicationStrengthAudit.md`, Step 8/9 closures | SUPPORTED_STRONG | Explicit limitations, not outcome defects |
