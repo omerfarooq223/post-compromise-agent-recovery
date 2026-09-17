@@ -631,3 +631,19 @@ experimentation and prepare a limitation-forward paper from frozen evidence.
 This records no authorization to edit the manuscript, implement EXT1, or start
 Experiment III. The new audit artifacts document the bounded novelty claim,
 negative evidence, validity limitations, and decision matrix.
+
+## Step 10B experimental-phase closure decision
+
+Experimentation is closed for the current FYP manuscript because the authorized
+core, Gemma robustness, and preregistered held-out evidence are complete,
+sealed, and analyzed, while the Step-10A audit found no fair reproducible EXT1
+candidate and no mature independently sourced Experiment III design with enough
+marginal validity value. More synthetic cells would not repair the current
+external-validity limitation and would create avoidable post-results bias risk.
+
+The manuscript phase must therefore use the frozen evidence as it stands:
+preservation/minimality and provenance-sensitive recoverability are positive
+results; superior overall actionable-security recovery is not. Future work,
+including EXT1, Experiment III, or a tertiary model, requires a separate
+protocol and cannot retroactively modify Experiment II. This closure authorizes
+no paper edit by itself.

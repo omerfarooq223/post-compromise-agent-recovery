@@ -2,15 +2,34 @@
 
 ## Current research phase
 
-**FYP Strengthening Sprint — Benchmark v0.2 & Robustness**
+**MANUSCRIPT RECONSTRUCTION — Final FYP Paper**
 
 Paper: *Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete
 Provenance: A Controlled Empirical Study.* The project studies the
 **Experience → Memory → Skill** lifecycle.
 
 - Experiment I is the frozen historical Benchmark-v0.1 / Week-7 experiment.
-- Experiment II is the Benchmark-v0.2 strengthening experiment. It is designed
-  and pre-registered but **has not been executed**.
+- Experiment II is complete and frozen: 1,944 primary-Qwen core cells, 324
+  Gemma robustness cells, and 3,888 Qwen held-out cells are sealed and
+  analyzed. Its 6,156-cell evidence inventory is the main empirical basis for
+  the final manuscript.
+- Experimentation is **closed for the current manuscript**. EXT1, Experiment
+  III, and a tertiary model are not executed. Any future experiment requires a
+  separately declared protocol, authorization, pre-results freeze, and distinct
+  reporting; it must not retroactively alter Experiment II.
+
+## Manuscript reconstruction guidance
+
+The manuscript must be reconstructed from the frozen evidence and closure
+artifacts, with Experiment II as its main empirical contribution and Experiment
+I clearly labelled as historical Benchmark-v0.1 evidence. Keep core, Gemma
+robustness, and held-out results separate; do not pool core and held-out
+estimates. Report B3 as `ORACLE / NONDEPLOYABLE`, failures and undefined
+denominators explicitly, the F2/F3 and model-sensitivity limitations, and the
+evidence-sealing limitation. Do not claim superior overall actionable-security
+recovery, complete model invariance, reliable hidden-lineage reconstruction, or
+novelty for late revocation, selective replay, counterfactual as-if-never-seen
+recovery, or preservation of unaffected state.
 
 ## Source-of-truth order
 
@@ -21,6 +40,9 @@ Provenance: A Controlled Empirical Study.* The project studies the
 5. `benchmark/v02/Decisions.md` for rationale and
    `benchmark/v02/Flow.md` for execution boundaries.
 6. Implemented schemas and tests.
+7. For manuscript claims: the Experiment-II closure artifacts, especially
+   `benchmark/v02/ExperimentalPhaseClosure.md`, `Step8GemmaClosure.md`,
+   `Step9HeldOutClosure.md`, and `PublicationStrengthAudit.md`.
 
 Never silently reinterpret or weaken the research contract. The current v0.2
 sources are:

@@ -537,3 +537,19 @@ frozen Experiment-II evidence (core + Gemma + held-out)
 This is an audit-only path: zero research cells, model runs, paper edits,
 benchmark changes, or evidence changes occur. A later EXT1 or Experiment III
 requires separate design, authorization, and pre-results freeze.
+
+## Step-10B experimental-phase closure flow
+
+```text
+Experiment I (historical frozen evidence)
+  -> Experiment-II Qwen core
+  -> Gemma robustness
+  -> held-out generalization
+  -> publication-strength audit
+  -> experimental-phase closure
+  -> manuscript reconstruction
+```
+
+No new experimental execution path is added. EXT1, Experiment III, and tertiary
+model work remain future-study reservations requiring separate protocol and
+authorization.
