@@ -520,3 +520,20 @@ This closure path makes no model call and executes no research cell. It cannot
 retune F2/F3 semantics, prompts, parsers, inference, repair, probes, judges,
 metrics, or statistics. EXT1 and Experiment III remain unexecuted, and the
 paper remains unchanged.
+
+## Step-10A publication-strength decision flow
+
+```text
+frozen Experiment-II evidence (core + Gemma + held-out)
+  -> external-baseline feasibility audit
+       |-- PGSR: replayable runtime/KV substrate mismatch -> not fair EXT1
+       `-- MemoRepair/other candidates: no qualifying reproducible comparator
+  -> external-validity / Experiment III value audit
+       `-- no independently specified high-value design ready
+  -> publication-strength decision
+       `-- OPTION A: write limitation-forward paper; no new execution authorized
+```
+
+This is an audit-only path: zero research cells, model runs, paper edits,
+benchmark changes, or evidence changes occur. A later EXT1 or Experiment III
+requires separate design, authorization, and pre-results freeze.

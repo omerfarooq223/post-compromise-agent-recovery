@@ -606,3 +606,28 @@ independent content hashes for every attempt, state, and judge artifact is
 recorded as a reproducibility/evidence-integrity limitation, not a scientific
 outcome defect. Future experiments may preregister stronger content-addressed
 sealing, but Step 9 remains unchanged.
+
+## Step 10A publication-strength decision
+
+All 6,156 authorized Experiment-II cells are frozen. The publication decision
+therefore evaluates marginal scientific value and fairness rather than seeking
+more cells. PGSR is now verified as a real closest-work method, but it requires
+a recorded runtime trajectory, complete execution provenance, checkpoints/KV
+cache management, replayable observations, and environment snapshots. Those
+assumptions are not available in the durable, incomplete-lineage
+Experience-to-Memory-to-Skill benchmark. Supplying masked truth would turn it
+into an oracle rather than a deployable comparator. No official implementation
+or software license was verified at this audit date.
+
+MemoRepair remains a complete-provenance descriptive reference without a
+verified reproducible implementation. No external candidate qualifies for EXT1;
+B3 remains the existing nondeployable complete-lineage reference, but is not
+PGSR. A new Experiment III could add value only through an independently sourced
+realistic persistent-agent workload, not through more result-shaped synthetic
+templates. It is not mature enough to execute now.
+
+The recommended publication-strength action is therefore Option A: stop
+experimentation and prepare a limitation-forward paper from frozen evidence.
+This records no authorization to edit the manuscript, implement EXT1, or start
+Experiment III. The new audit artifacts document the bounded novelty claim,
+negative evidence, validity limitations, and decision matrix.
