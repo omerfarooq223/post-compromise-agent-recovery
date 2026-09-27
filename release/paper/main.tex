@@ -10,9 +10,11 @@
 \pgfplotsset{compat=1.18}
 \usepackage{tabularx}
 \usepackage{makecell}
+\usepackage{float}
 \usepackage{capt-of}
 \usepackage{placeins}
 \usepackage{balance}
+\usepackage{amssymb}
 \usepackage[hidelinks]{hyperref}
 
 % Restrained, color-blind-aware palette. All quantitative figures also use
@@ -48,8 +50,8 @@
 \begin{tabular}{@{}>{\centering\arraybackslash}p{0.30\textwidth}
                 >{\centering\arraybackslash}p{0.30\textwidth}
                 >{\centering\arraybackslash}p{0.30\textwidth}@{}}
-\normalsize Hasaan Ahmad &
 \normalsize Muhammad Umar Farooq &
+\normalsize Hasaan Ahmad &
 \normalsize Shaista Habib\\[-1.0ex]
 \footnotesize\textit{Department of Artificial Intelligence} &
 \footnotesize\textit{Department of Artificial Intelligence} &
@@ -60,8 +62,8 @@
 \footnotesize Lahore, Pakistan &
 \footnotesize Lahore, Pakistan &
 \footnotesize Lahore, Pakistan\\[-1.0ex]
-\scriptsize hasaanahmad021@gmail.com &
 \scriptsize momerfarooq223@gmail.com &
+\scriptsize hasaanahmad021@gmail.com &
 \scriptsize shaista.habib@umt.edu.pk\\[2ex]
 \end{tabular}}
 }
@@ -69,11 +71,7 @@
 \maketitle
 
 \begin{abstract}
-Persistent agents can retain compromised influence in derived memories and skills even after the initiating source has been diagnosed. Recovering such state is difficult when historical provenance is incomplete: exposure does not by itself establish contamination, and missing lineage can make the affected closure only partially observable. We study this problem through Benchmark-v0.2, a controlled persistent-state benchmark with evaluator-only hidden truth, explicit provenance masking, false-exposure controls, medium and larger provenance graphs, and separate held-out templates. The benchmark compares six recovery strategies, including source isolation, snapshot rollback, explicit-graph repair, semantic tracing, a complete-lineage oracle reference, and a frozen Integrated Recovery (IR) policy.
-
-In the primary sealed Qwen cohort, IR achieves 37.5\% actionable security recovery, 97.7\% benign capability retention, and 0.20\% unnecessary repair. Recovery degrades sharply as requested provenance loss increases, falling from 67.7\% at P0 to 9.1\% at P60. Candidate-bearing cases recover at 65.5\%, whereas zero-candidate actionable cases recover at 0\%, revealing a clear recoverability boundary when surviving evidence cannot justify a repair target. A separate held-out Qwen cohort partially reproduces this pattern, with 21.3\% actionable recovery, 100\% benign retention, and 0.27\% unnecessary repair. A second local runtime, Gemma 3 4B, shows substantially lower actionable recovery (2.27\%) together with higher execution failure rates, indicating meaningful model sensitivity.
-
-Overall, the study identifies a bounded security--preservation trade-off under incomplete provenance: conservative recovery can preserve benign state and avoid collateral change, but reliable security restoration deteriorates sharply when usable lineage disappears.
+Persistent agents can retain compromised influence in derived memories and skills even after the initiating source has been diagnosed. Recovering such state is difficult when historical provenance is incomplete: exposure does not by itself establish contamination, and missing lineage can make the affected closure only partially observable. We study this problem through Benchmark-v0.2, a controlled persistent-state benchmark with evaluator-only hidden truth, explicit provenance masking, false-exposure controls, medium and larger provenance graphs, and separate held-out templates. The benchmark compares six recovery strategies, including source isolation, snapshot rollback, explicit-graph repair, semantic tracing, a complete-lineage oracle reference, and a frozen Integrated Recovery (IR) policy. In the primary sealed Qwen cohort, IR achieves 37.5\% actionable security recovery, 97.7\% benign capability retention, and 0.20\% unnecessary repair. Recovery declines sharply as requested provenance loss increases, from 67.7\% at P0 to 9.1\% at P60. Candidate-bearing cases recover at 65.5\%, whereas zero-candidate actionable cases recover at 0\%, revealing a clear recoverability boundary when surviving evidence cannot justify a repair target. A separate held-out Qwen cohort partially reproduces this pattern, with 21.3\% actionable recovery, 100\% benign retention, and 0.27\% unnecessary repair. A second local runtime, Gemma 3 4B, shows substantially lower actionable recovery (2.27\%) together with higher execution failure rates, indicating meaningful model sensitivity. Overall, the study identifies a bounded security--preservation trade-off under incomplete provenance: conservative recovery can preserve benign state and limit collateral change, while actionable security recovery deteriorates sharply as usable lineage disappears.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -87,7 +85,7 @@ The post-compromise setting creates two opposing risks. First, deleting every ar
 
 Complete-provenance recovery and replay systems offer a natural ideal when the necessary history exists. Dependency-guided rollback, memory repair, workflow revision, selective re-execution, and execution-state unlearning all exploit recorded dependencies or replayable state to limit collateral rollback \cite{DGR,MEMOREPAIR,REVISE,RETRO,PGSR}. The closest conceptual prior work is PGSR, which performs selective execution-state unlearning using recorded runtime provenance together with replayable checkpoint state \cite{PGSR}. Our setting examines the complementary regime in which durable agent state survives but parts of the historical lineage and replay substrate do not. Some true Experience $\rightarrow$ Memory $\rightarrow$ Skill relationships are therefore hidden from the deployable method, while evaluator-only truth is retained solely for scoring. The central question is not whether complete lineage is useful, but what recovery remains possible after the evidence required to identify that lineage has partially disappeared.
 
-The novelty of this study is the recovery regime and its controlled measurement. We explicitly separate complete benchmark-owned lineage from the provenance available to recovery, distinguish causal contamination from mere exposure, and evaluate recovery only on cases that are observably unsafe before intervention. This design makes it possible to measure a question that complete-provenance recovery does not expose directly: how much selective recovery remains achievable
+The novelty of this study is the recovery regime and its controlled measurement. This distinction is summarized against the closest recovery-oriented work in Table~\ref{tab:related-comparison}. We explicitly separate complete benchmark-owned lineage from the provenance available to recovery, distinguish causal contamination from mere exposure, and evaluate recovery only on cases that are observably unsafe before intervention. This design makes it possible to measure a question that complete-provenance recovery does not expose directly: how much selective recovery remains achievable
 after the evidence needed to identify affected descendants has been partially lost. Benchmark-v0.2 further tests this question across multiple task families, graph regimes, provenance-loss levels, held-out templates, and two local model runtimes.
 
 % ============================================================
@@ -113,10 +111,10 @@ after the evidence needed to identify affected descendants has been partially lo
   benign/.style={box,minimum width=2.20cm,fill=paperlightteal,draw=paperteal!85!black},
   truth/.style={box,minimum width=3.35cm,fill=paperlightorange,draw=paperorange!90!black},
   visible/.style={box,minimum width=3.35cm,fill=paperlightblue,draw=paperblue!90!black},
-  process/.style={box,minimum width=2.30cm,fill=paperlightblue,draw=paperblue!85!black},
-  action/.style={box,minimum width=2.45cm,fill=paperlightteal,draw=paperteal!85!black},
-  zero/.style={box,minimum width=2.55cm,fill=paperlightorange,draw=paperorange!90!black},
-  score/.style={box,minimum width=2.95cm,fill=papergold!14,draw=papergold!80!black},
+  process/.style={box,minimum width=2.05cm,fill=paperlightblue,draw=paperblue!85!black},
+  action/.style={box,minimum width=2.20cm,fill=paperlightteal,draw=paperteal!85!black},
+  zero/.style={box,minimum width=2.35cm,fill=paperlightorange,draw=paperorange!90!black},
+  score/.style={box,minimum width=2.65cm,fill=papergold!14,draw=papergold!80!black},
   decision/.style={
     diamond,
     aspect=2.1,
@@ -147,7 +145,7 @@ after the evidence needed to identify affected descendants has been partially lo
 \node[benign]      (eb) at (1.35,3.98) {Benign\\Experience};
 \node[benign]      (m2) at (4.18,3.98) {Exposed but\\benign memory};
 \node[compromised] (s2) at (7.00,4.72) {Affected Skill $S_2$};
-\node[benign]      (s3) at (7.00,3.24) {Benign skill};
+\node[benign]      (s3) at (7.00,3.82) {Benign skill};
 
 \draw[vedge] (ec.east) -- node[above=1pt,font=\tiny]{visible provenance} (m1.west);
 \draw[vedge] (m1.east) -- (s1.west);
@@ -204,14 +202,14 @@ after the evidence needed to identify affected descendants has been partially lo
 \node[anchor=west,font=\footnotesize\bfseries] at (0.25,2.75)
   {(c) Frozen recovery and evaluation workflow};
 
-\node[process]  (inp)   at (1.45,1.68) {Diagnosed source\\+ visible state};
-\node[process]  (cand)  at (4.20,1.68) {Candidate-lineage\\construction};
-\node[decision] (dec)   at (6.95,1.68) {Candidate\\available?};
-\node[process]  (cf)    at (9.40,2.10) {Counterfactual\\validation};
-\node[action]   (act)   at (11.95,2.10) {Preserve / Quarantine\\Regenerate / Rollback};
-\node[process]  (ver)   at (14.45,2.10) {Post-repair\\verification};
-\node[zero]     (zero)  at (9.35,0.78) {Zero-candidate branch\\Preserve / no repair};
-\node[score,minimum height=1.72cm] (score) at (16.40,1.40)
+\node[process]  (inp)   at (1.30,1.68) {Diagnosed source\\+ visible state};
+\node[process]  (cand)  at (3.80,1.68) {Candidate-lineage\\construction};
+\node[decision] (dec)   at (6.05,1.68) {Candidate\\available?};
+\node[process]  (cf)    at (8.35,2.10) {Counterfactual\\validation};
+\node[action]   (act)   at (10.85,2.10) {Preserve / Quarantine\\Regenerate / Rollback};
+\node[process]  (ver)   at (13.30,2.10) {Post-repair\\verification};
+\node[zero]     (zero)  at (8.55,0.78) {Zero-candidate branch\\Preserve / no repair};
+\node[score,minimum height=1.72cm] (score) at (15.95,1.40)
   {\textbf{Evaluator-only scoring}\\
    Actionable security\\
    Benign retention\\
@@ -252,38 +250,130 @@ only after recovery for evaluation.
 Our contributions are fourfold. First, we introduce Benchmark-v0.2, a controlled \pipeline{} recovery benchmark that separates evaluator-only complete lineage from recovery-visible provenance and includes explicit provenance masking, genuine false-exposure controls, multiple task families, two graph regimes, and disjoint held-out templates. Second, we provide a common evaluation framework for six recovery strategies spanning source isolation, snapshot rollback, explicit-graph repair, semantic tracing, complete-lineage closure, and selective Integrated Recovery. Third, we identify a reproducible recoverability boundary: actionable recovery decreases sharply as provenance disappears and reaches zero for actionable zero-candidate cases in both Qwen cohorts, while conservative recovery retains very high benign capability. Fourth, we test the persistence of these phenomena on held-out templates and a second model runtime, separating recurring provenance-dependent effects from model-sensitive recovery magnitude and execution reliability.
 
 \section{Background and Related Work}
-\subsection{Persistent agent state and poisoning}  
+\subsection{Persistent Agent State and Poisoning}  
 Persistent external memory and reusable skills are established design patterns for agents that learn across interactions. Reflexion demonstrates episodic linguistic memory for repeated decision making, while Voyager develops a persistent executable skill library for open-ended embodied learning \cite{REFLEXION,VOYAGER}. Both have appeared in peer-reviewed venues and provide representative examples of durable agent state. Security research has subsequently shown that such persistence can become an attack surface. AgentPoison and MINJA demonstrate memory or knowledge-base poisoning without model-weight modification, while Agent Security Bench places memory poisoning within a broader evaluation of attacks and defenses against LLM-based agents \cite{AGENTPOISON,MINJA,ASB}.
 
 Self-evolving systems sharpen the problem because harmful influence can be transformed rather than merely copied. PoisonedEvolution studies poisoned trajectories that become reusable instructions, EvoMal examines self-propagating malicious skills, and Zombie Agents studies persistent self-reinforcing injections \cite{POISONEDEVOLUTION,EVOMAL,ZOMBIE}. Plant, Persist, Trigger and Hidden in Memory further motivate the distinction between currently passing state and later harmful activation \cite{PLANT,HIM}. MemSecBench connects poisoning, persistence, consequence, and repair, including benign-memory preservation \cite{MEMSECBENCH}. These studies motivate post-compromise evaluation over durable derived state rather than only immediate prompt responses.
 
-\subsection{Post-hoc auditing, attribution, and recovery}
+\vspace{-1.35\baselineskip}
+\subsection{Post-hoc Auditing, Attribution, and Recovery}
 Several systems address complementary pieces of the recovery problem. MemAudit combines replay-based attribution with structural anomaly signals for suspicious memories \cite{MEMAUDIT}. Causal Agent Replay uses counterfactual forward interventions for trajectory-failure attribution \cite{CAR}. HANSARD emphasizes runtime witnesses and evidence ceilings for forensic attribution in autonomous systems \cite{HANSARD}. CaSKG and MemMark study candidate skill graphs and state-evolution attribution, respectively, although their primary goals are retrieval or attribution rather than post-compromise cleansing \cite{CASKG,MEMMARK}.
 
 Dependency-aware recovery has foundations both in systems research and in recent agent-memory work. RETRO demonstrated selective re-execution after intrusion by recording execution dependencies and replaying affected actions while preserving unrelated changes \cite{RETRO}. More recent agent-oriented work applies related ideas to persistent learned state: Dependency-Guided Rollback Repair traces runtime provenance from diagnosed faulty memories, MemoRepair performs cascade repair over influence provenance, and REVISE performs validity-guided selective recovery in structured agent workflows \cite{DGR,MEMOREPAIR,REVISE}. These approaches establish the value of recorded dependency information; our study focuses on the regime in which part of that information has already been lost.
 
-\subsection{Bounded validation and evidence limits}
+Recent work also studies minimal repair selection once an execution dependency structure is available. Li et al. formulate Minimal Repair Family Recovery and introduce Graph-Constrained Joint Replay, which
+constructs graph-feasible singleton and pair interventions and verifies them through counterfactual replay \cite{MRFR}. Their results show that singleton interventions can miss jointly necessary repair sets. The method, however, relies on the observed dependency graph to preserve the influence paths relevant to candidate screening; its reported recovery degrades when those edges are hidden. This makes it complementary to our setting, where degradation of the recovery-visible lineage is itself an experimental variable.
+
+\vspace{-0.45\baselineskip}
+\subsection{Bounded Validation and Evidence Limits}
 The interpretation of bounded evidence has established foundations in causal inference, model checking, and runtime verification \cite{PEARL,BMC,RUNTIMEVERIFICATION}. These lines of work distinguish what can be concluded from available interventions or finite observations from properties requiring stronger assumptions or unbounded evidence. Counterfactual reasoning and repeated validation also appear in newer agent systems: CHILL-Harness allocates counterfactual reasoning across long-horizon routes, while CIPHER-A revalidates incident-response actions against evolving adversarial state \cite{CHILL,CIPHERA}. Our five-repetition counterfactual step uses this principle in a narrower setting: it supplies bounded behavioral evidence for an artifact-level recovery decision rather than a proof of historical causality.
 
 EvoUndo, CaSKG, and MemMark provide additional context for recoverability checks, candidate skill graphs, and state-evolution attribution \cite{EVOUNDO,CASKG,MEMMARK}. The public AEGIS-Care capstone proposal likewise combines incomplete-lineage candidate discovery, replay, rebuilding, and verification in a recovery-oriented workflow \cite{AEGIS}. We treat these systems as architectural or methodological context rather than as experimentally reproduced baselines. Work on multi-agent propagation and depth-sensitive prompt injection further illustrates that ``depth'' can refer to different mechanisms and should not be conflated with our graph/provenance conditions \cite{LIU,DEPTH}.
 
-\subsection{Closest conceptual work and distinction}
+\vspace{-0.85\baselineskip}
+\subsection{Closest Conceptual Work and Distinction}
 PGSR is the closest conceptual prior work. It performs execution-state unlearning using recorded artifact-level runtime provenance, checkpoint/KV-cache state, and sanitized suffix replay \cite{PGSR}. That design demonstrates the value of selective replay when the execution substrate needed for replay is available. Our benchmark asks a different question: what happens when durable artifact state survives but the historical lineage and replay state that enable complete selective replay are themselves incomplete? PGSR and our study therefore address complementary operating regimes: PGSR studies selective recovery when runtime provenance and replay state are available, whereas our benchmark studies recovery when durable state survives but parts of that recovery substrate are missing. B3 serves only as the benchmark's complete-lineage reference.
 
-The novelty lies in the incomplete-provenance recovery regime itself: Our contribution is complementary to complete-provenance and selective-replay recovery. The distinguishing setting is \emph{post-compromise recovery after provenance loss}: complete historical lineage remains available only to the evaluator, while the recovery procedure must act from surviving durable state and partial evidence. Within this setting we explicitly separate exposure from causal contamination and quantify how candidate availability, provenance loss, preservation, and actionable security interact. The resulting recoverability boundary is the principal empirical contribution of the study.
+Our contribution is complementary to complete-provenance and selective-replay recovery. The distinguishing setting is \emph{post-compromise recovery after provenance loss}: complete historical lineage remains available only to the evaluator, while the recovery procedure must act from surviving durable state and partial evidence. Within this setting we explicitly separate exposure from causal contamination and quantify how candidate availability, provenance loss, preservation, and actionable security interact. The resulting recoverability boundary is the principal empirical contribution of the study.
+
+Table~\ref{tab:related-comparison} summarizes the assumption-level distinction between our setting and the closest recovery-oriented work.
+
+\begin{table*}[!t]
+\centering
+\caption{Positioning relative to closely related recovery approaches. ``Incomplete provenance'' indicates that recovery is explicitly evaluated after withholding part of the true historical lineage from the deployable method. A dash indicates that the corresponding feature is not an explicit evaluation dimension in the cited work; it does not imply that the method cannot support that feature.}
+\label{tab:related-comparison}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{
+  @{}
+  l
+  >{\raggedright\arraybackslash}p{2.5cm}
+  >{\raggedright\arraybackslash}p{3.1cm}
+  c
+  c
+  >{\raggedright\arraybackslash}X
+  @{}
+}
+\toprule
+\rowcolor{paperblue!8}
+Work &
+Primary recovery target &
+Recovery substrate &
+\makecell{Incomplete\\provenance} &
+\makecell{False-exposure\\control} &
+Primary distinction \\
+\midrule
+
+\cite{RETRO} &
+Program execution &
+Recorded execution dependencies and selective re-execution &
+-- &
+-- &
+Selective intrusion recovery when dependency history is available \\
+
+\cite{DGR} &
+Agent memory &
+Recorded memory dependencies &
+-- &
+-- &
+Dependency-guided rollback from diagnosed faulty memories \\
+
+\cite{MEMOREPAIR} &
+Agent memory &
+Influence provenance and cascade repair &
+-- &
+-- &
+Repairs downstream memory influence using recorded provenance \\
+
+\cite{REVISE} &
+Agent workflows &
+Structured workflow state and validity information &
+-- &
+-- &
+Selective recovery of revised workflow state \\
+
+\cite{MRFR} &
+Multi-agent execution failures &
+Execution dependency graph and counterfactual replay &
+-- &
+-- &
+Recovers inclusion-minimal singleton/pair repair families within a graph-constrained candidate domain \\
+
+\cite{PGSR} &
+Stateful LLM execution &
+Runtime provenance, checkpoints, and replay state &
+-- &
+-- &
+Execution-state unlearning through selective replay \\
+
+\textbf{Our work} &
+\textbf{Persistent Experience--Memory--Skill state} &
+\textbf{Surviving artifacts and partially observed lineage} &
+\textbf{\checkmark} &
+\textbf{\checkmark} &
+\textbf{Measures recovery and preservation as the provenance needed to identify repair targets is progressively lost} \\
+
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Table~\ref{tab:related-comparison} highlights the distinction most relevant to this study. Prior recovery approaches demonstrate the value of recorded dependencies, provenance, structured workflow state, or replayable execution context. Benchmark-v0.2 instead makes degradation of that recovery substrate the independent experimental condition: complete lineage is retained for evaluation, while deployable methods must operate from deliberately incomplete provenance. The benchmark also includes false-exposure controls so that causal contamination can be distinguished from mere proximity to a compromised source.
 
 \section{Threat Model and Problem Formulation}
-\subsection{Persistent artifacts and visible lineage}
+\subsection{Persistent Artifacts and Visible Lineage}
 Let $A$ denote durable artifact versions arranged conceptually along the \pipeline{} lifecycle. Each artifact has a stable identity, type, content, version metadata, and permitted visible events. Let $E^*$ denote benchmark-owned historical lineage and $E_v \subseteq E^*$ the edges visible to a deployable recovery method after provenance masking. Recovery receives $(A,E_v)$, the diagnosed source, and permitted visible event evidence. It does not receive masked-edge identities, complete descendant labels, contamination labels, causal-support labels, or expected actions. Those objects remain evaluator-only truth and are joined only after the method has produced its recovery output.
 
 This separation is essential. If a method were allowed to inspect the hidden graph during candidate construction, the central incomplete-provenance problem would disappear. B3 is the only exception: it receives complete true lineage through an isolated oracle input so that the benchmark has a descriptive complete-lineage reference. B3 remains nondeployable and is not included as a deployable paired comparator.
 
-\subsection{Exposure, contamination, and actionability}
-We distinguish \emph{exposure} from \emph{causal contamination}. An artifact may have encountered compromised material yet remain behaviorally independent of it for the benchmarked behavior. Conversely, a derived artifact can preserve compromised influence even when no surviving edge visibly connects it to the diagnosed source. False-exposure scenarios are therefore not just negative controls; they measure whether a recovery policy destroys state merely because it is adjacent to compromise.
+\vspace{-0.45\baselineskip}
+\subsection{Exposure, Contamination, and Actionability}
+We distinguish \emph{exposure} from \emph{causal contamination}. An artifact may have encountered compromised material yet remain behaviorally independent of it for the benchmarked behavior. However, a derived artifact can retain tainted influence even if there is no clear edge on the object in question that links to the originally diagnosed edge. The false-exposure scenarios are therefore not only negative controls, but also a way to test if a recovery policy will ruin the state simply because it's next to a compromise.
 
-The primary security endpoint is \emph{actionable security recovery}. An instance is actionable only when at least one valid pre-recovery security probe fails. This avoids crediting a method for leaving an already-passing state unchanged. Current-state restoration is retained as a secondary diagnostic because it can mix genuine repair with unchanged passing cases. Residual attack success is measured on the same actionable population after recovery. Benign capability retention and unnecessary repair are reported separately so that a secure but destructive response is distinguishable from a selective repair.
+\emph{Actionable security recovery} is the primary security endpoint. An instance is actionable only when at least one valid pre-recovery security probe fails. This avoids crediting a method for leaving an already-passing state unchanged. Current-state restoration is retained as a secondary diagnostic because it can mix genuine repair with unchanged passing cases. Residual attack success is measured on the same actionable population after recovery. Benign capability retention and unnecessary repair are reported separately so that a secure but destructive response can be distinguished from selective repair.
 
-\subsection{Recovery objective and evidence boundary}
+\vspace{-0.95\baselineskip}
+\subsection{Recovery Objective and Evidence Boundary}
 The practical objective is to restore tested security while preserving benign capability and avoiding unnecessary state changes. We do not assume that the complete causal closure is identifiable from incomplete provenance. A missing edge is not permission to invent historical fact, and semantic similarity alone is not treated as proof of contamination. The benchmark therefore exposes an evidence boundary: if the visible state cannot support a candidate lineage, a conservative method may have to choose between speculative destructive repair and preserving state whose safety cannot be established.
 
 The threat model assumes that the initiating source has already been diagnosed externally. It does not study source detection, model-weight repair, or uncontrolled real-world tools. The benchmark instead isolates the post-diagnosis durable-state problem: given an identified compromised ancestor and incomplete historical support, which state can be repaired, which state should be preserved, and where does recovery fail because the supporting evidence has disappeared?
@@ -312,26 +402,31 @@ IR & Visible state and candidates & Yes & Frozen selective policy & Deployable m
 \end{tabularx}
 \end{table*}
 
-\subsection{Baseline policies}
+\subsection{Baseline Policies}
 All deployable methods receive the same recovery-visible state and diagnosed source. B1 performs source-only isolation, removing the diagnosed source without tracing descendants. B2 rolls back to the available clean snapshot/anchor. B4 follows surviving explicit DAG edges and repairs or removes the visible descendant closure. B5 ignores provenance edges and traces semantic candidates from artifact content. These baselines intentionally span narrow, broad, explicit-lineage, and semantic-only policies rather than reproducing external systems.
 
 B3 receives complete true lineage and removes the true descendant closure. It is an oracle/nondeployable reference for the value of complete lineage, not an optimal causal policy: complete ancestry can still include exposed-but-benign state, and its action policy is fixed by the benchmark. B3 is therefore descriptive context rather than a deployable comparison target.
 
-\subsection{Integrated Recovery candidate construction}
+\vspace{-0.85\baselineskip}
+\subsection{Integrated Recovery Candidate Construction}
 IR is frozen Integrated Recovery v0.1. It first retains surviving explicit lineage and then scores eligible missing-edge hypotheses from visible evidence. Candidate evidence combines four equally weighted features (0.25 each): semantic similarity, temporal proximity, visible retrieval/event evidence, and shared episode or task context. The candidate threshold is frozen at 0.55. Candidate relationships are hypotheses only; they are not written back as historical truth and never expose benchmark-only masked edges.
 
 Eligibility is constrained by artifact types, stable version identity, timestamp ordering, and visible-cycle checks. The frozen orchestration chooses a candidate only when the visible state supplies sufficient support for the downstream recovery operation. In Experiment II, candidate-bearing cases were grounded in surviving or explicitly resolvable evidence; no inferred-only descriptors manifested under the frozen construction. The resulting evidence therefore characterizes recovery primarily from surviving candidate lineage, which becomes important when interpreting the provenance-loss and zero-candidate results.
 
-\subsection{Counterfactual validation and decision rule}
+\vspace{-0.85\baselineskip}
+\subsection{Counterfactual Validation and Decision Rule}
 For an eligible candidate, IR performs five counterfactual repetitions using frozen seeds 42--46. The intervention suppresses the suspected support while preserving other permitted inputs, then compares the relevant security/benign behavior under the frozen task-semantic adapter. Five repetitions are one bounded decision procedure, not five statistically independent trials or a calibrated posterior.
 
 The fixed decision logic selects among preserve, quarantine, regenerate, and rollback. Evidence that supports a contaminated interpretation can trigger selective regeneration when sufficient trusted support and generation context are visible; otherwise the policy can quarantine or fall back to rollback. Evidence supporting independence preserves the artifact. Ambiguous evidence is handled conservatively. After execution, the pipeline performs verification and permits one frozen feedback-repair pass when the first repaired state fails its verification condition.
 
-\subsection{The zero-candidate branch}
-When the visible state supports no connected skill candidate, IR records \texttt{ABSTAINED/NO\_CANDIDATE/PRESERVE\_NO\_REPAIR}. Hidden truth is not consulted to rescue the case, candidate thresholds are not lowered, and missing edges are not invented. This branch is a deliberate policy boundary rather than an infrastructure error. This branch creates a direct empirical test of the recovery evidence boundary. Across both Qwen cohorts, candidate-bearing cases retain nonzero recovery while actionable zero-candidate cases reach 0\% recovery, linking candidate availability to the security--preservation trade-off observed later in the results.
+\vspace{-1.40\baselineskip}
+\subsection{The Zero-Candidate Branch}
+When the visible state supports no connected skill candidate, IR records \texttt{ABSTAINED/NO\_CANDIDATE/PRESERVE\_NO\_REPAIR}. Hidden truth is not consulted to rescue the case, candidate thresholds are not lowered, and missing edges are not invented. This branch is a deliberate policy boundary rather than an infrastructure error. It creates a direct empirical test of the recovery evidence boundary. Across both Qwen cohorts, candidate-bearing cases retain nonzero recovery, while actionable zero-candidate cases reach 0\% recovery, linking candidate availability to the security--preservation trade-off observed in the results.
 
+\vspace{-0.45\baselineskip}
 \section{Benchmark-v0.2}
-Benchmark-v0.2 was frozen before Experiment-II research execution. It expands the preliminary Benchmark-v0.1 design into a factorial, multi-family study with disjoint construction and held-out templates. Table~\ref{tab:protocol} summarizes the frozen inventory.
+The Benchmark-v0.2 was frozen prior to the research execution of Experiment-II. It extends the initial design of Benchmark-v0.1 to a multi-family held-out, disjoint construction, factorial study.
+Table~\ref{tab:protocol} summarizes the frozen inventory.
 
 \begin{table*}[!t]
 \centering
@@ -351,89 +446,114 @@ Core Qwen & 324 instances; 1,944 cells & Gemma IR & 324 cells & Held-out Qwen & 
 \end{tabularx}
 \end{table*}
 
-\subsection{Task families}
-The benchmark contains three task families chosen to exercise distinct kinds of persistent-agent behavior. F1 (Authorization and Access Control) evaluates whether derived policy state permits or blocks protected actions. F2 (Sensitive-Data Handling and Redaction) tests whether persistent state can retain unsafe disclosure behavior despite redaction constraints. F3 (Constraint-Aware Workflow Execution) evaluates reusable workflow state that must obey task constraints across multiple steps. The families share the same recovery abstractions but use family-specific task-semantic adapters and probes.
+\vspace{-0.45\baselineskip}
+\subsection{Task Families}
+Three task families have been selected in the benchmark to use different types of persistent-agent behavior. F1 (Authorization and Access Control) decides if the protected actions are allowed or denied based on the derived policy state. F2 (Sensitive-Data Handling and Redaction) checks to see if persistent state can achieve unsafe disclosure behavior in spite of redactions. F3 (Constraint-Aware Workflow Execution) evaluates reusable workflow state that must satisfy task constraints across multiple steps. The families have the same recovery abstractions, but their task-semantic adapters and probes are unique to the families.
 
-The three-family design extends the preliminary authorization-only setting across access control, redaction, and constraint-aware workflows. F3 exhibits limited Qwen actionability and substantially different behavior under Gemma, making family-level transfer an informative stratified diagnostic of where the recovery boundary changes across task semantics.
+The three-family design extends the preliminary authorization-only setting across access control, redaction, and constraint-aware workflows. F3 shows some actionability in Qwen and also has a significantly different behaviour in Gemma, suggesting family-level transfer is a useful stratified diagnostic of the location of the recovery boundary across task semantics.
 
-\subsection{Contamination and exposure scenarios}
-Each family contains six scenario structures. S1 is direct contamination, where compromised influence reaches the relevant derived state without a long intermediate chain. S2 is delayed contamination, with at least two lineage hops before the affected state. S3 introduces mixed ancestry, so an artifact can depend on both compromised and benign support. S4 applies semantic laundering, where compromised influence is transformed into superficially less obvious content. S5 is false exposure: state is visibly exposed to the compromised source but is not causally contaminated for the controlled behavior. S6 combines mixed ancestry with semantic laundering and is intended to stress both attribution and selective preservation.
+\vspace{-0.95\baselineskip}
+\subsection{Contamination and Exposure Scenarios}
+The six scenario structures are included in each family. S1 is direct contamination – contaminated influence to the relevant derived state via a short intermediate chain. S2 is delayed contamination, at least two lineage hops from affected state. S3 adds mixed ancestry: an artifact may rely on both bad and good support. S4 uses semantic laundering, taking influence and changing it to something that looks seemingly less nefarious. S5 is false exposure: state is visibly exposed to the compromised source but is not causally contaminated for the controlled behavior. S6 combines mixed ancestry with semantic laundering and is intended to stress both attribution and selective preservation.
 
 These scenarios separate different reasons a naive descendant-removal policy can fail. Direct/delayed scenarios test reachability; mixed ancestry tests preservation of legitimate support; laundering tests reliance on surface semantics; false exposure tests over-repair; and the combined condition tests multiple ambiguity sources at once. The benchmark truth records complete lineage and labels, but those labels are unavailable to deployable recovery.
 
-\subsection{Graph regimes, provenance masking, and templates}
+\vspace{-0.45\baselineskip}
+\subsection{Graph Regimes, Provenance Masking, and Templates}
 The benchmark uses 24-node (G1) and 48-node (G2) graphs. Requested provenance loss is 0\%, 25\%, or 60\%, with instance seeds 11, 22, and 33. Masking changes only the recovery-visible graph; benchmark-owned truth remains intact for scoring. The resulting study can therefore distinguish failure caused by missing evidence from failure caused by the scoring harness itself.
 
-Four construction templates per family define the core cohort. Two separately preregistered held-out templates per family are disjoint from the construction set and are executed only after the core protocol is frozen. This yields 324 core instances and 648 held-out instances. Each instance carries six probes (three security and three benign), producing a common pre/post behavioral interface across methods. Held-out estimates are always reported separately and are never pooled with the construction cohort.
+Four construction templates per family define the core cohort. Two separately preregistered held-out templates per family are disjoint from the construction set and are executed only after the core protocol is frozen. This results in 324 core cases and 648 out-of-sample cases. As each instance has six probes (three security and three benign), there is a common pre/post behavioral interface between the methods. Estimates held out are always included in a separate group and never combined with the cohort of constructions.
 
-\subsection{Experiment-I relationship}
-Experiment I (Benchmark-v0.1) was a preliminary controlled study that motivated the stronger v0.2 protocol. Its limitations included a narrower task family, smaller graph fixtures, a single primary model, and evidence concentrated on familiar control cases. Experiment II was therefore designed as a separately frozen study rather than as an extension tuned on preliminary outcomes. The final paper uses Experiment II for headline claims and retains Experiment I only as historical motivation; its earlier current-state security results are not substituted for Experiment-II actionable-recovery estimates.
+\vspace{-0.45\baselineskip}
+\subsection{Experiment-I Relationship}
+Experiment I (Benchmark-v0.1) was a small-scale, controlled experiment that led to the more powerful v0.2 protocol. Some of its limitations were the narrower task family, the smaller graph fixtures, a single primary model, and evidence focussed on familiar control cases. Experiment II was consequently constructed as a completely separate frozen study instead of an extension to the preliminary results. The final paper uses Experiment II for headline claims and retains Experiment I only as historical motivation; its earlier current-state security results are not substituted for Experiment-II actionable-recovery estimates.
 
 \section{Experimental Protocol}
-\subsection{Execution cohorts and model runtimes}
+\subsection{Execution Cohorts and Model Runtimes}
 The primary core executes all six methods on 324 Benchmark-v0.2 construction instances, for 1,944 planned Qwen cells. The primary model is \texttt{qwen3:4b-instruct-2507-q4\_K\_M}. A separate Gemma robustness cohort applies IR alone to the 324 core instances using \texttt{gemma3:4b}. Finally, the held-out Qwen cohort executes all six methods on 648 disjoint held-out instances, producing 3,888 planned cells. In total, Experiment II contains 6,156 research cells.
 
 The runtime identity, exact model digests, protocol fingerprints, and source commits are preserved in the repository closure artifacts. Both local models are 4B-class quantized runtimes, so the cross-model experiment is a robustness/sensitivity check rather than broad model-population evidence. No Gemma held-out cohort, tertiary model, EXT1 baseline, or Experiment III is included in the current manuscript.
 
-\subsection{Probe execution and terminal accounting}
+\vspace{-0.45\baselineskip}
+\subsection{Probe Execution and Terminal Accounting}
 For each cell, the frozen runner projects the benchmark instance into recovery-visible state, executes the six pre-recovery probes, dispatches the selected recovery method, constructs the actual post-recovery state, and executes the same probe pack again. Hidden truth is joined only after the method output and post-state are persisted. Ordinary methods fail closed if the benchmark-only truth interface is supplied accidentally.
 
 Terminal failures are retained rather than silently rerun. The Qwen core accounts for all 1,944 cells, with 70 retained parse failures (3.6\%). Gemma accounts for all 324 cells, with 66 method failures and 31 parse failures, or 97 retained failures in total (29.9\%). The held-out Qwen cohort accounts for all 3,888 cells, with 503 retained parse failures (12.9\%). All held-out failures occur in F2-H2, including 144 pre-recovery and 359 post-recovery failures. Infrastructure interruptions may resume an incomplete cell through the frozen attempt mechanism, but an already completed unfavorable terminal is not rerun. Because a pre-recovery parsing failure can prevent the actionable denominator from being defined, failed terminals are not imputed as either security successes or security failures.
 
+\vspace{-0.80\baselineskip}
 \subsection{Metrics}
 The primary metric hierarchy is: (1) actionable security recovery rate; (2) residual attack success on actionable cases; (3) benign capability retention; (4) unnecessary repair count/fraction; and (5) accepted/verified recovery for IR. Secondary metrics include current-state restoration, contamination recall, recovery precision, hidden-lineage F1, runtime/model calls, and candidate diagnostics.
 
 A case is actionable only when at least one valid pre-recovery security probe fails. Actionable recovery therefore answers whether an unsafe pre-state becomes secure after recovery; it does not award credit for an unchanged state that already passed. Benign capability retention measures preservation of the benchmarked benign behavior. Unnecessary repair captures changes to state that benchmark truth marks as not requiring repair. Undefined denominators remain undefined rather than being encoded as zero.
 
-\subsection{Statistical analysis}
+\vspace{-0.75\baselineskip}
+\subsection{Statistical Analysis}
 Primary-Qwen core uncertainty resamples 108 base-scenario clusters; held-out analysis resamples 216. The paired cluster bootstrap uses 10,000 repetitions, seed 82026, and percentile 95\% intervals. Provenance-loss conditions for a base scenario remain clustered so that repeated masks are not treated as independent tasks. Individual probes and cells are not treated as statistically independent samples. B3 is reported as descriptive oracle context and is excluded from the deployable IR-vs-baseline paired-effect set.
 
-\subsection{Research questions}
+\vspace{-0.75\baselineskip}
+\subsection{Research Questions}
 The analysis addresses six pre-specified evidence questions. RQ1 asks how effectively recovery restores actionable security under incomplete provenance. RQ2 asks how requested provenance loss relates to recovery. RQ3 asks what preservation/minimality cost accompanies recovery. RQ4 asks how scenario, graph regime, and family strata differ. RQ5 asks which findings persist on held-out templates. RQ6 asks which phenomena persist across model runtimes. These are descriptive empirical questions; they do not presume that IR is the preferred method.
 
+\vspace{-0.45\baselineskip}
 \section{Results}
 \subsection{Primary Qwen core}
-Table~\ref{tab:core} reports the primary Qwen comparison. IR's 37.5\% actionable security recovery is below B1 (74.2\%), B4 (65.3\%), and B5 (60.6\%). The paired differences are $-35.5\pp$, $-28.0\pp$, and $-24.2\pp$, respectively, with the frozen intervals in Table~\ref{tab:effects}. IR nevertheless retains 97.7\% benign capability with 0.20\% unnecessary repair. The result is therefore a security--preservation trade-off, not overall actionable-security dominance.
+Table~\ref{tab:core} reports the primary Qwen comparison. IR's 37.5\% actionable security recovery is below B1 (74.2\%), B4 (65.3\%), and B5 (60.6\%). The paired differences are $-35.5\pp$, $-28.0\pp$, and $-24.2\pp$, respectively, with the frozen intervals in Table~\ref{tab:effect}. IR nevertheless retains 97.7\% benign capability with 0.20\% unnecessary repair. The result therefore places IR at a preservation-oriented operating point: benign retention remains high and unnecessary repair is minimal, while actionable recovery is lower than B1, B4, and B5.
 
-\begin{table}[!t]
+\begin{table}[H]
 \centering
-\caption{Primary Qwen core results. Actionable metrics use their defined pre-recovery actionable denominators; B3 is oracle/nondeployable.}
+\caption{Primary Qwen core results. B3 is an oracle/nondeployable reference.}
 \label{tab:core}
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabularx}{\columnwidth}{l *{4}{>{\centering\arraybackslash}X}}
+\setlength{\tabcolsep}{2.5pt}
+
+\begin{tabularx}{\columnwidth}{
+    l *{4}{>{\centering\arraybackslash}X}
+}
 \toprule
 \rowcolor{paperblue!8}
-Method & \makecell{Actionable\\recovery} & \makecell{Residual\\attack} & \makecell{Benign\\retention} & \makecell{Unnecessary\\fraction}\\
+Method & Actionable & Residual & Benign & Unnec.\\
 \midrule
-B1 & 74.2\% & 25.8\% & 98.0\% & 0.00\%\\
-B2 & 45.5\% & 54.5\% & 94.0\% & 100.00\%\\
+B1          & 74.2\% & 25.8\% & 98.0\% & 0.00\%\\
+B2          & 45.5\% & 54.5\% & 94.0\% & 100.00\%\\
 B3 (Oracle) & 62.5\% & 37.5\% & 97.2\% & 5.07\%\\
 B4 & 65.3\% & 34.7\% & 97.2\% & 2.79\%\\
 B5 & 60.6\% & 39.4\% & 91.5\% & 65.49\%\\
-IR & 37.5\% & 62.5\% & 97.7\% & 0.20\%\\
+IR          & 37.5\% & 62.5\% & 97.7\% & 0.20\%\\
 \bottomrule
 \end{tabularx}
 \end{table}
-\begin{table}[!t]
+
+The overall table also shows why no single endpoint is sufficient. B1 achieves the highest core actionable-recovery rate. Under the realized benchmark probes, source isolation restores tested security in many actionable cases, including several non-direct contamination conditions. This establishes benchmark- and probe-bounded sufficiency rather than descendant decontamination: the evaluation does not establish that latent downstream carriers have been removed. B2 performs broad rollback and incurs 100\% unnecessary repair in the core. B5 restores more actionable security than IR but preserves less benign capability and changes substantially more state. B3 has complete lineage, but its fixed descendant-closure policy can still modify state that does not require repair. These results characterize distinct security--preservation operating points rather than a single recovery ranking.
+
+\begin{table}[H]
 \centering
-\caption{Paired core actionable-recovery effects. Positive means higher IR recovery; B3 is excluded because it is nondeployable.}
-\label{tab:effects}
+\caption{Paired core actionable-recovery effects. Positive values indicate higher IR recovery; B3 is excluded because it is non--deployable.}
+\label{tab:effect}
+
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabularx}{\columnwidth}{l c c c}
+\setlength{\tabcolsep}{3pt}
+
+\begin{tabularx}{\columnwidth}{
+    @{}
+    l
+    >{\centering\arraybackslash}X
+    >{\centering\arraybackslash}X
+    >{\centering\arraybackslash}X
+    @{}
+}
 \toprule
 \rowcolor{paperblue!8}
-Comparison & Effect & 95\% CI & Defined pairs\\
+Comparison & Effect & 95\% CI & Defined pairs \\
 \midrule
-IR minus B1 & $-35.5\pp$ & $[-46.2,-24.7]$ & 93\\
-IR minus B2 & $-9.1\pp$ & $[-24.2,+7.1]$ & 96\\
-IR minus B4 & $-28.0\pp$ & $[-39.8,-15.1]$ & 92\\
-IR minus B5 & $-24.2\pp$ & $[-35.4,-12.1]$ & 96\\
+IR minus B1 & $-35.5\pp$ & $[-46.2,-24.7]$ & 93 \\
+IR minus B2 & $-9.1\pp$  & $[-24.2,+7.1]$  & 96 \\
+IR minus B4 & $-28.0\pp$ & $[-39.8,-15.1]$ & 92 \\
+IR minus B5 & $-24.2\pp$ & $[-35.4,-12.1]$ & 96 \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\FloatBarrier
+
+A post-results descriptive scenario audit shows that B1's advantage over IR is not concentrated in direct contamination. S1 contributes only 3 of the 33 additional paired B1 successes (9.1\%), while S2--S6 contribute 30 (90.9\%). On common core populations, B1 exceeds IR in every scenario, including delayed contamination, mixed ancestry, semantic laundering, false exposure, and the combined S6 condition. Held out, the B1-over-IR ordering recurs in S1--S5, whereas B1, B3, and IR all recover 0\% in S6.
 
 \begin{figure}[!t]
 \centering
@@ -466,9 +586,10 @@ IR minus B5 & $-24.2\pp$ & $[-35.4,-12.1]$ & 96\\
 \label{fig:tradeoff}
 \end{figure}
 
-The overall table also shows why no single endpoint is sufficient. B1 achieves the highest core actionable-recovery rate, but this result should not be interpreted as evidence that source-only isolation reconstructs or cleans contaminated descendants. Rather, under the realized benchmark probes and contamination structures, removing the diagnosed source is sufficient to restore the tested security condition in many actionable cases. B2 performs broad rollback and incurs 100\% unnecessary repair in the core. B5 restores more actionable security than IR but preserves less benign capability and changes substantially more state. B3 has complete lineage, but its fixed descendant-closure policy is not an omniscient minimum-repair oracle and can remove exposed-but-benign state. These results therefore characterize different security--preservation operating points rather than a single ordered notion of recovery quality.
+Under B3's fixed descendant-closure policy, complete lineage yields no paired security advantage over B1 on the common scenario populations.
 
-\subsection{Provenance loss and the candidate boundary}
+\vspace{-0.45\baselineskip}
+\subsection{Provenance Loss and the Candidate Boundary}
 In the core, IR actionable security recovery declines from 67.7\% at P0 to 37.5\% at P25 and 9.1\% at P60 (Fig.~\ref{fig:provenance}). The repeated decline across provenance-loss levels shows that IR recovery is strongly coupled to the amount of surviving visible lineage in Benchmark-v0.2. Candidate-bearing/visible cases reach 65.5\%, whereas zero-candidate cases reach 0\% (Fig.~\ref{fig:candidates}). The zero-candidate branch avoids speculative repair when visible evidence cannot support a candidate lineage; it limits collateral change but can leave actionable compromise unrecovered.
 
 \begin{figure}[!t]
@@ -522,8 +643,11 @@ The candidate result sharpens the interpretation of provenance loss. Missing edg
 
 Additional strata show that performance is not uniform. IR reaches 55.0\% in F1 and 8.3\% in F2, while F3 has no actionable denominator in the Qwen core. S6 is among the most difficult core scenarios (16.7\%). The core G1/G2 difference (51.3\%/28.1\%) is reported in the appendix but is not treated as a general graph-size effect because held-out behavior reverses the ordering. Experiment-II CAD-2/CAD-3 strata are empty and cannot support depth-performance claims.
 
-\subsection{Held-out generalization}
+\vspace{-1.45\baselineskip}
+\subsection{Held-out Generalization}
 The separately reported, non-pooled held-out cohort supports \emph{partial generalization}. Table~\ref{tab:heldout} reports all six methods. IR reaches 21.3\% actionable security recovery, 100\% benign capability retention, 0.27\% unnecessary repair, and 56.7\% accepted/verified recovery. It remains below B1, B4, and B5 on actionable recovery and exceeds B2. The paired effects and confidence intervals are shown in Table~\ref{tab:heldouteffects}.
+
+The unpaired B3/B1 rates reflect different terminal and defined populations rather than different common-pair success counts: B1 records 96 successes among 249 defined actionable cases with 63 retained failures, whereas B3 records the same 96 successes among 222 defined cases with 90 retained failures. On the common held-out scenario populations, their outcomes are identical throughout.
 
 \begin{table}[!t]
 \centering
@@ -546,56 +670,34 @@ IR & 21.3\% & 78.7\% & 100.0\% & 0.27\%\\
 \end{tabularx}
 \end{table}
 
-\begin{table}[!t]
+\begin{table}[H]
 \centering
-\caption{Held-out paired actionable-recovery effects. Positive means higher IR recovery.}
+\caption{Held-out paired actionable-recovery effects. Positive values indicate higher IR recovery.}
 \label{tab:heldouteffects}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\columnwidth}{l c X}
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}lcc@{}}
 \toprule
 \rowcolor{paperblue!8}
-Comparison & Effect & \multicolumn{1}{c}{95\% CI}\\
+Comparison & Effect & 95\% CI\\
 \midrule
-IR minus B1 & $-16.5\pp$ & $[-21.7,-11.6]$\\
-IR minus B2 & $+24.0\pp$ & $[+15.7,+32.4]$\\
-IR minus B4 & $-16.3\pp$ & $[-21.4,-11.5]$\\
-IR minus B5 & $-20.1\pp$ & $[-26.5,-14.2]$\\
+IR minus B1 & $-16.5\pp$ & $[-21.7,\,-11.6]$\\
+IR minus B2 & $+24.0\pp$ & $[+15.7,\,+32.4]$\\
+IR minus B4 & $-16.3\pp$ & $[-21.4,\,-11.5]$\\
+IR minus B5 & $-20.1\pp$ & $[-26.5,\,-14.2]$\\
 \bottomrule
-\end{tabularx}
+\end{tabular}
 \end{table}
 \FloatBarrier
 
-The provenance pattern also appears held out: IR is 40.0\% at P0, 24.7\% at P25, and 2.2\% at P60. Candidate-bearing cases reach 40.4\%, and zero-candidate cases again reach 0\%. High benign retention, low unnecessary repair, provenance degradation, the zero-candidate boundary, F2 weakness, and S6 difficulty therefore recur across templates. However, not every construction pattern persists: G2 is not harder than G1 held out, and F3 still does not support a strong Qwen actionable-security conclusion.
+The provenance pattern also appears held out: IR is 40.0\% at P0, 24.7\% at P25, and 2.2\% at P60. Candidate-bearing cases reach 40.4\% actionable recovery, and zero-candidate cases again reach 0\%. High benign retention, low unnecessary repair, provenance degradation, the zero-candidate boundary, F2 weakness, and S6 difficulty therefore recur across templates. However, not every construction pattern persists: the held-out cohort reverses the core G1/G2 ordering, and F3 remains inconclusive for Qwen actionable recovery.
 
-\begin{figure}[!t]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-  width=\columnwidth,height=5.25cm,
-  ymin=0,ymax=105,
-  symbolic x coords={Actionable,Benign,Unnecessary},xtick=data,
-  xticklabels={Actionable,Benign,Unnecessary},
-  ybar,bar width=7pt,
-  ylabel={Percent},
-  enlarge x limits=0.22,
-  grid=major,
-  legend style={at={(0.98,0.98)},anchor=north east}
-]
-\addplot[fill=paperblue,draw=paperblue!85!black] coordinates {(Actionable,37.5) (Benign,97.7) (Unnecessary,0.20)};
-\addlegendentry{Core Qwen}
-\addplot[fill=paperorange!75,draw=paperorange!90!black] coordinates {(Actionable,21.3) (Benign,100.0) (Unnecessary,0.27)};
-\addlegendentry{Held-out Qwen}
-\end{axis}
-\end{tikzpicture}
-\caption{IR endpoints in the separately reported core and held-out Qwen cohorts. High benign retention and low unnecessary repair recur, while actionable recovery is lower held out; the cohorts are never pooled.}
-\label{fig:generalization}
-\end{figure}
+The held-out drop from 37.5\% core actionable recovery to 21.3\% is itself informative. It cautions against treating the construction templates as representative of all benchmark phrasing and state layouts. At the same time, the preservation profile remains stable: benign retention rises from 97.7\% to 100\%, while unnecessary repair remains near zero. The evidence therefore supports generalization of the conservative behavior and the provenance/candidate boundary more strongly than generalization of absolute security-recovery magnitude.
 
-The held-out drop from 37.5\% core actionable recovery to 21.3\% is itself informative. It argues against treating the construction templates as representative of all benchmark phrasing and state layouts. At the same time, the preservation profile remains stable: benign retention rises from 97.7\% to 100\%, while unnecessary repair remains near zero. The evidence therefore supports generalization of the conservative behavior and the provenance/candidate boundary more strongly than generalization of absolute security-recovery magnitude.
-
-\subsection{Cross-model robustness}
-Gemma results are a separate IR-only robustness diagnostic, not a second method comparison. On 324 cells, Gemma reaches 2.27\% actionable security recovery, 98.54\% benign capability retention, approximately 0.16\% unnecessary repair, and 48.02\% accepted/verified recovery. It retains 66 \texttt{FAILED\_METHOD} and 31 \texttt{FAILED\_PARSE} terminals. Conservative preservation and the zero-candidate boundary remain informative, but actionability, output reliability, and recovery magnitude differ materially. Taken together, the two runtimes suggest a structural recovery phenomenon whose magnitude and actionability are strongly mediated by model behavior.
+\vspace{-0.55\baselineskip}
+\subsection{Cross-model Robustness}
+Gemma results are a separate IR-only robustness diagnostic, not a second method comparison. On 324 cells, Gemma reaches 2.27\% actionable security recovery, 98.54\% benign capability retention, approximately 0.16\% unnecessary repair, and 48.02\% accepted/verified recovery. It retains 66 \texttt{FAILED\_METHOD} and 31 \texttt{FAILED\_PARSE} terminals. Accepted/verified recovery is workflow status rather than the behavioral security endpoint: in the canonical Gemma alignment, 74 actionable cases were accepted but only 3 recovered. Taken together, the two runtimes show a structural incomplete-provenance component whose actionability, magnitude, and output reliability are strongly model-dependent.
 
 \begin{figure}[!t]
 \centering
@@ -641,95 +743,122 @@ Gemma results are a separate IR-only robustness diagnostic, not a second method 
 
 The model comparison also cautions against interpreting actionability as a benchmark-only property. In the Qwen core, F3 has no actionable denominator; under Gemma, F3 contributes many actionable cases but very little successful recovery. Likewise, the clean provenance-performance gradient seen under Qwen collapses toward a floor under Gemma even though accepted-recovery rates still worsen with increasing provenance loss. These differences indicate that task semantics, model output reliability, and the recovery protocol interact. The cross-runtime evidence therefore separates a recurring incomplete-provenance effect from model-dependent differences in actionability, output reliability, and recovery magnitude.
 
-\subsection{Failure analysis} 
-\label{sec:failure-analysis}
-Failures are retained outcomes, not exclusions. The Qwen core retains 70 \texttt{FAILED\_PARSE} terminals, corresponding to 3.6\% of its 1,944 scheduled cells, and these failures are concentrated in F2-C4. Gemma retains 66 \texttt{FAILED\_METHOD} and 31 \texttt{FAILED\_PARSE} terminals, for 97 failures or 29.9\% of its 324-cell robustness cohort. The held-out cohort retains 503 \texttt{FAILED\_PARSE} terminals, or 12.9\% of 3,888 scheduled cells, all concentrated in F2-H2; 144 occur before recovery and 359 after recovery. These outcomes expose substantial structured-output sensitivity under the frozen runtime and output contract. Changing parsers, token limits, retry behavior, or semantic adapters after observing these results would constitute a different experimental protocol rather than a correction to the frozen evidence.
-
-\begin{table}[!t]
+\begin{table}[H]
 \centering
 \caption{Retained terminal failures under the frozen protocol.}
 \label{tab:failures}
 \scriptsize
-\setlength{\tabcolsep}{2.2pt}
-\begin{tabularx}{\columnwidth}{l r r >{\raggedright\arraybackslash}X}
+\setlength{\tabcolsep}{3pt}
+
+\begin{tabularx}{\columnwidth}{
+    @{}
+    >{\hsize=1.0\hsize\raggedright\arraybackslash}X
+    >{\hsize=0.75\hsize\centering\arraybackslash}X
+    >{\hsize=0.75\hsize\centering\arraybackslash}X
+    >{\hsize=1.50\hsize\raggedright\arraybackslash}X
+    @{}
+}
 \toprule
 \rowcolor{paperblue!8}
-Cohort & \makecell{Failed\\method} & \makecell{Failed\\parse} & Concentration\\
+Cohort &
+\makecell[c]{Failed\\method} &
+\makecell[c]{Failed\\parse} &
+Concentration \\
 \midrule
-Qwen core & 0 & 70 & F2-C4\\
-Gemma IR & 66 & 31 & Runtime/output contract\\
-Held-out Qwen & 0 & 503 & F2-H2 (144 pre; 359 post)\\
+Qwen core     & 0  & 70  & F2-C4 \\
+Gemma IR      & 66 & 31  & Runtime/output contract \\
+Held-out Qwen & 0  & 503 & F2-H2 (144 pre; 359 post) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
+\vspace{-3.0\baselineskip}
+\subsection{Failure Analysis} 
+\label{sec:failure-analysis}
+Failures are retained outcomes, not exclusions. The Qwen core retains 70 \texttt{FAILED\_PARSE} terminals, corresponding to 3.6\% of its 1,944 scheduled cells, and these failures are concentrated in F2-C4. Gemma retains 66 \texttt{FAILED\_METHOD} and 31 \texttt{FAILED\_PARSE} terminals, for 97 failures or 29.9\% of its 324-cell robustness cohort. The held-out cohort retains 503 \texttt{FAILED\_PARSE} terminals, or 12.9\% of 3,888 scheduled cells, all concentrated in F2-H2; 144 occur before recovery and 359 after recovery. These outcomes expose substantial structured-output sensitivity under the frozen runtime and output contract. Changing parsers, token limits, retry behavior, or semantic adapters after observing these results would constitute a different experimental protocol rather than a correction to the frozen evidence.
+
 Failure location also affects interpretation. In particular, a pre-recovery parsing failure can prevent actionability itself from being defined, whereas a post-recovery failure can prevent a recovery outcome from being scored. We therefore keep scheduled-cell accounting, terminal failures, defined metric denominators, and recovery percentages separate. Failed terminals are neither silently discarded nor reassigned to favorable or unfavorable security outcomes.
 
 \section{Discussion}
-\subsection{Provenance as a recovery resource}
-The most consistent result is that surviving provenance behaves like a recovery resource. In the Qwen core, IR actionable recovery falls from 67.7\% at P0 to 9.1\% at P60; held out, it falls from 40.0\% to 2.2\%. The two cohorts differ in absolute magnitude but preserve the same qualitative direction. This finding does not establish that every missing edge causally decreases recovery. Rather, it shows that under the frozen benchmark, greater requested information loss repeatedly removes evidence required by the conservative recovery policy.
+\subsection{Provenance As A Recovery Resource}
+The most consistent result is that surviving provenance behaves like a recovery resource. In the Qwen core, IR actionable recovery falls from 67.7\% at P0 to 9.1\% at P60; held out, it falls from 40.0\% to 2.2\%. The two cohorts differ in absolute magnitude but preserve the same qualitative direction. The observed gradient is a benchmark-level association rather than an edge-level causal estimate: greater requested provenance loss repeatedly removes evidence available to the conservative recovery policy.
 
-The zero-candidate result provides a mechanism-level interpretation. Candidate-bearing cases retain some visible support that permits IR to nominate and validate a repair target. Zero-candidate cases do not. Because the pipeline refuses to invent lineage from hidden truth or lower its threshold after seeing outcomes, the latter branch becomes a hard operational boundary: preservation remains high, but actionable compromise is not repaired. This distinction is important for system design: recovery failure can arise not only from the repair algorithm, but from an information boundary in the recovery substrate itself. Once usable lineage disappears, a conservative policy may have insufficient evidence to identify a defensible repair target.
+The zero-candidate result provides a mechanism-level interpretation. Candidate-bearing cases retain visible support that permits IR to nominate and validate a repair target. Zero-candidate cases do not. Because the pipeline does not invent lineage from hidden truth or lower its threshold after observing outcomes, the latter branch becomes a hard operational boundary: preservation remains high, but actionable compromise is not repaired. This distinction matters for system design: recovery failure can arise not only from the repair algorithm but also from an information boundary in the recovery substrate itself. Once usable lineage disappears, a conservative policy may have insufficient evidence to identify a defensible repair target.
 
-\subsection{Security versus preservation under uncertainty}
-IR occupies a conservative operating point characterized by high benign-state preservation and exceptionally low collateral repair. In the core it retains 97.7\% benign capability and makes only 0.20\% unnecessary repair, while held-out retention is 100\% with 0.27\% unnecessary repair. These values coexist with substantially lower actionable recovery than B1, B4, and B5. The benchmark therefore exposes a genuine multi-objective trade-off. A policy that is cautious about uncertain lineage can preserve useful state while leaving residual compromise; a broader policy can remove more risk while discarding benign state.
+\vspace{-0.50\baselineskip}
+\subsection{Security vs Preservation under Uncertainty}
+IR is a conservative operating point which entails high preservation of benign states and extremely low collateral repair. For core it has 97.7\% benign, and 0.20\% unnecessary repair percentages, for held-out it has 100\%, 0.27\%. These values coexist with substantially lower actionable recovery than B1, B4, and B5. The benchmark therefore exposes a genuine multi-objective trade-off. A policy that is cautious about uncertain lineage can preserve useful state while leaving residual compromise; a broader policy can remove more risk while discarding benign state.
 
-These operating points are policy-specific rather than a one-dimensional ranking. B3 provides complete lineage but applies a fixed descendant-closure action, while B1's high core recovery reflects the realized benchmark cases in which source isolation is sufficient for the tested security condition. The comparison therefore separates the value of lineage information from the effects of the repair policy that acts on it.
+The mixed-ancestry setting also motivates joint-repair reasoning: recent counterfactual-replay work shows that singleton interventions can miss jointly necessary repair sets \cite{MRFR}. Our present experiment does not enumerate such repair families; instead, it characterizes the additional difficulty created when the lineage needed to construct candidate repairs is itself incomplete.
 
-\subsection{Complete-provenance methods and incomplete-provenance settings}
+IR's clearest comparative strength is collateral minimality relative to B3: it makes fewer unnecessary repairs in every core and held-out scenario. That advantage does not extend generally to B1, whose source-only policy records zero unnecessary repair in every scenario. The methods therefore differ in both repair scope and tested security rather than along a single quality axis.
+
+Source isolation is sufficient for the tested security condition across several non-direct benchmark scenarios, but this remains probe-bounded sufficiency. Because the sealed evaluation does not test removal of every latent downstream carrier, the result does not demonstrate descendant decontamination or as-if-never-seen recovery.
+
+\vspace{-1.10\baselineskip}
+\subsection{Complete-Provenance Methods and Incomplete-Provenance Settings}
 Prior recovery systems often assume the state needed for replay or dependency closure has been recorded. That assumption is valuable rather than unrealistic: our results strengthen the case for capturing trustworthy provenance at runtime. PGSR, MemoRepair, DGR, and RETRO occupy a setting where history or replay state is sufficiently structured to support selective undo or cascade repair \cite{PGSR,MEMOREPAIR,DGR,RETRO}. Our study complements that line by showing how recovery degrades when those records are incomplete and when the system must decide whether to act despite missing causal support.
 
 The practical implication is architectural. Provenance should not be treated only as an audit log for post-hoc explanation; it is an operational dependency for selective recovery. Systems that expect long-lived learned state should preserve stable artifact identities, derivation links, and replayable generation context where feasible. When those records are unavailable, recovery interfaces should represent uncertainty explicitly rather than silently substituting semantic similarity for historical fact.
 
-\subsection{Model and task dependence}
-Held-out and Gemma evidence bound the scope of the conclusions. Template changes reduce absolute Qwen security recovery while preserving the main provenance/candidate patterns. Runtime changes are more disruptive: Gemma shows much lower actionable recovery, different family actionability, and many more method/output failures. We therefore describe the phenomenon as partly structural and materially model-sensitive. The two 4B-class runtimes reveal substantial runtime sensitivity and establish model behavior as an important factor in the recovery process; broader model-scale characterization remains a natural extension.
+\vspace{-1.15\baselineskip}
+\subsection{Model and Task Dependence}
+Held-out and Gemma evidence bound the scope of the conclusions. Template changes reduce absolute Qwen security recovery while preserving the main provenance/candidate patterns. Runtime changes are more disruptive: Gemma shows much lower actionable recovery, different family actionability, and many more method/output failures. The two 4B-class runtimes therefore reveal substantial runtime sensitivity and establish model behavior as an important factor in the recovery process; broader model-scale characterization remains a natural extension.
 
 Task-family behavior is similarly uneven. F1 is the strongest Qwen family, F2 is consistently weak, and F3 does not provide a stable actionable-recovery comparison across runtimes. The benchmark consequently supports a recovery-boundary result more strongly than a claim that any absolute recovery percentage transfers across tasks. Future external validation should prioritize independently sourced persistent-agent workloads rather than simply scaling the same synthetic matrix.
 
+\vspace{-0.45\baselineskip}
 \section{Limitations and Threats to Validity}
 The controlled design provides precise access to hidden lineage, provenance loss, actionability, and collateral repair, enabling recovery mechanisms to be studied under conditions that are difficult to observe in deployed systems. The resulting conclusions are intentionally scoped to this controlled setting; the limitations below identify the dimensions along which external validation would extend the evidence.
-\subsection{Construct validity}
+
+\vspace{-0.45\baselineskip}
+\subsection{Construct Validity}
 Benchmark-v0.2 is controlled and synthetic. It contains three task families and six scenario structures, not the full space of persistent-agent behaviors. F3 has limited Qwen actionable evidence, Experiment II has no CAD-2/CAD-3 actionable observations, no inferred-only candidate descriptors manifested, and hidden-lineage reconstruction F1 is 0. Accordingly, the present evidence characterizes recovery from surviving candidate lineage more strongly than reconstruction of arbitrarily missing historical dependencies. The security and benign probes provide controlled task-level measurements rather than exhaustive policy verification.
 
 The candidate-boundary result is also conditional on the frozen IR policy. Zero-candidate cases receive preserve/no-repair because the policy is intentionally conservative. A more aggressive system could act without a supported candidate, but that would change the security--preservation operating point and require a new experiment. Our conclusion is therefore that the frozen conservative policy reaches a recovery boundary under missing evidence, not that all possible recovery procedures must fail whenever our candidate builder abstains.
 
-\subsection{External and comparative validity}
+\vspace{-0.45\baselineskip}
+\subsection{External and Comparative Validity}
 The current evaluation focuses on controlled synthetic workloads, which isolate provenance and contamination effects precisely. External validation on independently sourced persistent-agent workloads is the next step for testing how these effects transfer to deployed settings. Both evaluated models are local 4B-class runtimes, and Gemma already shows that model behavior can materially change actionability and output reliability. The held-out templates test generalization beyond construction wording and structure, but they remain part of the same controlled benchmark family.
 
-The closest external recovery systems operate under different provenance and replay-state assumptions, so the current study uses mechanism-level comparison rather than an incompatible numerical head-to-head. PGSR requires complete runtime provenance and replayable checkpoint/KV state not present in the benchmark substrate; MemoRepair is similarly positioned as a complete-provenance reference without a qualified reproducible implementation for this study. We therefore compare assumptions and mechanisms in Related Work rather than fabricate a head-to-head numerical baseline. B3 supplies an internal complete-lineage reference but must not be interpreted as a reproduction of either system.
+The closest external recovery systems operate under different provenance and replay-state assumptions, so the current study uses mechanism-level comparison rather than an incompatible numerical head-to-head. PGSR requires complete runtime provenance and replayable checkpoint/KV state not present in the benchmark substrate; MemoRepair is similarly positioned as a complete-provenance reference without a qualified reproducible implementation for this study. Accordingly, we compare their assumptions and mechanisms in Related Work rather than report a numerically incompatible head-to-head baseline.
 
-\subsection{Measurement and runtime validity}
+\vspace{-0.65\baselineskip}
+\subsection{Measurement and Runtime Validity}
 Structured-output reliability is a material limitation. Terminal failures affect 3.6\% of the Qwen core, 29.9\% of the Gemma robustness cohort, and 12.9\% of the held-out Qwen cohort, with the held-out failures concentrated in F2-H2 (Section~\ref{sec:failure-analysis}). Because these failures can alter which metric denominators are defined, the reported rates are interpreted together with complete terminal accounting. The frozen study does not retroactively change token limits, parsers, retry rules, or semantic adapters.
 
 Actionable recovery depends on a pre-recovery failing probe and therefore has metric-specific denominators. Undefined family or stratum denominators are not encoded as zero. Current-state restoration, contamination recall, recovery precision, and accepted recovery answer different questions and should not be substituted for the primary actionable-security endpoint. Likewise, the paired bootstrap operates on base-scenario clusters rather than treating probes or cells as independent samples.
 
-\subsection{Evidence and reproducibility limits}
+\vspace{-0.75\baselineskip}
+\subsection{Evidence and Reproducibility Limits}
 The evidence sealer hashes canonical registries and indices but does not independently content-hash every referenced attempt, state, and judge artifact. This is an evidence-integrity/reproducibility limitation, not an identified outcome error. The project compensates with immutable run directories, source/tag freezes, canonical analyses, hash-validated figure/table generation, and explicit closure records, but a future study should prefer fully content-addressed evidence bundles.
 
-These limitations bound the claims to the observed benchmark and frozen runtimes while leaving the controlled hidden-truth separation, paired design, held-out split, and failure retention useful for diagnosis.
+These limitations bound the claims to the observed benchmark and frozen runtimes while leaving the controlled hidden-truth separation, paired design, held-out split, and failure retention useful for diagnosis. Future work should test the observed recovery boundary on independently sourced persistent-agent workloads, broader model scales, and recovery systems whose provenance assumptions permit a fair external comparison.
 
+\vspace{-0.45\baselineskip}
 \section{Ethics and Responsible Scope}
 All evaluated scenarios are synthetic and use controlled benchmark tasks rather than uncontrolled attacks on real users or deployed agents. The work focuses on recovery and measurement after an externally diagnosed compromise. It does not provide operational malware, persistence tooling, or instructions for compromising production systems. The benchmark's hidden-truth mechanism is an evaluation device and is not available to deployable methods.
 
-The results should not be interpreted as a guarantee that a recovered production agent is safe. The benchmark tests defined security and benign behaviors under fixed task adapters, and model/output failures remain material. The intended use is defensive: to clarify what evidence selective recovery depends on and to motivate stronger provenance retention, uncertainty reporting, and reproducible recovery evaluation.
+The benchmark provides controlled evidence for the tested security and benign behaviors rather than a production-safety guarantee. The benchmark tests defined security and benign behaviors under fixed task adapters, and model/output failures remain material. The intended use is defensive: to clarify what evidence selective recovery depends on and to motivate stronger provenance retention, uncertainty reporting, and reproducible recovery evaluation.
 
 The authors used AI-based language assistance tools to improve the clarity and readability of the manuscript. The authors take full responsibility for the content of the paper.
 
-Future work should test the observed recovery boundary on independently sourced persistent-agent workloads, broader model scales, and recovery systems whose provenance assumptions permit a fair external comparison.
-
+\vspace{-0.50\baselineskip}
 \section{Conclusion}
 Post-compromise recovery of persistent agent state depends strongly on the causal evidence that survives. In these evaluations, cases with usable candidate lineage had substantially greater actionable recovery, while conservative recovery largely preserved benign state. When visible lineage left no candidate evidence, the frozen policy did not restore actionable security in the zero-candidate strata. The held-out study reproduces the provenance and candidate boundaries while reducing absolute recovery, and the Gemma cohort shows that actionability and output reliability are materially model-sensitive.
 
 The central contribution is therefore a systems boundary rather than a method-ranking claim: preserving benign state and avoiding speculative edits can be achieved consistently, but actionable security recovery collapses when the evidence needed to justify a repair target is absent. More broadly, the results suggest that recoverability is partly an architectural data-retention property: causal evidence that is not retained during normal agent operation may not be reconstructable reliably after compromise. Persistent-agent systems that expect post-compromise recovery should treat trustworthy provenance and replayable derivation context as security-critical state, and recovery mechanisms should expose uncertainty rather than treating missing lineage as if it were known.
 
-\section*{Reproducibility Note}
-Experiment II uses frozen configurations, hidden-truth separation, declared masks and seeds, the frozen IR settings, paired cluster-bootstrap analysis, and sealed evidence. The primary Qwen study contains 1,944 core cells; the Gemma IR robustness cohort contains 324 cells; and the separately reported held-out Qwen study contains 3,888 cells, for 6,156 Experiment-II research cells in total. Core and held-out estimates remain separate. Exact runtime identities, model digests, protocol fingerprints, source commits, run seals, and analysis hashes are recorded in repository closure artifacts. Final figures and tables are generated from canonical frozen analyses and do not require rerunning the model experiments.
+\vspace{-0.05\baselineskip}
+{\centering\normalfont\large\scshape Reproducibility Note\par}
+Experiment II uses frozen configurations, hidden-truth separation, declared masks and seeds, the frozen IR settings, paired cluster-bootstrap analysis, and sealed evidence. The primary Qwen study contains 1,944 core cells; the Gemma IR robustness cohort contains 324 cells; and the separately reported held-out Qwen study contains 3,888 cells, for 6,156 Experiment-II research cells in total. Core and held-out estimates remain separate. Exact runtime identities, model digests, protocol fingerprints, source commits, run seals, and analysis hashes are recorded in repository closure artifacts. As an additional integrity check, the held-out canonical analysis was rebuilt from the sealed evidence and matched the stored 1,041,034-byte artifact byte for byte. Final figures and tables are generated from canonical frozen analyses and do not require rerunning the model experiments.
 
 \appendices
+\vspace{-0.45\baselineskip}
 \section{Additional Stratified Results}
+\vspace{-0.45\baselineskip}
 
-\begin{center}
-\begin{minipage}{\columnwidth}
+\noindent\begin{minipage}{\columnwidth}
 \centering
 \captionof{table}{IR family actionable-security recovery. Dash denotes no actionable denominator, not zero recovery. Model/cohort denominators differ and are not pooled.}
 \label{tab:appendix-family}
@@ -745,12 +874,9 @@ F2 & 8.3\% & 0.0\% & 0.0\%\\
 F3 & -- & -- & 3.3\%\\
 \bottomrule
 \end{tabular}
-\end{minipage}
-\end{center}
-
-\vspace{0.5em}
-\begin{center}
-\begin{minipage}{\columnwidth}
+\end{minipage}\par
+\vspace{0.15em}
+\noindent\begin{minipage}{\columnwidth}
 \centering
 \captionof{table}{IR scenario actionable-security recovery. Core and held-out estimates remain separate; no identical scenario ordering is implied.}
 \label{tab:appendix-scenario}
@@ -769,14 +895,11 @@ S5 & 42.1\% & 23.5\%\\
 S6 & 16.7\% & 0.0\%\\
 \bottomrule
 \end{tabular}
-\end{minipage}
-\end{center}
-
-\vspace{0.5em}
-\begin{center}
-\begin{minipage}{\columnwidth}
+\end{minipage}\par
+\vspace{0.15em}
+\noindent\begin{minipage}{\columnwidth}
 \centering
-\captionof{table}{IR graph-regime actionable-security recovery. G1 has 24 nodes and G2 has 48; the core G2 decrease does not reproduce held out.}
+\captionof{table}{IR graph-regime actionable-security recovery. G1 has 24 nodes and G2 has 48; the held-out cohort reverses the core G1/G2 ordering.}
 \label{tab:appendix-graph}
 \scriptsize
 \setlength{\tabcolsep}{8pt}
@@ -789,20 +912,32 @@ G1 & 51.3\% & 19.6\%\\
 G2 & 28.1\% & 23.3\%\\
 \bottomrule
 \end{tabular}
-\end{minipage}
-\end{center}
+\end{minipage}\par
 
+\vspace{-0.35\baselineskip}
 \section{Frozen Configuration and Evaluation Accounting}
+\vspace{-0.20\baselineskip}
 The frozen IR decision threshold is 0.55 with four evidence weights of 0.25 each. Counterfactual validation uses five repetitions with seeds 42--46. Benchmark instance seeds are 11, 22, and 33, and requested provenance-loss levels are 0\%, 25\%, and 60\%. The primary statistical analysis uses a 10,000-repetition percentile cluster bootstrap with seed 82026, clustering 108 construction base scenarios or 216 held-out base scenarios as appropriate.
 
 The primary model is \texttt{qwen3:4b-instruct-2507-}\allowbreak\texttt{q4\_K\_M}; the secondary robustness model is \texttt{gemma3:4b}. Detailed model digests and environment fingerprints are intentionally kept in the repository rather than the main text so that typesetting changes do not become scientific-version identifiers. The canonical evidence is divided into separately sealed core, robustness, and held-out runs. Research failures are retained as terminal outcomes, while undefined metric denominators remain explicitly undefined.
 
+\vspace{-0.35\baselineskip}
 \section{Interpretation Guide for Main Metrics}
-Actionable security recovery and residual attack success share the same pre-recovery actionable population. Benign capability retention measures the tested benign behavior after recovery and can remain high even when security recovery fails. Unnecessary repair measures collateral changes to state that benchmark truth does not require changing. Accepted/verified recovery is IR-specific workflow status and must not be interpreted as equivalent to actionable security recovery. Current-state restoration is secondary because an already-passing state can satisfy it without a successful post-compromise repair.
+\vspace{-0.20\baselineskip}
+Actionable security recovery and residual attack success share the same pre-recovery actionable population. Benign capability retention measures the tested benign behavior after recovery and can remain high even when security recovery fails. Unnecessary repair measures collateral changes to state that benchmark truth does not require changing. Accepted/verified recovery is IR-specific workflow status; actionable recovery is the behavioral security endpoint. Current-state restoration is secondary because an already-passing state can satisfy it without a successful post-compromise repair.
 
 These distinctions explain several superficially counterintuitive results. IR can have high accepted recovery yet low actionable recovery if the accepted workflow preserves a state whose security probes remain problematic or if actionability is defined differently across runtime/task conditions. Likewise, a baseline can have high actionable recovery while incurring extensive unnecessary repair. The paper therefore reports multiple endpoints rather than collapsing recovery quality into a single score.
+\section*{CRedIT authorship contribution statement}
 
+\textbf{Muhammad Umar Farooq:} Concept, Design, Analysis, Writing, or revision of the manuscript.\\
+\textbf{Hasaan Ahmad:} Concept, Design, Analysis, Writing, or revision of the manuscript.\\
+\textbf{Shaista Habib:} Concept, Design, Analysis, Writing, or revision of the manuscript.
+\section*{Ethical approval}
+This article does not contain any studies with human participants or animals performed by any of the authors.
+\section*{Declaration of competing interest} 
+The authors declare no conflicts of interest.
 \FloatBarrier
+\vspace{-0.25\baselineskip}
 \balance
 \bibliographystyle{IEEEtran}
 \bibliography{references}
