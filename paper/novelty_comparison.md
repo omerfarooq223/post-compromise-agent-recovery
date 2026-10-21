@@ -1,6 +1,6 @@
 # Week 8 novelty comparison
 
-Audit date: **2026-09-06**. Audience: project team, supervisor, and manuscript reviewers.
+Audit date: **2026-09-06**. Audience: project team and manuscript reviewers.
 This is a claim audit, not manuscript prose or a reproduction of external results.
 Bibliography, versions and checked sections are in [the manifest](literature_audit_manifest.csv).
 

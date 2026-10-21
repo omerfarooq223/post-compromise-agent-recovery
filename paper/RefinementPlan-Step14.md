@@ -3,7 +3,7 @@
 ## Format constraints
 
 - Canonical template: `IEEEtran` journal class, two-column journal layout, IEEE bibliography style, standard `\appendix` mechanism.
-- No target venue/FYP page limit or compiled page count is documented. The template and title are therefore retained.
+- No target venue page limit or compiled page count is documented. The template and title are therefore retained.
 - `LATEX_COMPILER_UNAVAILABLE`; refinement will use static validation only.
 
 ## Diagnosed presentation issues and actions

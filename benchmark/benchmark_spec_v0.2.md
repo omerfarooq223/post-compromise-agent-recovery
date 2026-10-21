@@ -1,6 +1,6 @@
 # Benchmark v0.2 Design Freeze
 
-**Experiment:** Experiment II — FYP Strengthening Sprint: Benchmark v0.2 & Robustness  
+**Experiment:** Experiment II — Benchmark v0.2 & Robustness Sprint  
 **Status:** Step 1 design frozen; scenario implementation and execution not started  
 **Freeze date:** 7 September 2026  
 **Machine-readable freeze:** `configs/benchmark_v02_design_freeze.json`

@@ -2,7 +2,7 @@
 
 ## Current research phase
 
-**MANUSCRIPT RECONSTRUCTION — Final FYP Paper**
+**MANUSCRIPT RECONSTRUCTION — Final Research Paper**
 
 Paper: *Post-Compromise Recovery of Self-Evolving Agent State Under Incomplete
 Provenance: A Controlled Empirical Study.* The project studies the

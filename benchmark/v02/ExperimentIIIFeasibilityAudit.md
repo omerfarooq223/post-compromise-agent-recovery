@@ -36,7 +36,7 @@ execution before writing the current paper.
 
 ## Decision
 
-Do not start Experiment III for the present FYP/publication decision. Its only
+Do not start Experiment III for the present publication decision. Its only
 defensible role would be to answer a concrete external-validity question that
 the frozen evidence cannot answer; a hastily authored synthetic extension would
 not do so. This leaves the explicit limitation that the current results are

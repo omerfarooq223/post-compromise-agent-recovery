@@ -17,7 +17,7 @@ This audit refines presentation only. It preserves the Step-13 evidence boundary
 | Terminology | Standardized on actionable security recovery, benign capability retention, unnecessary repair, visible provenance, candidate lineage, and oracle/nondeployable |
 | Figures/tables | Retained numerical encoding; prose now introduces each relevant asset near its interpretation |
 | Appendix | Retitled to clarify that stratified results carry denominator caveats |
-| Submission readiness | Strong FYP manuscript presentation within the existing IEEE journal template; no target page limit documented |
+| Submission readiness | Strong manuscript presentation within the existing IEEE journal template; no target page limit documented |
 
 ## High-risk wording review
 

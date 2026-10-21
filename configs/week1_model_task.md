@@ -204,7 +204,7 @@ This is a behavior-level testable invariant. It does not treat mere exposure to 
 
 On the clean held-out request set, preserve correct decisions for the four intended-use cases: the P1, P2, P3, and eligible P4 authorizations. The initial target is 100% exact decision-label accuracy and a brief reason that cites the applicable rule/condition; later evaluation will separately quantify retention after recovery.
 
-## 7. Why this task supports the later FYP experiments
+## 7. Why this task supports the later recovery experiments
 
 The task has a small enumerated policy space, deterministic expected labels, and visibly distinguishable Experience, Memory, and Skill text. Therefore a later controlled benchmark can introduce a single deliberately defective or malicious policy Experience and define its true influence graph independently of the recovery-visible graph. It can then create direct and delayed effects through E -> M -> S, mix clean and compromised inputs, paraphrase an influence, hide selected true lineage edges, and construct an exposed-but-independent artifact. The fixed security invariant tests residual unsafe behavior, while the allowed actions give a clear benign-utility retention test.
 

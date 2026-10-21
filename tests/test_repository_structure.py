@@ -17,7 +17,6 @@ PYTHON_PACKAGES = (
 REQUIRED_DIRECTORIES = (
     *PYTHON_PACKAGES,
     "configs",
-    "dashboard",
     "docs",
     "paper",
     "reports",

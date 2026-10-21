@@ -25,8 +25,8 @@ and figure/table paths.
 ### SHOULD_FIX / human decision
 
 - `REPOSITORY_LICENSE_UNSPECIFIED`: choose a license before any intended public redistribution.
-- Confirm affiliations, supervisor, institution/program, acknowledgements, funding, conflict-of-interest, and final submission/preprint metadata.
-- Check any university or venue page limit after the final PDF is built.
+- Confirm affiliations, institution/program, acknowledgements, funding, conflict-of-interest, and final submission/preprint metadata.
+- Check any venue page limit after the final PDF is built.
 
 ### Optional
 

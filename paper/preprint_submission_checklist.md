@@ -16,7 +16,7 @@ Novelty risk: `HIGH`
 - [ ] Conflict-of-interest disclosure if applicable
 - [ ] Category/subject selection
 - [ ] Co-author approval
-- [ ] Supervisor approval if required by team/university process
+- [ ] Institutional approval if required by team/organizational process
 - [ ] Public code/evidence archive location and availability wording, if one will be released
 
 ## Manuscript and package QA
@@ -31,4 +31,4 @@ Novelty risk: `HIGH`
 - [x] Numeric audit PASS
 - [x] Novelty decision recorded
 
-The checked items record technical QA only. They do not indicate submission, publication, or approval by any author, supervisor, institution, repository, journal, or conference.
+The checked items record technical QA only. They do not indicate submission, publication, or approval by any author, institution, repository, journal, or conference.

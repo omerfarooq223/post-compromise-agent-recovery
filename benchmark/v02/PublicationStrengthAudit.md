@@ -89,7 +89,7 @@ completed recovery.
 
 | Standard | Current position | Concrete remaining gaps |
 |---|---|---|
-| Undergraduate FYP | Strong empirical systems/research project if reported honestly | rewrite legacy Week-7 framing; make Experiment-II primary; document failures, sealed evidence, and scope limits |
+| Standalone research paper | Strong empirical systems/research project if reported honestly | rewrite legacy Week-7 framing; make Experiment-II primary; document failures, sealed evidence, and scope limits |
 | Workshop/conference | Plausible controlled empirical submission, but not yet strong | no fair external method baseline; synthetic task substrate; only two 4B runtimes; limited F3 actionability; novelty must be narrowed after PGSR |
 | Ambitious Q1 journal | Not ready on current evidence | needs independently sourced/realistic workload(s), broader external validity, one or more fair external comparisons, mature failure analysis, and stronger artifact-level evidence sealing |
 
@@ -131,12 +131,12 @@ content-addressed closure for future work only; do not alter old seals.
 
 ## Strategic decision matrix
 
-| Option | Scientific/reviewer value | Risk and bias | Engineering / runtime | FYP and publication effect | Limitation left afterward |
+| Option | Scientific/reviewer value | Risk and bias | Engineering / runtime | Publication effect | Limitation left afterward |
 |---|---|---|---|---|---|
-| A — write now | consolidates complete, reproducible negative/positive evidence | lowest; no result-driven extension | paper work only / none | best FYP value now; bounded workshop case | external validity and fair external baseline absent |
+| A — write now | consolidates complete, reproducible negative/positive evidence | lowest; no result-driven extension | paper work only / none | strong immediate value; bounded workshop/conference case | external validity and fair external baseline absent |
 | B — EXT1 only | low unless a truly reproducible compatible method appears | high apples-to-oranges and post-results adaptation risk | currently indeterminate / not responsibly estimable | little current benefit | substrate mismatch remains |
 | C — compact Experiment III only | potentially medium if independently sourced and genuinely external | medium-high; design must be frozen without using results to tune | 3–6 weeks engineering; roughly 72–216 cells and 2–12 local-model hours *only after a new protocol* | could improve workshop case | no prior-work comparison; still limited scale |
-| D — EXT1 + III | highest only if both are independently justified | highest scope, fairness, and post-results risk | at least 5–10 weeks; EXT1 runtime unknown | not proportionate for current FYP | may still compare incompatible systems |
+| D — EXT1 + III | highest only if both are independently justified | highest scope, fairness, and post-results risk | at least 5–10 weeks; EXT1 runtime unknown | not proportionate for current scope | may still compare incompatible systems |
 
 **Recommendation: A.** No presently audited external baseline is fair and
 reproducible, and an Experiment III made merely of more synthetic cells has low

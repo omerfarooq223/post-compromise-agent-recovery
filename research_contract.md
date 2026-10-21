@@ -23,7 +23,7 @@ A self-evolving AI agent can learn from experiences, store persistent memories, 
 
 Recovery is relatively straightforward when a complete and trustworthy dependency graph is available: the system can inspect recorded descendants and decide what to remove, regenerate, or roll back.
 
-This FYP studies the harder case in which **some provenance or lineage links are missing, hidden, deleted, or ambiguous**.
+This research project studies the harder case in which **some provenance or lineage links are missing, hidden, deleted, or ambiguous**.
 
 In that setting, two problems arise:
 
@@ -125,7 +125,7 @@ Depending on the experiment, the recovery system may use:
 
 The benchmark may create synthetic malicious or defective artifacts to produce controlled contamination.
 
-This FYP does **not** study real-world exploitation of uncontrolled systems, live users, production infrastructure, or unauthorized environments.
+This study does **not** investigate real-world exploitation of uncontrolled systems, live users, production infrastructure, or unauthorized environments.
 
 ### 6.6 Recovery actions
 
@@ -181,7 +181,7 @@ The complete true dependency/contamination information created by the synthetic 
 
 ## 8. Assumptions Required for Feasibility
 
-This FYP assumes that:
+This study assumes that:
 
 1. The original compromised ancestor has already been diagnosed.
 2. Some execution or evolution history survives.
@@ -414,7 +414,7 @@ If this occurs, the paper should narrow the claim and report the recoverability 
 
 ---
 
-## 18. What Success Means for This FYP
+## 18. What Success Means for This Research Project
 
 ### Minimum Acceptable Outcome
 A working controlled benchmark, required baselines, an integrated recovery prototype, and rigorous evaluation showing where the approach works and where it fails.
@@ -425,7 +425,7 @@ The proposed method improves contamination detection/recovery while preserving m
 ### Strong Outcome
 The method demonstrates a statistically credible advantage, together with a useful recoverability boundary, across multiple scenario families and possibly a second model.
 
-A strong result is desirable but is **not required** for the FYP to be scientifically valid.
+A strong result is desirable but is **not required** for the project to be scientifically valid.
 
 ---
 
@@ -466,7 +466,7 @@ This document is the research scope contract.
 
 After Week 1, it should change only when:
 
-- a supervisor-approved scope change is required,
+- a formal scope change is required,
 - a novelty audit reveals serious overlap,
 - a feasibility failure forces narrowing, or
 - experimental evidence requires a more precise claim.
@@ -509,7 +509,7 @@ Implementation details may evolve freely as long as they do not silently change 
   question in section 3 is retained verbatim.
 - **Authorization/agreement:** Explicit Week-7 Step-1 task instruction. This
   records the requested extension under change control; it does not imply a
-  separate supervisor approval or a literature-driven pivot.
+  a separate project approval or a literature-driven pivot.
 - **Reason:** Align current documentation with implemented Week-6 recovery and
   pre-register evaluation before collecting final evidence.
 - **Latent causal contamination:** An artifact may currently satisfy the

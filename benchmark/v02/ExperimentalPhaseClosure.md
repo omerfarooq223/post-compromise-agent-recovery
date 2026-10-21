@@ -2,7 +2,7 @@
 
 **Status:** `EXPERIMENTAL_PHASE_COMPLETE_READY_FOR_MANUSCRIPT`  
 **Closure date:** 17 September 2026  
-**Scope:** formal closure of experimentation for the current FYP manuscript.
+**Scope:** formal closure of experimentation for the current research manuscript.
 
 ## Completed frozen evidence
 
@@ -32,7 +32,7 @@ semantics, or manuscript content is altered by this document.
   the manuscript after the Qwen/Gemma robustness evidence. It is not a remedy
   for model sensitivity in the frozen results.
 
-No further experiment is required for the current FYP manuscript. A future
+No further experiment is required for the current research manuscript. A future
 study must have a separately declared protocol and may not retroactively tune,
 reinterpret, or alter Experiment II.
 

@@ -1,6 +1,6 @@
 # Literature audit evidence notes
 
-**Date/access cutoff:** 2026-09-06, Asia/Karachi. Audience: FYP team and supervisor.
+**Date/access cutoff:** 2026-09-06, Asia/Karachi. Audience: research team and readers.
 **Scope:** final preprint-facing claim audit for the frozen synthetic single-agent recovery study. No geographical restriction; retrieved publications/revisions through the audit date, plus older relevant foundations. No experiments, external code execution, manuscript prose, or product work.
 
 ## Final bibliography expansion
@@ -11,7 +11,7 @@ On 2026-09-07, the final manuscript pass added seven directly relevant sources, 
 
 The requested `update_plan` tool was not exposed: discovery of callable tool metadata returned no match. This written phase record is the fallback.
 
-1. **Complete — Scope:** read the research contract, operating guide, prior audit/matrix, outline, results notes, Week5–7 closeouts, final six CSV tables/analysis, all five figure PNGs, and `docs/project/FYP Execution Plan.pdf`. The PDF's Week8 audit gate and scope limits agree with this task. Used PDF text extraction; layout redesign was not requested.
+1. **Complete — Scope:** read the research contract, operating guide, prior audit/matrix, outline, results notes, Week5–7 closeouts, final six CSV tables/analysis, all five figure PNGs, and project planning documents. The scope limits agree with this task. Used PDF text extraction; layout redesign was not requested.
 2. **Complete — Discovery:** primary arXiv title searches plus recovery/provenance/depth families; conference/OpenReview and Scholar-targeted searches; preserve every previous closest-work title. Three bounded independent research lanes reviewed recovery, attribution, and threat/depth papers.
 3. **Complete — Follow-up:** merged findings; checked explicit exclusions, missing retrieval-ID handling, edge-dropout experiments, newest revisions, and new MemoRepair/MemSecBench/REVISE leads. Followed the high-impact AEGIS repository lead through its primary proposal and version-pinned code.
 4. **Complete — Synthesis:** separate facts, interpretations and unknowns; narrow pipeline and surface priority claims; classify all eight proposed contributions.

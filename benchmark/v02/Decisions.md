@@ -634,7 +634,7 @@ negative evidence, validity limitations, and decision matrix.
 
 ## Step 10B experimental-phase closure decision
 
-Experimentation is closed for the current FYP manuscript because the authorized
+Experimentation is closed for the current research manuscript because the authorized
 core, Gemma robustness, and preregistered held-out evidence are complete,
 sealed, and analyzed, while the Step-10A audit found no fair reproducible EXT1
 candidate and no mature independently sourced Experiment III design with enough
