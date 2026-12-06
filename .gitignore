@@ -23,3 +23,6 @@ dist/
 # Generated experiment outputs
 runs/*
 !runs/.gitkeep
+
+# Local journal submission files
+/paper/submission/
