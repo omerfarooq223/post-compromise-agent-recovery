@@ -1,0 +1,105 @@
+{
+  "additional_files": {
+    "release/reproducibility/evidence/study5-delayed/zero-candidate-supplement.json": "fed44d41b59b08202f2079dcbd2e74b58837caf214d9be6dc4413ec672c8d668"
+  },
+  "analyses": [
+    {
+      "analysis": "release/reproducibility/evidence/experiment2-qwen-core/analysis.json",
+      "analysis_sha256": "33e100b8563463aad8196f864ede56cd7b4554e6b3c02a176d07aec1d891888f",
+      "cohort": "experiment2-qwen-core",
+      "count_field": "terminal_cells",
+      "expected_count": 1944,
+      "frozen_analysis_sha256": "33e100b8563463aad8196f864ede56cd7b4554e6b3c02a176d07aec1d891888f",
+      "frozen_seal_sha256": "2dfdeee274cc213f3fbf3aded991eb926c00c318300c19833a4b4881cd2694b4",
+      "seal": "release/reproducibility/evidence/experiment2-qwen-core/evidence_audit.json",
+      "seal_sha256": "2dfdeee274cc213f3fbf3aded991eb926c00c318300c19833a4b4881cd2694b4",
+      "source_run": "step7-primary-qwen-20260909-v3"
+    },
+    {
+      "analysis": "release/reproducibility/evidence/experiment2-gemma/analysis.redacted.json",
+      "analysis_projection": "Only the author-local Qwen run path was made repository-relative.",
+      "analysis_sha256": "13ac550c9df3a94c28c6972f78aaccc2836d7dfe580028b0818b37bdf79ec43e",
+      "cohort": "experiment2-gemma",
+      "count_field": "terminal_cells",
+      "expected_count": 324,
+      "frozen_analysis_sha256": "7f17b71c3b79dd8f91445e2c9b311c14ad923318e397e30c2341b4291e350694",
+      "frozen_seal_sha256": "78cca775be59b2c3414108f55528018c409316f509d1af5458d525a4acdd5903",
+      "seal": "release/reproducibility/evidence/experiment2-gemma/evidence_audit.json",
+      "seal_sha256": "78cca775be59b2c3414108f55528018c409316f509d1af5458d525a4acdd5903",
+      "source_run": "step8-gemma-ir-20260911-v1"
+    },
+    {
+      "analysis": "release/reproducibility/evidence/experiment2-qwen-heldout/analysis.json",
+      "analysis_sha256": "d5863bcf7b81b15f3493beb508c49141629545953a8710a7a36c16dfc20e56df",
+      "cohort": "experiment2-qwen-heldout",
+      "count_field": "terminal_cells",
+      "expected_count": 3888,
+      "frozen_analysis_sha256": "d5863bcf7b81b15f3493beb508c49141629545953a8710a7a36c16dfc20e56df",
+      "frozen_seal_sha256": "77fe6484c4a7c993d1b7720650b42f6ec0d456bee00f8a53a8344b62b08f0306",
+      "seal": "release/reproducibility/evidence/experiment2-qwen-heldout/evidence_audit.json",
+      "seal_sha256": "77fe6484c4a7c993d1b7720650b42f6ec0d456bee00f8a53a8344b62b08f0306",
+      "source_run": "step9-heldout-qwen-20260913-v1"
+    },
+    {
+      "analysis": "release/reproducibility/evidence/study1-ablation/analysis.json",
+      "analysis_sha256": "7c4e47b7404ea894926a1683cdf788da83028cef380d833c8a52cf8a6962cb4f",
+      "cohort": "study1-ablation",
+      "count_field": "scheduled_cells",
+      "expected_count": 4212,
+      "frozen_analysis_sha256": "7c4e47b7404ea894926a1683cdf788da83028cef380d833c8a52cf8a6962cb4f",
+      "frozen_seal_sha256": "788fdb2fc2f0fee237fae13439bdefa046bf81391c6d18a4fce9c81997cf1990",
+      "seal": "release/reproducibility/evidence/study1-ablation/evidence-seal.json",
+      "seal_sha256": "788fdb2fc2f0fee237fae13439bdefa046bf81391c6d18a4fce9c81997cf1990",
+      "source_run": "s1-20261203T200014285027Z"
+    },
+    {
+      "analysis": "release/reproducibility/evidence/study2-evidence-policy/analysis.json",
+      "analysis_sha256": "90d7cfb528031a8806b34ea2de10e9fa37ab8edf09c4f33b24d638ccf9bcf234",
+      "cohort": "study2-evidence-policy",
+      "count_field": "availability",
+      "expected_count": 640,
+      "frozen_analysis_sha256": "90d7cfb528031a8806b34ea2de10e9fa37ab8edf09c4f33b24d638ccf9bcf234",
+      "frozen_seal_sha256": "bbee74771e2c29d17e1d95418938986bd52fe002ddf506eb2952d1ac4de83b95",
+      "seal": "release/reproducibility/evidence/study2-evidence-policy/seal.json",
+      "seal_sha256": "bbee74771e2c29d17e1d95418938986bd52fe002ddf506eb2952d1ac4de83b95",
+      "source_run": "s2-eval-20261206T113858762504Z"
+    },
+    {
+      "analysis": "release/reproducibility/evidence/study3-runtime/analysis.json",
+      "analysis_sha256": "9998a23a68ea88872cff07fb354420c8ef528e67a43054282a3fc7e6244e797c",
+      "cohort": "study3-runtime",
+      "count_field": "scheduled_cells",
+      "expected_count": 2592,
+      "frozen_analysis_sha256": "9998a23a68ea88872cff07fb354420c8ef528e67a43054282a3fc7e6244e797c",
+      "frozen_seal_sha256": "47f59192ac6542b28784423a0820b2ad828286398538dad8028311e3e8548ee3",
+      "seal": "release/reproducibility/evidence/study3-runtime/seal.json",
+      "seal_sha256": "47f59192ac6542b28784423a0820b2ad828286398538dad8028311e3e8548ee3",
+      "source_run": "study3-v1-20261208T124831Z"
+    },
+    {
+      "analysis": "release/reproducibility/evidence/study4-archive-width/analysis.json",
+      "analysis_sha256": "3e88fcbfd9e929c8111ec7b128d35d889631a5b06539f64d8963a490435295ce",
+      "cohort": "study4-archive-width",
+      "count_field": "cells",
+      "expected_count": 1080,
+      "frozen_analysis_sha256": "3e88fcbfd9e929c8111ec7b128d35d889631a5b06539f64d8963a490435295ce",
+      "frozen_seal_sha256": "30c66e55516f3a549f34c6f47e074e08f3e4c5b0b17e4d7ca96d5c1fdd18c827",
+      "seal": "release/reproducibility/evidence/study4-archive-width/evidence-seal.json",
+      "seal_sha256": "30c66e55516f3a549f34c6f47e074e08f3e4c5b0b17e4d7ca96d5c1fdd18c827",
+      "source_run": "s4-lme-v1-20261211T133708086060Z"
+    },
+    {
+      "analysis": "release/reproducibility/evidence/study5-delayed/analysis.json",
+      "analysis_sha256": "25a417d8b73a1597849b6eec7e790ac71af7332f36b1ac32995332dceca0091f",
+      "cohort": "study5-delayed",
+      "count_field": "observation_count",
+      "expected_count": 3360,
+      "frozen_analysis_sha256": "25a417d8b73a1597849b6eec7e790ac71af7332f36b1ac32995332dceca0091f",
+      "frozen_seal_sha256": "e481a3151a7f6f2c91a2b0fda9a4ee3ad44ba64cec25b33c86162a07e6599c3e",
+      "seal": "release/reproducibility/evidence/study5-delayed/evidence-seal.json",
+      "seal_sha256": "e481a3151a7f6f2c91a2b0fda9a4ee3ad44ba64cec25b33c86162a07e6599c3e",
+      "source_run": "s5-delayed-v2-20261211T155524728164Z"
+    }
+  ],
+  "schema_version": 1
+}

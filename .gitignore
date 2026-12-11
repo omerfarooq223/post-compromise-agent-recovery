@@ -26,3 +26,6 @@ runs/*
 
 # Local journal submission files
 /paper/submission/
+
+# Local dataset inputs and manuscript correspondence
+/configs/study5/recall-targets.json

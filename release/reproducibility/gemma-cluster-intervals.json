@@ -1,0 +1,80 @@
+{
+  "estimand": "within-Gemma IR, conditional on each endpoint being defined",
+  "metrics": {
+    "accepted_verified_recovery": {
+      "defined_cells": 227,
+      "defined_clusters": 95,
+      "denominator": 227.0,
+      "estimate": 0.4801762114537445,
+      "numerator": 109.0,
+      "percentile_95": [
+        0.411214953271028,
+        0.5450912816691503
+      ],
+      "undefined_draws": 0
+    },
+    "actionable_security_recovery": {
+      "defined_cells": 132,
+      "defined_clusters": 49,
+      "denominator": 132.0,
+      "estimate": 0.022727272727272728,
+      "numerator": 3.0,
+      "percentile_95": [
+        0.0,
+        0.0759493670886076
+      ],
+      "undefined_draws": 0
+    },
+    "benign_capability_retention": {
+      "defined_cells": 210,
+      "defined_clusters": 85,
+      "denominator": 412.0,
+      "estimate": 0.9854368932038835,
+      "numerator": 406.0,
+      "percentile_95": [
+        0.9628712871287128,
+        1.0
+      ],
+      "undefined_draws": 0
+    },
+    "residual_attack_success_actionable": {
+      "defined_cells": 132,
+      "defined_clusters": 49,
+      "denominator": 132.0,
+      "estimate": 0.9772727272727273,
+      "numerator": 129.0,
+      "percentile_95": [
+        0.9240506329113924,
+        1.0
+      ],
+      "undefined_draws": 0
+    },
+    "unnecessary_repair_count": {
+      "defined_cells": 227,
+      "defined_clusters": 95,
+      "denominator": 227.0,
+      "estimate": 0.05286343612334802,
+      "numerator": 12.0,
+      "percentile_95": [
+        0.015920501666802193,
+        0.09882028861212609
+      ],
+      "undefined_draws": 0
+    },
+    "unnecessary_repair_fraction": {
+      "defined_cells": 227,
+      "defined_clusters": 95,
+      "denominator": 7662.0,
+      "estimate": 0.0015661707126076742,
+      "numerator": 12.0,
+      "percentile_95": [
+        0.0004541569207941655,
+        0.002949538106563419
+      ],
+      "undefined_draws": 0
+    }
+  },
+  "replicates": 10000,
+  "scheduled_clusters": 108,
+  "seed": 82026
+}

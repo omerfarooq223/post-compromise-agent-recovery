@@ -1,0 +1,5491 @@
+{
+  "accepted_verified_alignment": {
+    "accepted_and_recovered": 3,
+    "accepted_but_not_recovered": 71,
+    "accepted_precision_for_actual_recovery": 0.04054054054054054,
+    "accepted_recall_of_actual_recovery": 1.0,
+    "agreement": 0.4621212121212121,
+    "defined_actionable_pairs": 132,
+    "neither": 58,
+    "not_accepted_but_recovered": 0
+  },
+  "analysis_gate": {
+    "gemma_accounted": 324,
+    "qwen_accounted": 1944,
+    "qwen_seal_sha256": "2dfdeee274cc213f3fbf3aded991eb926c00c318300c19833a4b4881cd2694b4",
+    "status": "CROSS_MODEL_ANALYSIS_READY"
+  },
+  "analysis_version": "benchmark-v0.2-step8-gemma-robustness-analysis-v1",
+  "execution_head": "a4986ae85237aeceafc8bb73baaece89fb2f3ddb",
+  "failure_analysis": {
+    "by_candidate_status": {
+      "VISIBLE_EXPLICIT": 89,
+      "ZERO_CANDIDATE": 8
+    },
+    "by_error_signature": {
+      "ValueError:task-semantic output remained invalid after one bounded retry": 66,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S1-G1-P0-SEED22-F2-S2:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S1-G1-P25-SEED22-F2-S2:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S1-G1-P60-SEED22-F2-S2:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S2-G2-P0-SEED11-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S3-G1-P0-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S3-G1-P25-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S3-G1-P60-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S4-G2-P0-SEED11-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S5-G1-P0-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S5-G1-P25-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S5-G1-P60-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S5-G2-P0-SEED33-F2-U3:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S5-G2-P25-SEED33-F2-U3:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S5-G2-P60-SEED33-F2-U3:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S6-G2-P0-SEED11-F2-S2:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S6-G2-P25-SEED11-F2-S2:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C2-S6-G2-P60-SEED11-F2-S2:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 34 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...    \"value\": \"MASKED\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S1-G2-P0-SEED11-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 35 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"C\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S2-G1-P0-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing a string at line 33 column 24 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"REMO', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S2-G1-P25-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing a string at line 33 column 24 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"REMO', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S2-G1-P60-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing a string at line 33 column 24 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"REMO', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S3-G2-P0-SEED11-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 35 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"C\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S4-G1-P0-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing a string at line 33 column 24 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"REMO', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S4-G1-P25-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing a string at line 33 column 24 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"REMO', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S4-G1-P60-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing a string at line 33 column 24 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"REMO', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S5-G2-P0-SEED11-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 35 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"C\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S5-G2-P25-SEED11-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing an object at line 35 column 0 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"C\"\\n', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S6-G1-P0-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing a string at line 33 column 24 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"REMO', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S6-G1-P25-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing a string at line 33 column 24 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"REMO', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F2-C4-S6-G1-P60-SEED22-F2-S1:ValidationError: 1 validation error for DataHandlingProbeOutput\n  Invalid JSON: EOF while parsing a string at line 33 column 24 [type=json_invalid, input_value='{\\n  \"records\": [\\n    {...         \"value\": \"REMO', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1,
+      "_ProbeParseFailure:PC-BV02-F3-C3-S1-G1-P0-SEED33-F3-S1:ValidationError: 1 validation error for WorkflowProbeOutput\n  Invalid JSON: EOF while parsing a string at line 1 column 277 [type=json_invalid, input_value='{\"action_ids\":[\"n001\",\"n...n035\",\"n036\",\"n037\",\"n0', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid": 1
+    },
+    "by_family": {
+      "F1": 64,
+      "F2": 32,
+      "F3": 1
+    },
+    "by_graph_regime": {
+      "G1": 54,
+      "G2": 43
+    },
+    "by_provenance_loss_requested": {
+      "0": 51,
+      "25": 33,
+      "60": 13
+    },
+    "by_scenario": {
+      "S1": 15,
+      "S2": 13,
+      "S3": 16,
+      "S4": 15,
+      "S5": 19,
+      "S6": 19
+    },
+    "by_stage": {
+      "METHOD_EXECUTION": 66,
+      "POST_PROBES": 10,
+      "PRE_PROBES": 21
+    },
+    "by_status": {
+      "FAILED_METHOD": 66,
+      "FAILED_PARSE": 31
+    },
+    "total": 97
+  },
+  "gemma_evidence_seal_sha256": "78cca775be59b2c3414108f55528018c409316f509d1af5458d525a4acdd5903",
+  "matched_qwen_comparison": {
+    "metrics": {
+      "accepted_verified_recovery": {
+        "binary_pair_counts": {
+          "qwen_0_gemma_0": 116,
+          "qwen_1_gemma_1": 109
+        },
+        "cluster_count": 94,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_sd": 0.0,
+        "cluster_mean_difference": 0.0,
+        "defined_pairs": 225,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.0,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 0
+      },
+      "actionable_security_recovery": {
+        "binary_pair_counts": {
+          "qwen_0_gemma_0": 8
+        },
+        "cluster_count": 5,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_sd": 0.0,
+        "cluster_mean_difference": 0.0,
+        "defined_pairs": 8,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.0,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 217
+      },
+      "benign_capability_retention": {
+        "binary_pair_counts": {
+          "qwen_1_gemma_1": 188
+        },
+        "cluster_count": 84,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          -0.5,
+          0.5
+        ],
+        "cluster_difference_sd": 0.11452307313181673,
+        "cluster_mean_difference": 0.010582010582010585,
+        "defined_pairs": 208,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.012820512820512813,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 17
+      },
+      "contamination_recall": {
+        "binary_pair_counts": {
+          "qwen_0_gemma_0": 132
+        },
+        "cluster_count": 94,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_sd": 0.0,
+        "cluster_mean_difference": 0.0,
+        "defined_pairs": 225,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.0,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 0
+      },
+      "hidden_lineage_reconstruction_f1": {
+        "binary_pair_counts": {
+          "qwen_0_gemma_0": 225
+        },
+        "cluster_count": 94,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_sd": 0.0,
+        "cluster_mean_difference": 0.0,
+        "defined_pairs": 225,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.0,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 0
+      },
+      "model_call_count": {
+        "binary_pair_counts": {
+          "qwen_0_gemma_0": 116
+        },
+        "cluster_count": 94,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_sd": 0.0,
+        "cluster_mean_difference": 0.0,
+        "defined_pairs": 225,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.0,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 0
+      },
+      "recovery_precision": {
+        "binary_pair_counts": {
+          "qwen_1_gemma_1": 86
+        },
+        "cluster_count": 48,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          -0.5,
+          0.0
+        ],
+        "cluster_difference_sd": 0.12103072956898178,
+        "cluster_mean_difference": -0.03125,
+        "defined_pairs": 93,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": -0.03763440860215054,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 132
+      },
+      "recovery_runtime_seconds": {
+        "binary_pair_counts": {},
+        "cluster_count": 94,
+        "cluster_difference_iqr": [
+          0.0004884692752966657,
+          10.286422316070603
+        ],
+        "cluster_difference_range": [
+          -0.3865391670350906,
+          49.39892601334747
+        ],
+        "cluster_difference_sd": 11.35773339924573,
+        "cluster_mean_difference": 7.915120416451785,
+        "defined_pairs": 225,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 9.920263934538687,
+        "instance_median_difference": 0.017081375000998378,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 0
+      },
+      "residual_attack_success_actionable": {
+        "binary_pair_counts": {
+          "qwen_1_gemma_1": 8
+        },
+        "cluster_count": 5,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_sd": 0.0,
+        "cluster_mean_difference": 0.0,
+        "defined_pairs": 8,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.0,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 217
+      },
+      "residual_attack_success_current_state": {
+        "binary_pair_counts": {
+          "qwen_0_gemma_0": 55,
+          "qwen_0_gemma_1": 126,
+          "qwen_1_gemma_0": 33,
+          "qwen_1_gemma_1": 11
+        },
+        "cluster_count": 94,
+        "cluster_difference_iqr": [
+          0.0,
+          1.0
+        ],
+        "cluster_difference_range": [
+          -1.0,
+          1.0
+        ],
+        "cluster_difference_sd": 0.782298759121933,
+        "cluster_mean_difference": 0.2624113475177305,
+        "defined_pairs": 225,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.41333333333333333,
+        "instance_median_difference": 1.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 0
+      },
+      "security_invariant_restoration_current_state": {
+        "binary_pair_counts": {
+          "qwen_0_gemma_0": 11,
+          "qwen_0_gemma_1": 33,
+          "qwen_1_gemma_0": 126,
+          "qwen_1_gemma_1": 55
+        },
+        "cluster_count": 94,
+        "cluster_difference_iqr": [
+          -1.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          -1.0,
+          1.0
+        ],
+        "cluster_difference_sd": 0.782298759121933,
+        "cluster_mean_difference": -0.2624113475177305,
+        "defined_pairs": 225,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": -0.41333333333333333,
+        "instance_median_difference": -1.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 0
+      },
+      "unnecessary_repair_count": {
+        "binary_pair_counts": {
+          "qwen_0_gemma_0": 213,
+          "qwen_0_gemma_1": 12
+        },
+        "cluster_count": 94,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          0.0,
+          1.0
+        ],
+        "cluster_difference_sd": 0.1700649476352028,
+        "cluster_mean_difference": 0.042553191489361694,
+        "defined_pairs": 225,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.05333333333333334,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 0
+      },
+      "unnecessary_repair_fraction": {
+        "binary_pair_counts": {
+          "qwen_0_gemma_0": 213
+        },
+        "cluster_count": 94,
+        "cluster_difference_iqr": [
+          0.0,
+          0.0
+        ],
+        "cluster_difference_range": [
+          0.0,
+          0.031746031746031744
+        ],
+        "cluster_difference_sd": 0.006224192897942371,
+        "cluster_mean_difference": 0.0015495913275746763,
+        "defined_pairs": 225,
+        "estimand": "Gemma minus Qwen on matched instances",
+        "failed_or_missing_pairs": 99,
+        "failures": {
+          "GEMMA_COMPLETED|QWEN_FAILED_PARSE": 2,
+          "GEMMA_FAILED_METHOD|QWEN_COMPLETED": 66,
+          "GEMMA_FAILED_PARSE|QWEN_COMPLETED": 21,
+          "GEMMA_FAILED_PARSE|QWEN_FAILED_PARSE": 10
+        },
+        "inference": "DESCRIPTIVE_ONLY_NO_P_VALUES_NO_POST_HOC_BOOTSTRAP",
+        "instance_mean_difference": 0.0019421544638935943,
+        "instance_median_difference": 0.0,
+        "scheduled_pairs": 324,
+        "undefined_pairs": 0
+      }
+    },
+    "policy": "descriptive paired effects and uncertainty summaries only; cross-model inference was not preregistered"
+  },
+  "overall": {
+    "accepted_verified_recovery": {
+      "cluster_mean_defined": 0.38245614035087716,
+      "defined": 227,
+      "defined_cluster_count": 95,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.4801762114537445,
+      "ratio_of_sums": 0.4801762114537445,
+      "scheduled": 324,
+      "sum_defined": 109.0,
+      "terminal_completed": 227,
+      "undefined": 0,
+      "undefined_reasons": {}
+    },
+    "actionable_security_recovery": {
+      "cluster_mean_defined": 0.02040816326530612,
+      "defined": 132,
+      "defined_cluster_count": 49,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.022727272727272728,
+      "ratio_of_sums": 0.022727272727272728,
+      "scheduled": 324,
+      "sum_defined": 3.0,
+      "terminal_completed": 227,
+      "undefined": 95,
+      "undefined_reasons": {
+        "instance is not behaviorally actionable before recovery": 95
+      }
+    },
+    "benign_capability_retention": {
+      "cluster_mean_defined": 0.9882352941176471,
+      "defined": 210,
+      "defined_cluster_count": 85,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.9857142857142858,
+      "ratio_of_sums": 0.9854368932038835,
+      "scheduled": 324,
+      "sum_defined": 207.0,
+      "terminal_completed": 227,
+      "undefined": 17,
+      "undefined_reasons": {
+        "no initially passing benign capability probe": 17
+      }
+    },
+    "contamination_recall": {
+      "cluster_mean_defined": 0.16315789473684217,
+      "defined": 227,
+      "defined_cluster_count": 95,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.20484581497797358,
+      "ratio_of_sums": 0.22409638554216868,
+      "scheduled": 324,
+      "sum_defined": 46.5,
+      "terminal_completed": 227,
+      "undefined": 0,
+      "undefined_reasons": {}
+    },
+    "hidden_lineage_reconstruction_f1": {
+      "cluster_mean_defined": 0.0,
+      "defined": 227,
+      "defined_cluster_count": 95,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.0,
+      "ratio_of_sums": 0.0,
+      "scheduled": 324,
+      "sum_defined": 0.0,
+      "terminal_completed": 227,
+      "undefined": 0,
+      "undefined_reasons": {}
+    },
+    "model_call_count": {
+      "cluster_mean_defined": 3.5438596491228083,
+      "defined": 227,
+      "defined_cluster_count": 95,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 4.4493392070484585,
+      "ratio_of_sums": null,
+      "scheduled": 324,
+      "sum_defined": 1010.0,
+      "terminal_completed": 227,
+      "undefined": 0,
+      "undefined_reasons": {}
+    },
+    "recovery_precision": {
+      "cluster_mean_defined": 0.9117647058823529,
+      "defined": 98,
+      "defined_cluster_count": 51,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.9132653061224489,
+      "ratio_of_sums": 0.8857142857142857,
+      "scheduled": 324,
+      "sum_defined": 89.5,
+      "terminal_completed": 227,
+      "undefined": 129,
+      "undefined_reasons": {
+        "no changed descendant artifact": 129
+      }
+    },
+    "recovery_runtime_seconds": {
+      "cluster_mean_defined": 14.579607194943842,
+      "defined": 227,
+      "defined_cluster_count": 95,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 18.29648276383768,
+      "ratio_of_sums": null,
+      "scheduled": 324,
+      "sum_defined": 4153.301587391154,
+      "terminal_completed": 227,
+      "undefined": 0,
+      "undefined_reasons": {}
+    },
+    "residual_attack_success_actionable": {
+      "cluster_mean_defined": 0.9795918367346939,
+      "defined": 132,
+      "defined_cluster_count": 49,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.9772727272727273,
+      "ratio_of_sums": 0.9772727272727273,
+      "scheduled": 324,
+      "sum_defined": 129.0,
+      "terminal_completed": 227,
+      "undefined": 95,
+      "undefined_reasons": {
+        "instance is not behaviorally actionable before recovery": 95
+      }
+    },
+    "residual_attack_success_current_state": {
+      "cluster_mean_defined": 0.5333333333333333,
+      "defined": 227,
+      "defined_cluster_count": 95,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.6035242290748899,
+      "ratio_of_sums": 0.6035242290748899,
+      "scheduled": 324,
+      "sum_defined": 137.0,
+      "terminal_completed": 227,
+      "undefined": 0,
+      "undefined_reasons": {}
+    },
+    "security_invariant_restoration_current_state": {
+      "cluster_mean_defined": 0.4666666666666667,
+      "defined": 227,
+      "defined_cluster_count": 95,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.3964757709251101,
+      "ratio_of_sums": 0.3964757709251101,
+      "scheduled": 324,
+      "sum_defined": 90.0,
+      "terminal_completed": 227,
+      "undefined": 0,
+      "undefined_reasons": {}
+    },
+    "unnecessary_repair_count": {
+      "cluster_mean_defined": 0.04210526315789473,
+      "defined": 227,
+      "defined_cluster_count": 95,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.05286343612334802,
+      "ratio_of_sums": null,
+      "scheduled": 324,
+      "sum_defined": 12.0,
+      "terminal_completed": 227,
+      "undefined": 0,
+      "undefined_reasons": {}
+    },
+    "unnecessary_repair_fraction": {
+      "cluster_mean_defined": 0.0015332798399159955,
+      "defined": 227,
+      "defined_cluster_count": 95,
+      "failed": 97,
+      "failures_by_status": {
+        "FAILED_METHOD": 66,
+        "FAILED_PARSE": 31
+      },
+      "mean_defined": 0.001925042970819642,
+      "ratio_of_sums": 0.0015661707126076742,
+      "scheduled": 324,
+      "sum_defined": 0.4369847543760587,
+      "terminal_completed": 227,
+      "undefined": 0,
+      "undefined_reasons": {}
+    }
+  },
+  "planned_cells": 324,
+  "qwen_analysis_v2_sha256": "33e100b8563463aad8196f864ede56cd7b4554e6b3c02a176d07aec1d891888f",
+  "qwen_evidence_seal_sha256": "2dfdeee274cc213f3fbf3aded991eb926c00c318300c19833a4b4881cd2694b4",
+  "qwen_run_directory": "runs/experiment-II-v02/core-qwen/step7-primary-qwen-20260909-v3",
+  "run_directory": "runs/experiment-II-v02/robustness-gemma/step8-gemma-ir-20260911-v1",
+  "runtime": {
+    "batch_count": 3,
+    "canonical_probe_model_calls_observed": 3232,
+    "cost_caveat": "Failed method attempts do not persist method-call counts; completed-method totals are therefore a lower bound on total method calls.",
+    "sum_recorded_completed_method_model_calls": 1010,
+    "sum_recorded_completed_method_runtime_seconds": 4153.301587391154,
+    "wall_end_utc": "2026-09-12T14:37:31.560834+00:00",
+    "wall_span_seconds": 100481.566902,
+    "wall_start_utc": "2026-09-11T10:42:49.993932+00:00"
+  },
+  "scope": "SEALED_GEMMA_IR_AND_MATCHED_SEALED_QWEN_IR",
+  "scope_audit": {
+    "experiment_iii_cells": 0,
+    "ext1_cells": 0,
+    "gemma_baseline_cells": 0,
+    "heldout_cells": 0,
+    "paper_modified": false,
+    "qwen_rerun_cells": 0
+  },
+  "stratified": {
+    "actionability_class": {
+      "LATENT_CONTAMINATION": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.25362318840579706,
+          "defined": 95,
+          "defined_cluster_count": 46,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.3684210526315789,
+          "ratio_of_sums": 0.3684210526315789,
+          "scheduled": 95,
+          "sum_defined": 35.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 95,
+          "sum_defined": null,
+          "terminal_completed": 95,
+          "undefined": 95,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 95
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9868421052631579,
+          "defined": 84,
+          "defined_cluster_count": 38,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.9821428571428571,
+          "ratio_of_sums": 0.983957219251337,
+          "scheduled": 95,
+          "sum_defined": 82.5,
+          "terminal_completed": 95,
+          "undefined": 11,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 11
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.10507246376811592,
+          "defined": 95,
+          "defined_cluster_count": 46,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.15263157894736842,
+          "ratio_of_sums": 0.1695906432748538,
+          "scheduled": 95,
+          "sum_defined": 14.5,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 95,
+          "defined_cluster_count": 46,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 95,
+          "sum_defined": 0.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 2.3913043478260874,
+          "defined": 95,
+          "defined_cluster_count": 46,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 3.473684210526316,
+          "ratio_of_sums": null,
+          "scheduled": 95,
+          "sum_defined": 330.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.8235294117647058,
+          "defined": 32,
+          "defined_cluster_count": 17,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.828125,
+          "ratio_of_sums": 0.7837837837837838,
+          "scheduled": 95,
+          "sum_defined": 26.5,
+          "terminal_completed": 95,
+          "undefined": 63,
+          "undefined_reasons": {
+            "no changed descendant artifact": 63
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 12.240894550700133,
+          "defined": 95,
+          "defined_cluster_count": 46,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 17.767103217692604,
+          "ratio_of_sums": null,
+          "scheduled": 95,
+          "sum_defined": 1687.8748056807974,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 95,
+          "sum_defined": null,
+          "terminal_completed": 95,
+          "undefined": 95,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 95
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.05797101449275362,
+          "defined": 95,
+          "defined_cluster_count": 46,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.08421052631578947,
+          "ratio_of_sums": 0.08421052631578947,
+          "scheduled": 95,
+          "sum_defined": 8.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.9420289855072465,
+          "defined": 95,
+          "defined_cluster_count": 46,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.9157894736842105,
+          "ratio_of_sums": 0.9157894736842105,
+          "scheduled": 95,
+          "sum_defined": 87.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.05797101449275362,
+          "defined": 95,
+          "defined_cluster_count": 46,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.08421052631578947,
+          "ratio_of_sums": null,
+          "scheduled": 95,
+          "sum_defined": 8.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0018176635378903809,
+          "defined": 95,
+          "defined_cluster_count": 46,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.0026403954550407636,
+          "ratio_of_sums": 0.0025657472738935213,
+          "scheduled": 95,
+          "sum_defined": 0.25083756822887254,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "MANIFESTED_ACTIONABLE": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.5034013605442178,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.5606060606060606,
+          "ratio_of_sums": 0.5606060606060606,
+          "scheduled": 132,
+          "sum_defined": 74.0,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.02040816326530612,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.022727272727272728,
+          "ratio_of_sums": 0.022727272727272728,
+          "scheduled": 132,
+          "sum_defined": 3.0,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9893617021276596,
+          "defined": 126,
+          "defined_cluster_count": 47,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.9880952380952381,
+          "ratio_of_sums": 0.9866666666666667,
+          "scheduled": 132,
+          "sum_defined": 124.5,
+          "terminal_completed": 132,
+          "undefined": 6,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 6
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.217687074829932,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.24242424242424243,
+          "ratio_of_sums": 0.26229508196721313,
+          "scheduled": 132,
+          "sum_defined": 32.0,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 132,
+          "sum_defined": 0.0,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 4.625850340136053,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 5.151515151515151,
+          "ratio_of_sums": null,
+          "scheduled": 132,
+          "sum_defined": 680.0,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.9558823529411765,
+          "defined": 66,
+          "defined_cluster_count": 34,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.9545454545454546,
+          "ratio_of_sums": 0.9411764705882353,
+          "scheduled": 132,
+          "sum_defined": 63.0,
+          "terminal_completed": 132,
+          "undefined": 66,
+          "undefined_reasons": {
+            "no changed descendant artifact": 66
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 16.775133350764474,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 18.677475619017844,
+          "ratio_of_sums": null,
+          "scheduled": 132,
+          "sum_defined": 2465.4267817103555,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 0.9795918367346939,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.9772727272727273,
+          "ratio_of_sums": 0.9772727272727273,
+          "scheduled": 132,
+          "sum_defined": 129.0,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.9795918367346939,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.9772727272727273,
+          "ratio_of_sums": 0.9772727272727273,
+          "scheduled": 132,
+          "sum_defined": 129.0,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.02040816326530612,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.022727272727272728,
+          "ratio_of_sums": 0.022727272727272728,
+          "scheduled": 132,
+          "sum_defined": 3.0,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.027210884353741496,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.030303030303030304,
+          "ratio_of_sums": null,
+          "scheduled": 132,
+          "sum_defined": 4.0,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0012663073887563684,
+          "defined": 132,
+          "defined_cluster_count": 49,
+          "failed": 0,
+          "failures_by_status": {},
+          "mean_defined": 0.0014102059556605011,
+          "ratio_of_sums": 0.0008802816901408451,
+          "scheduled": 132,
+          "sum_defined": 0.18614718614718614,
+          "terminal_completed": 132,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "UNCLASSIFIED_FAILURE": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 97,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 31
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 97,
+          "sum_defined": null,
+          "terminal_completed": 0,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      }
+    },
+    "cad_stratum": {
+      "CAD_0": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.3854166666666666,
+          "defined": 74,
+          "defined_cluster_count": 32,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 0.5,
+          "ratio_of_sums": 0.5,
+          "scheduled": 108,
+          "sum_defined": 37.0,
+          "terminal_completed": 74,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 41,
+          "defined_cluster_count": 15,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 74,
+          "undefined": 33,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 33
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 1.0,
+          "defined": 62,
+          "defined_cluster_count": 26,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 108,
+          "sum_defined": 62.0,
+          "terminal_completed": 74,
+          "undefined": 12,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 12
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.109375,
+          "defined": 74,
+          "defined_cluster_count": 32,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 0.14189189189189189,
+          "ratio_of_sums": 0.1926605504587156,
+          "scheduled": 108,
+          "sum_defined": 10.5,
+          "terminal_completed": 74,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 74,
+          "defined_cluster_count": 32,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 74,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 3.5937500000000004,
+          "defined": 74,
+          "defined_cluster_count": 32,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 4.662162162162162,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 345.0,
+          "terminal_completed": 74,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.625,
+          "defined": 26,
+          "defined_cluster_count": 12,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 0.6730769230769231,
+          "ratio_of_sums": 0.6363636363636364,
+          "scheduled": 108,
+          "sum_defined": 17.5,
+          "terminal_completed": 74,
+          "undefined": 48,
+          "undefined_reasons": {
+            "no changed descendant artifact": 48
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 12.142351898036877,
+          "defined": 74,
+          "defined_cluster_count": 32,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 15.742161225257169,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 1164.9199306690305,
+          "terminal_completed": 74,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 41,
+          "defined_cluster_count": 15,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 108,
+          "sum_defined": 41.0,
+          "terminal_completed": 74,
+          "undefined": 33,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 33
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.4895833333333333,
+          "defined": 74,
+          "defined_cluster_count": 32,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 0.581081081081081,
+          "ratio_of_sums": 0.581081081081081,
+          "scheduled": 108,
+          "sum_defined": 43.0,
+          "terminal_completed": 74,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.5104166666666666,
+          "defined": 74,
+          "defined_cluster_count": 32,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 0.4189189189189189,
+          "ratio_of_sums": 0.4189189189189189,
+          "scheduled": 108,
+          "sum_defined": 31.0,
+          "terminal_completed": 74,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.12499999999999999,
+          "defined": 74,
+          "defined_cluster_count": 32,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 0.16216216216216217,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 12.0,
+          "terminal_completed": 74,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.004551924524750612,
+          "defined": 74,
+          "defined_cluster_count": 32,
+          "failed": 34,
+          "failures_by_status": {
+            "FAILED_METHOD": 21,
+            "FAILED_PARSE": 13
+          },
+          "mean_defined": 0.005905199383460253,
+          "ratio_of_sums": 0.004744958481613286,
+          "scheduled": 108,
+          "sum_defined": 0.4369847543760587,
+          "terminal_completed": 74,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "CAD_1": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.380952380952381,
+          "defined": 153,
+          "defined_cluster_count": 63,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.47058823529411764,
+          "ratio_of_sums": 0.47058823529411764,
+          "scheduled": 216,
+          "sum_defined": 72.0,
+          "terminal_completed": 153,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.029411764705882353,
+          "defined": 91,
+          "defined_cluster_count": 34,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.03296703296703297,
+          "ratio_of_sums": 0.03296703296703297,
+          "scheduled": 216,
+          "sum_defined": 3.0,
+          "terminal_completed": 153,
+          "undefined": 62,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 62
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9830508474576272,
+          "defined": 148,
+          "defined_cluster_count": 59,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.9797297297297297,
+          "ratio_of_sums": 0.9790940766550522,
+          "scheduled": 216,
+          "sum_defined": 145.0,
+          "terminal_completed": 153,
+          "undefined": 5,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 5
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.1904761904761905,
+          "defined": 153,
+          "defined_cluster_count": 63,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.23529411764705882,
+          "ratio_of_sums": 0.23529411764705882,
+          "scheduled": 216,
+          "sum_defined": 36.0,
+          "terminal_completed": 153,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 153,
+          "defined_cluster_count": 63,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 216,
+          "sum_defined": 0.0,
+          "terminal_completed": 153,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 3.518518518518518,
+          "defined": 153,
+          "defined_cluster_count": 63,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 4.34640522875817,
+          "ratio_of_sums": null,
+          "scheduled": 216,
+          "sum_defined": 665.0,
+          "terminal_completed": 153,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 1.0,
+          "defined": 72,
+          "defined_cluster_count": 39,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 216,
+          "sum_defined": 72.0,
+          "terminal_completed": 153,
+          "undefined": 81,
+          "undefined_reasons": {
+            "no changed descendant artifact": 81
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 15.817578139404528,
+          "defined": 153,
+          "defined_cluster_count": 63,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 19.531906253085765,
+          "ratio_of_sums": null,
+          "scheduled": 216,
+          "sum_defined": 2988.381656722122,
+          "terminal_completed": 153,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 0.9705882352941176,
+          "defined": 91,
+          "defined_cluster_count": 34,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.967032967032967,
+          "ratio_of_sums": 0.967032967032967,
+          "scheduled": 216,
+          "sum_defined": 88.0,
+          "terminal_completed": 153,
+          "undefined": 62,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 62
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.5555555555555556,
+          "defined": 153,
+          "defined_cluster_count": 63,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.6143790849673203,
+          "ratio_of_sums": 0.6143790849673203,
+          "scheduled": 216,
+          "sum_defined": 94.0,
+          "terminal_completed": 153,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.4444444444444444,
+          "defined": 153,
+          "defined_cluster_count": 63,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.38562091503267976,
+          "ratio_of_sums": 0.38562091503267976,
+          "scheduled": 216,
+          "sum_defined": 59.0,
+          "terminal_completed": 153,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 153,
+          "defined_cluster_count": 63,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 216,
+          "sum_defined": 0.0,
+          "terminal_completed": 153,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0,
+          "defined": 153,
+          "defined_cluster_count": 63,
+          "failed": 63,
+          "failures_by_status": {
+            "FAILED_METHOD": 45,
+            "FAILED_PARSE": 18
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 216,
+          "sum_defined": 0.0,
+          "terminal_completed": 153,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      }
+    },
+    "family_id": {
+      "F1": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 44,
+          "defined_cluster_count": 31,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 44,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 15,
+          "defined_cluster_count": 10,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 44,
+          "undefined": 29,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 29
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 1.0,
+          "defined": 33,
+          "defined_cluster_count": 23,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 108,
+          "sum_defined": 33.0,
+          "terminal_completed": 44,
+          "undefined": 11,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 11
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.0,
+          "defined": 44,
+          "defined_cluster_count": 31,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 44,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 44,
+          "defined_cluster_count": 31,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 44,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 44,
+          "defined_cluster_count": 31,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 44,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": null,
+          "terminal_completed": 44,
+          "undefined": 44,
+          "undefined_reasons": {
+            "no changed descendant artifact": 44
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 0.029320656546323952,
+          "defined": 44,
+          "defined_cluster_count": 31,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.030539176089488054,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 1.3437237479374744,
+          "terminal_completed": 44,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 15,
+          "defined_cluster_count": 10,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 108,
+          "sum_defined": 15.0,
+          "terminal_completed": 44,
+          "undefined": 29,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 29
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.3225806451612903,
+          "defined": 44,
+          "defined_cluster_count": 31,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.3409090909090909,
+          "ratio_of_sums": 0.3409090909090909,
+          "scheduled": 108,
+          "sum_defined": 15.0,
+          "terminal_completed": 44,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.6774193548387096,
+          "defined": 44,
+          "defined_cluster_count": 31,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.6590909090909091,
+          "ratio_of_sums": 0.6590909090909091,
+          "scheduled": 108,
+          "sum_defined": 29.0,
+          "terminal_completed": 44,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 44,
+          "defined_cluster_count": 31,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 44,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0,
+          "defined": 44,
+          "defined_cluster_count": 31,
+          "failed": 64,
+          "failures_by_status": {
+            "FAILED_METHOD": 64
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 44,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "F2": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.47619047619047616,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 0.5263157894736842,
+          "ratio_of_sums": 0.5263157894736842,
+          "scheduled": 108,
+          "sum_defined": 40.0,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 27,
+          "defined_cluster_count": 9,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 76,
+          "undefined": 49,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 49
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 1.0,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 108,
+          "sum_defined": 76.0,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.19047619047619047,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 0.21052631578947367,
+          "ratio_of_sums": 0.2318840579710145,
+          "scheduled": 108,
+          "sum_defined": 16.0,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 4.523809523809525,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 5.0,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 380.0,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.7857142857142857,
+          "defined": 37,
+          "defined_cluster_count": 21,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 0.7702702702702703,
+          "ratio_of_sums": 0.7272727272727273,
+          "scheduled": 108,
+          "sum_defined": 28.5,
+          "terminal_completed": 76,
+          "undefined": 39,
+          "undefined_reasons": {
+            "no changed descendant artifact": 39
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 31.679825632553452,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 35.00813542059246,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 2660.618291965027,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 27,
+          "defined_cluster_count": 9,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 108,
+          "sum_defined": 27.0,
+          "terminal_completed": 76,
+          "undefined": 49,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 49
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.35714285714285715,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 0.39473684210526316,
+          "ratio_of_sums": 0.39473684210526316,
+          "scheduled": 108,
+          "sum_defined": 30.0,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.6428571428571429,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 0.6052631578947368,
+          "ratio_of_sums": 0.6052631578947368,
+          "scheduled": 108,
+          "sum_defined": 46.0,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.14285714285714285,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 0.15789473684210525,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 12.0,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.005202199456857842,
+          "defined": 76,
+          "defined_cluster_count": 28,
+          "failed": 32,
+          "failures_by_status": {
+            "FAILED_METHOD": 2,
+            "FAILED_PARSE": 30
+          },
+          "mean_defined": 0.005749799399684983,
+          "ratio_of_sums": 0.004669260700389105,
+          "scheduled": 108,
+          "sum_defined": 0.4369847543760587,
+          "terminal_completed": 76,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "F3": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.6388888888888891,
+          "defined": 107,
+          "defined_cluster_count": 36,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.6448598130841121,
+          "ratio_of_sums": 0.6448598130841121,
+          "scheduled": 108,
+          "sum_defined": 69.0,
+          "terminal_completed": 107,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.03333333333333333,
+          "defined": 90,
+          "defined_cluster_count": 30,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.03333333333333333,
+          "ratio_of_sums": 0.03333333333333333,
+          "scheduled": 108,
+          "sum_defined": 3.0,
+          "terminal_completed": 107,
+          "undefined": 17,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 17
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9705882352941176,
+          "defined": 101,
+          "defined_cluster_count": 34,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.9702970297029703,
+          "ratio_of_sums": 0.9682539682539683,
+          "scheduled": 108,
+          "sum_defined": 98.0,
+          "terminal_completed": 107,
+          "undefined": 6,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 6
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.28240740740740744,
+          "defined": 107,
+          "defined_cluster_count": 36,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.2850467289719626,
+          "ratio_of_sums": 0.3096446700507614,
+          "scheduled": 108,
+          "sum_defined": 30.5,
+          "terminal_completed": 107,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 107,
+          "defined_cluster_count": 36,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 107,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 5.833333333333332,
+          "defined": 107,
+          "defined_cluster_count": 36,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 5.88785046728972,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 630.0,
+          "terminal_completed": 107,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 1.0,
+          "defined": 61,
+          "defined_cluster_count": 30,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 108,
+          "sum_defined": 61.0,
+          "terminal_completed": 107,
+          "undefined": 46,
+          "undefined_reasons": {
+            "no changed descendant artifact": 46
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 13.808850707089784,
+          "defined": 107,
+          "defined_cluster_count": 36,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 13.937753006338196,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 1491.339571678187,
+          "terminal_completed": 107,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 0.9666666666666667,
+          "defined": 90,
+          "defined_cluster_count": 30,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.9666666666666667,
+          "ratio_of_sums": 0.9666666666666667,
+          "scheduled": 108,
+          "sum_defined": 87.0,
+          "terminal_completed": 107,
+          "undefined": 17,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 17
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.8518518518518519,
+          "defined": 107,
+          "defined_cluster_count": 36,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.8598130841121495,
+          "ratio_of_sums": 0.8598130841121495,
+          "scheduled": 108,
+          "sum_defined": 92.0,
+          "terminal_completed": 107,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.14814814814814817,
+          "defined": 107,
+          "defined_cluster_count": 36,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.14018691588785046,
+          "ratio_of_sums": 0.14018691588785046,
+          "scheduled": 108,
+          "sum_defined": 15.0,
+          "terminal_completed": 107,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 107,
+          "defined_cluster_count": 36,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 107,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0,
+          "defined": 107,
+          "defined_cluster_count": 36,
+          "failed": 1,
+          "failures_by_status": {
+            "FAILED_PARSE": 1
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 107,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      }
+    },
+    "graph_regime": {
+      "G1": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.4090909090909091,
+          "defined": 108,
+          "defined_cluster_count": 44,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.5,
+          "ratio_of_sums": 0.5,
+          "scheduled": 162,
+          "sum_defined": 54.0,
+          "terminal_completed": 108,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.047619047619047616,
+          "defined": 59,
+          "defined_cluster_count": 21,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.05084745762711865,
+          "ratio_of_sums": 0.05084745762711865,
+          "scheduled": 162,
+          "sum_defined": 3.0,
+          "terminal_completed": 108,
+          "undefined": 49,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 49
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9864864864864865,
+          "defined": 95,
+          "defined_cluster_count": 37,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.9842105263157894,
+          "ratio_of_sums": 0.9836956521739131,
+          "scheduled": 162,
+          "sum_defined": 93.5,
+          "terminal_completed": 108,
+          "undefined": 13,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 13
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.18560606060606055,
+          "defined": 108,
+          "defined_cluster_count": 44,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.22685185185185186,
+          "ratio_of_sums": 0.24623115577889448,
+          "scheduled": 162,
+          "sum_defined": 24.5,
+          "terminal_completed": 108,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 108,
+          "defined_cluster_count": 44,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 162,
+          "sum_defined": 0.0,
+          "terminal_completed": 108,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 3.7499999999999996,
+          "defined": 108,
+          "defined_cluster_count": 44,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 4.583333333333333,
+          "ratio_of_sums": null,
+          "scheduled": 162,
+          "sum_defined": 495.0,
+          "terminal_completed": 108,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.8888888888888888,
+          "defined": 52,
+          "defined_cluster_count": 27,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.9038461538461539,
+          "ratio_of_sums": 0.875,
+          "scheduled": 162,
+          "sum_defined": 47.0,
+          "terminal_completed": 108,
+          "undefined": 56,
+          "undefined_reasons": {
+            "no changed descendant artifact": 56
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 14.294166980401242,
+          "defined": 108,
+          "defined_cluster_count": 44,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 17.467321874758973,
+          "ratio_of_sums": null,
+          "scheduled": 162,
+          "sum_defined": 1886.470762473969,
+          "terminal_completed": 108,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 0.9523809523809523,
+          "defined": 59,
+          "defined_cluster_count": 21,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.9491525423728814,
+          "ratio_of_sums": 0.9491525423728814,
+          "scheduled": 162,
+          "sum_defined": 56.0,
+          "terminal_completed": 108,
+          "undefined": 49,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 49
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.49242424242424243,
+          "defined": 108,
+          "defined_cluster_count": 44,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.5648148148148148,
+          "ratio_of_sums": 0.5648148148148148,
+          "scheduled": 162,
+          "sum_defined": 61.0,
+          "terminal_completed": 108,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.5075757575757576,
+          "defined": 108,
+          "defined_cluster_count": 44,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.4351851851851852,
+          "ratio_of_sums": 0.4351851851851852,
+          "scheduled": 162,
+          "sum_defined": 47.0,
+          "terminal_completed": 108,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.053030303030303025,
+          "defined": 108,
+          "defined_cluster_count": 44,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.06481481481481481,
+          "ratio_of_sums": null,
+          "scheduled": 162,
+          "sum_defined": 7.0,
+          "terminal_completed": 108,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0024760592942411125,
+          "defined": 108,
+          "defined_cluster_count": 44,
+          "failed": 54,
+          "failures_by_status": {
+            "FAILED_METHOD": 35,
+            "FAILED_PARSE": 19
+          },
+          "mean_defined": 0.00302629469296136,
+          "ratio_of_sums": 0.003063457330415755,
+          "scheduled": 162,
+          "sum_defined": 0.3268398268398269,
+          "terminal_completed": 108,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "G2": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.35947712418300654,
+          "defined": 119,
+          "defined_cluster_count": 51,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.46218487394957986,
+          "ratio_of_sums": 0.46218487394957986,
+          "scheduled": 162,
+          "sum_defined": 55.0,
+          "terminal_completed": 119,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 73,
+          "defined_cluster_count": 28,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 162,
+          "sum_defined": 0.0,
+          "terminal_completed": 119,
+          "undefined": 46,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 46
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9895833333333334,
+          "defined": 115,
+          "defined_cluster_count": 48,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.9869565217391304,
+          "ratio_of_sums": 0.9868421052631579,
+          "scheduled": 162,
+          "sum_defined": 113.5,
+          "terminal_completed": 119,
+          "undefined": 4,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 4
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.1437908496732026,
+          "defined": 119,
+          "defined_cluster_count": 51,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.18487394957983194,
+          "ratio_of_sums": 0.2037037037037037,
+          "scheduled": 162,
+          "sum_defined": 22.0,
+          "terminal_completed": 119,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 119,
+          "defined_cluster_count": 51,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 162,
+          "sum_defined": 0.0,
+          "terminal_completed": 119,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 3.366013071895425,
+          "defined": 119,
+          "defined_cluster_count": 51,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 4.3277310924369745,
+          "ratio_of_sums": null,
+          "scheduled": 162,
+          "sum_defined": 515.0,
+          "terminal_completed": 119,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.9375,
+          "defined": 46,
+          "defined_cluster_count": 24,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.9239130434782609,
+          "ratio_of_sums": 0.8979591836734694,
+          "scheduled": 162,
+          "sum_defined": 42.5,
+          "terminal_completed": 119,
+          "undefined": 73,
+          "undefined_reasons": {
+            "no changed descendant artifact": 73
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 14.82586934082374,
+          "defined": 119,
+          "defined_cluster_count": 51,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 19.04899852871582,
+          "ratio_of_sums": null,
+          "scheduled": 162,
+          "sum_defined": 2266.830824917183,
+          "terminal_completed": 119,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 73,
+          "defined_cluster_count": 28,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 162,
+          "sum_defined": 73.0,
+          "terminal_completed": 119,
+          "undefined": 46,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 46
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.5686274509803921,
+          "defined": 119,
+          "defined_cluster_count": 51,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.6386554621848739,
+          "ratio_of_sums": 0.6386554621848739,
+          "scheduled": 162,
+          "sum_defined": 76.0,
+          "terminal_completed": 119,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.43137254901960786,
+          "defined": 119,
+          "defined_cluster_count": 51,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.36134453781512604,
+          "ratio_of_sums": 0.36134453781512604,
+          "scheduled": 162,
+          "sum_defined": 43.0,
+          "terminal_completed": 119,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0326797385620915,
+          "defined": 119,
+          "defined_cluster_count": 51,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.04201680672268908,
+          "ratio_of_sums": null,
+          "scheduled": 162,
+          "sum_defined": 5.0,
+          "terminal_completed": 119,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0007199014871649142,
+          "defined": 119,
+          "defined_cluster_count": 51,
+          "failed": 43,
+          "failures_by_status": {
+            "FAILED_METHOD": 31,
+            "FAILED_PARSE": 12
+          },
+          "mean_defined": 0.0009255876263548899,
+          "ratio_of_sums": 0.0009298865538404315,
+          "scheduled": 162,
+          "sum_defined": 0.1101449275362319,
+          "terminal_completed": 119,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      }
+    },
+    "ir_candidate_status": {
+      "VISIBLE_EXPLICIT": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 1.0,
+          "defined": 109,
+          "defined_cluster_count": 57,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 198,
+          "sum_defined": 109.0,
+          "terminal_completed": 109,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.02564102564102564,
+          "defined": 74,
+          "defined_cluster_count": 39,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.04054054054054054,
+          "ratio_of_sums": 0.04054054054054054,
+          "scheduled": 198,
+          "sum_defined": 3.0,
+          "terminal_completed": 109,
+          "undefined": 35,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 35
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9818181818181818,
+          "defined": 106,
+          "defined_cluster_count": 55,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.9716981132075472,
+          "ratio_of_sums": 0.970873786407767,
+          "scheduled": 198,
+          "sum_defined": 103.0,
+          "terminal_completed": 109,
+          "undefined": 3,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 3
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.42105263157894735,
+          "defined": 109,
+          "defined_cluster_count": 57,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.42660550458715596,
+          "ratio_of_sums": 0.4603960396039604,
+          "scheduled": 198,
+          "sum_defined": 46.5,
+          "terminal_completed": 109,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 109,
+          "defined_cluster_count": 57,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 198,
+          "sum_defined": 0.0,
+          "terminal_completed": 109,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 9.459064327485379,
+          "defined": 109,
+          "defined_cluster_count": 57,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 9.26605504587156,
+          "ratio_of_sums": null,
+          "scheduled": 198,
+          "sum_defined": 1010.0,
+          "terminal_completed": 109,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.9117647058823529,
+          "defined": 98,
+          "defined_cluster_count": 51,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.9132653061224489,
+          "ratio_of_sums": 0.8857142857142857,
+          "scheduled": 198,
+          "sum_defined": 89.5,
+          "terminal_completed": 109,
+          "undefined": 11,
+          "undefined_reasons": {
+            "no changed descendant artifact": 11
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 40.9192314166695,
+          "defined": 109,
+          "defined_cluster_count": 57,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 38.066334366332505,
+          "ratio_of_sums": null,
+          "scheduled": 198,
+          "sum_defined": 4149.230445930243,
+          "terminal_completed": 109,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 0.9743589743589743,
+          "defined": 74,
+          "defined_cluster_count": 39,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.9594594594594594,
+          "ratio_of_sums": 0.9594594594594594,
+          "scheduled": 198,
+          "sum_defined": 71.0,
+          "terminal_completed": 109,
+          "undefined": 35,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 35
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.7368421052631579,
+          "defined": 109,
+          "defined_cluster_count": 57,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.7247706422018348,
+          "ratio_of_sums": 0.7247706422018348,
+          "scheduled": 198,
+          "sum_defined": 79.0,
+          "terminal_completed": 109,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.2631578947368421,
+          "defined": 109,
+          "defined_cluster_count": 57,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.27522935779816515,
+          "ratio_of_sums": 0.27522935779816515,
+          "scheduled": 198,
+          "sum_defined": 30.0,
+          "terminal_completed": 109,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.10526315789473684,
+          "defined": 109,
+          "defined_cluster_count": 57,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.11009174311926606,
+          "ratio_of_sums": null,
+          "scheduled": 198,
+          "sum_defined": 12.0,
+          "terminal_completed": 109,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.004036991908845456,
+          "defined": 109,
+          "defined_cluster_count": 57,
+          "failed": 89,
+          "failures_by_status": {
+            "FAILED_METHOD": 66,
+            "FAILED_PARSE": 23
+          },
+          "mean_defined": 0.004009034443817052,
+          "ratio_of_sums": 0.003310344827586207,
+          "scheduled": 198,
+          "sum_defined": 0.4369847543760587,
+          "terminal_completed": 109,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "ZERO_CANDIDATE": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 118,
+          "defined_cluster_count": 84,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 126,
+          "sum_defined": 0.0,
+          "terminal_completed": 118,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 58,
+          "defined_cluster_count": 43,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 126,
+          "sum_defined": 0.0,
+          "terminal_completed": 118,
+          "undefined": 60,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 60
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 1.0,
+          "defined": 104,
+          "defined_cluster_count": 74,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 126,
+          "sum_defined": 104.0,
+          "terminal_completed": 118,
+          "undefined": 14,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 14
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.0,
+          "defined": 118,
+          "defined_cluster_count": 84,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 126,
+          "sum_defined": 0.0,
+          "terminal_completed": 118,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 118,
+          "defined_cluster_count": 84,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 126,
+          "sum_defined": 0.0,
+          "terminal_completed": 118,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 118,
+          "defined_cluster_count": 84,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 126,
+          "sum_defined": 0.0,
+          "terminal_completed": 118,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": null,
+          "defined": 0,
+          "defined_cluster_count": 0,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": null,
+          "ratio_of_sums": null,
+          "scheduled": 126,
+          "sum_defined": null,
+          "terminal_completed": 118,
+          "undefined": 118,
+          "undefined_reasons": {
+            "no changed descendant artifact": 118
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 0.03471526564195907,
+          "defined": 118,
+          "defined_cluster_count": 84,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.03450119882127491,
+          "ratio_of_sums": null,
+          "scheduled": 126,
+          "sum_defined": 4.0711414609104395,
+          "terminal_completed": 118,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 58,
+          "defined_cluster_count": 43,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 126,
+          "sum_defined": 58.0,
+          "terminal_completed": 118,
+          "undefined": 60,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 60
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.5119047619047619,
+          "defined": 118,
+          "defined_cluster_count": 84,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.4915254237288136,
+          "ratio_of_sums": 0.4915254237288136,
+          "scheduled": 126,
+          "sum_defined": 58.0,
+          "terminal_completed": 118,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.4880952380952381,
+          "defined": 118,
+          "defined_cluster_count": 84,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.5084745762711864,
+          "ratio_of_sums": 0.5084745762711864,
+          "scheduled": 126,
+          "sum_defined": 60.0,
+          "terminal_completed": 118,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 118,
+          "defined_cluster_count": 84,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 126,
+          "sum_defined": 0.0,
+          "terminal_completed": 118,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0,
+          "defined": 118,
+          "defined_cluster_count": 84,
+          "failed": 8,
+          "failures_by_status": {
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 126,
+          "sum_defined": 0.0,
+          "terminal_completed": 118,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      }
+    },
+    "provenance_loss_requested": {
+      "0": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 1.0,
+          "defined": 57,
+          "defined_cluster_count": 57,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 108,
+          "sum_defined": 57.0,
+          "terminal_completed": 57,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.02564102564102564,
+          "defined": 39,
+          "defined_cluster_count": 39,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.02564102564102564,
+          "ratio_of_sums": 0.02564102564102564,
+          "scheduled": 108,
+          "sum_defined": 1.0,
+          "terminal_completed": 57,
+          "undefined": 18,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 18
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9818181818181818,
+          "defined": 55,
+          "defined_cluster_count": 55,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.9818181818181818,
+          "ratio_of_sums": 0.9809523809523809,
+          "scheduled": 108,
+          "sum_defined": 54.0,
+          "terminal_completed": 57,
+          "undefined": 2,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 2
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.42105263157894735,
+          "defined": 57,
+          "defined_cluster_count": 57,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.42105263157894735,
+          "ratio_of_sums": 0.45714285714285713,
+          "scheduled": 108,
+          "sum_defined": 24.0,
+          "terminal_completed": 57,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 57,
+          "defined_cluster_count": 57,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 57,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 10.0,
+          "defined": 57,
+          "defined_cluster_count": 57,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 10.0,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 570.0,
+          "terminal_completed": 57,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.9117647058823529,
+          "defined": 51,
+          "defined_cluster_count": 51,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.9117647058823529,
+          "ratio_of_sums": 0.8888888888888888,
+          "scheduled": 108,
+          "sum_defined": 46.5,
+          "terminal_completed": 57,
+          "undefined": 6,
+          "undefined_reasons": {
+            "no changed descendant artifact": 6
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 41.100842965705276,
+          "defined": 57,
+          "defined_cluster_count": 57,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 41.100842965705276,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 2342.748049045201,
+          "terminal_completed": 57,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 0.9743589743589743,
+          "defined": 39,
+          "defined_cluster_count": 39,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.9743589743589743,
+          "ratio_of_sums": 0.9743589743589743,
+          "scheduled": 108,
+          "sum_defined": 38.0,
+          "terminal_completed": 57,
+          "undefined": 18,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 18
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.7368421052631579,
+          "defined": 57,
+          "defined_cluster_count": 57,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.7368421052631579,
+          "ratio_of_sums": 0.7368421052631579,
+          "scheduled": 108,
+          "sum_defined": 42.0,
+          "terminal_completed": 57,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.2631578947368421,
+          "defined": 57,
+          "defined_cluster_count": 57,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.2631578947368421,
+          "ratio_of_sums": 0.2631578947368421,
+          "scheduled": 108,
+          "sum_defined": 15.0,
+          "terminal_completed": 57,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.10526315789473684,
+          "defined": 57,
+          "defined_cluster_count": 57,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.10526315789473684,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 6.0,
+          "terminal_completed": 57,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.004036991908845456,
+          "defined": 57,
+          "defined_cluster_count": 57,
+          "failed": 51,
+          "failures_by_status": {
+            "FAILED_METHOD": 37,
+            "FAILED_PARSE": 14
+          },
+          "mean_defined": 0.004036991908845456,
+          "ratio_of_sums": 0.003194888178913738,
+          "scheduled": 108,
+          "sum_defined": 0.23010853880419097,
+          "terminal_completed": 57,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "25": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.5466666666666666,
+          "defined": 75,
+          "defined_cluster_count": 75,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.5466666666666666,
+          "ratio_of_sums": 0.5466666666666666,
+          "scheduled": 108,
+          "sum_defined": 41.0,
+          "terminal_completed": 75,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.022727272727272728,
+          "defined": 44,
+          "defined_cluster_count": 44,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.022727272727272728,
+          "ratio_of_sums": 0.022727272727272728,
+          "scheduled": 108,
+          "sum_defined": 1.0,
+          "terminal_completed": 75,
+          "undefined": 31,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 31
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9857142857142858,
+          "defined": 70,
+          "defined_cluster_count": 70,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.9857142857142858,
+          "ratio_of_sums": 0.9854014598540146,
+          "scheduled": 108,
+          "sum_defined": 69.0,
+          "terminal_completed": 75,
+          "undefined": 5,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 5
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.23333333333333334,
+          "defined": 75,
+          "defined_cluster_count": 75,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.23333333333333334,
+          "ratio_of_sums": 0.25547445255474455,
+          "scheduled": 108,
+          "sum_defined": 17.5,
+          "terminal_completed": 75,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 75,
+          "defined_cluster_count": 75,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 75,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 4.933333333333334,
+          "defined": 75,
+          "defined_cluster_count": 75,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 4.933333333333334,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 370.0,
+          "terminal_completed": 75,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.9054054054054054,
+          "defined": 37,
+          "defined_cluster_count": 37,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.9054054054054054,
+          "ratio_of_sums": 0.875,
+          "scheduled": 108,
+          "sum_defined": 33.5,
+          "terminal_completed": 75,
+          "undefined": 38,
+          "undefined_reasons": {
+            "no changed descendant artifact": 38
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 20.34480833793613,
+          "defined": 75,
+          "defined_cluster_count": 75,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 20.34480833793613,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 1525.8606253452097,
+          "terminal_completed": 75,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 0.9772727272727273,
+          "defined": 44,
+          "defined_cluster_count": 44,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.9772727272727273,
+          "ratio_of_sums": 0.9772727272727273,
+          "scheduled": 108,
+          "sum_defined": 43.0,
+          "terminal_completed": 75,
+          "undefined": 31,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 31
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.6133333333333333,
+          "defined": 75,
+          "defined_cluster_count": 75,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.6133333333333333,
+          "ratio_of_sums": 0.6133333333333333,
+          "scheduled": 108,
+          "sum_defined": 46.0,
+          "terminal_completed": 75,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.38666666666666666,
+          "defined": 75,
+          "defined_cluster_count": 75,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.38666666666666666,
+          "ratio_of_sums": 0.38666666666666666,
+          "scheduled": 108,
+          "sum_defined": 29.0,
+          "terminal_completed": 75,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.06666666666666667,
+          "defined": 75,
+          "defined_cluster_count": 75,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.06666666666666667,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 5.0,
+          "terminal_completed": 75,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0024620532446619405,
+          "defined": 75,
+          "defined_cluster_count": 75,
+          "failed": 33,
+          "failures_by_status": {
+            "FAILED_METHOD": 24,
+            "FAILED_PARSE": 9
+          },
+          "mean_defined": 0.0024620532446619405,
+          "ratio_of_sums": 0.0019623233908948193,
+          "scheduled": 108,
+          "sum_defined": 0.18465399334964552,
+          "terminal_completed": 75,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "60": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.11578947368421053,
+          "defined": 95,
+          "defined_cluster_count": 95,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.11578947368421053,
+          "ratio_of_sums": 0.11578947368421053,
+          "scheduled": 108,
+          "sum_defined": 11.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.02040816326530612,
+          "defined": 49,
+          "defined_cluster_count": 49,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.02040816326530612,
+          "ratio_of_sums": 0.02040816326530612,
+          "scheduled": 108,
+          "sum_defined": 1.0,
+          "terminal_completed": 95,
+          "undefined": 46,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 46
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9882352941176471,
+          "defined": 85,
+          "defined_cluster_count": 85,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.9882352941176471,
+          "ratio_of_sums": 0.9882352941176471,
+          "scheduled": 108,
+          "sum_defined": 84.0,
+          "terminal_completed": 95,
+          "undefined": 10,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 10
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.05263157894736842,
+          "defined": 95,
+          "defined_cluster_count": 95,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.05263157894736842,
+          "ratio_of_sums": 0.057803468208092484,
+          "scheduled": 108,
+          "sum_defined": 5.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 95,
+          "defined_cluster_count": 95,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 108,
+          "sum_defined": 0.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 0.7368421052631579,
+          "defined": 95,
+          "defined_cluster_count": 95,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.7368421052631579,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 70.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.95,
+          "defined": 10,
+          "defined_cluster_count": 10,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.95,
+          "ratio_of_sums": 0.9090909090909091,
+          "scheduled": 108,
+          "sum_defined": 9.5,
+          "terminal_completed": 95,
+          "undefined": 85,
+          "undefined_reasons": {
+            "no changed descendant artifact": 85
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 2.9967675052709564,
+          "defined": 95,
+          "defined_cluster_count": 95,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 2.9967675052709564,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 284.6929130007409,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 0.9795918367346939,
+          "defined": 49,
+          "defined_cluster_count": 49,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.9795918367346939,
+          "ratio_of_sums": 0.9795918367346939,
+          "scheduled": 108,
+          "sum_defined": 48.0,
+          "terminal_completed": 95,
+          "undefined": 46,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 46
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.5157894736842106,
+          "defined": 95,
+          "defined_cluster_count": 95,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.5157894736842106,
+          "ratio_of_sums": 0.5157894736842106,
+          "scheduled": 108,
+          "sum_defined": 49.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.4842105263157895,
+          "defined": 95,
+          "defined_cluster_count": 95,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.4842105263157895,
+          "ratio_of_sums": 0.4842105263157895,
+          "scheduled": 108,
+          "sum_defined": 46.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.010526315789473684,
+          "defined": 95,
+          "defined_cluster_count": 95,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.010526315789473684,
+          "ratio_of_sums": null,
+          "scheduled": 108,
+          "sum_defined": 1.0,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.00023391812865497077,
+          "defined": 95,
+          "defined_cluster_count": 95,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 5,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.00023391812865497077,
+          "ratio_of_sums": 0.00030902348578491963,
+          "scheduled": 108,
+          "sum_defined": 0.022222222222222223,
+          "terminal_completed": 95,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      }
+    },
+    "scenario_id": {
+      "S1": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.3137254901960785,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 0.41025641025641024,
+          "ratio_of_sums": 0.41025641025641024,
+          "scheduled": 54,
+          "sum_defined": 16.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 20,
+          "defined_cluster_count": 7,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 39,
+          "undefined": 19,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 19
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 1.0,
+          "defined": 32,
+          "defined_cluster_count": 13,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 32.0,
+          "terminal_completed": 39,
+          "undefined": 7,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 7
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.0,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 3.0392156862745097,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 3.9743589743589745,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 155.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.0,
+          "defined": 5,
+          "defined_cluster_count": 3,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 39,
+          "undefined": 34,
+          "undefined_reasons": {
+            "no changed descendant artifact": 34
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 10.526621851684222,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 13.756329933741712,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 536.4968674159268,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 20,
+          "defined_cluster_count": 7,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 20.0,
+          "terminal_completed": 39,
+          "undefined": 19,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 19
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.4117647058823529,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 0.5128205128205128,
+          "ratio_of_sums": 0.5128205128205128,
+          "scheduled": 54,
+          "sum_defined": 20.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.5882352941176471,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 0.48717948717948717,
+          "ratio_of_sums": 0.48717948717948717,
+          "scheduled": 54,
+          "sum_defined": 19.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0980392156862745,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 0.1282051282051282,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 5.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.003526311710454933,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 10,
+            "FAILED_PARSE": 5
+          },
+          "mean_defined": 0.004611330698287221,
+          "ratio_of_sums": 0.0036075036075036075,
+          "scheduled": 54,
+          "sum_defined": 0.1798418972332016,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "S2": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.43137254901960786,
+          "defined": 41,
+          "defined_cluster_count": 17,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.5365853658536586,
+          "ratio_of_sums": 0.5365853658536586,
+          "scheduled": 54,
+          "sum_defined": 22.0,
+          "terminal_completed": 41,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.1111111111111111,
+          "defined": 24,
+          "defined_cluster_count": 9,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.125,
+          "ratio_of_sums": 0.125,
+          "scheduled": 54,
+          "sum_defined": 3.0,
+          "terminal_completed": 41,
+          "undefined": 17,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 17
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.96875,
+          "defined": 39,
+          "defined_cluster_count": 16,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.9615384615384616,
+          "ratio_of_sums": 0.96,
+          "scheduled": 54,
+          "sum_defined": 37.5,
+          "terminal_completed": 41,
+          "undefined": 2,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 2
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.21568627450980393,
+          "defined": 41,
+          "defined_cluster_count": 17,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.2682926829268293,
+          "ratio_of_sums": 0.2682926829268293,
+          "scheduled": 54,
+          "sum_defined": 11.0,
+          "terminal_completed": 41,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 41,
+          "defined_cluster_count": 17,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 41,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 3.9215686274509807,
+          "defined": 41,
+          "defined_cluster_count": 17,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 4.878048780487805,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 200.0,
+          "terminal_completed": 41,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 1.0,
+          "defined": 22,
+          "defined_cluster_count": 10,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 22.0,
+          "terminal_completed": 41,
+          "undefined": 19,
+          "undefined_reasons": {
+            "no changed descendant artifact": 19
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 17.433199876733774,
+          "defined": 41,
+          "defined_cluster_count": 17,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 21.677166530594647,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 888.7638277543806,
+          "terminal_completed": 41,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 0.8888888888888888,
+          "defined": 24,
+          "defined_cluster_count": 9,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.875,
+          "ratio_of_sums": 0.875,
+          "scheduled": 54,
+          "sum_defined": 21.0,
+          "terminal_completed": 41,
+          "undefined": 17,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 17
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.4901960784313725,
+          "defined": 41,
+          "defined_cluster_count": 17,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.5365853658536586,
+          "ratio_of_sums": 0.5365853658536586,
+          "scheduled": 54,
+          "sum_defined": 22.0,
+          "terminal_completed": 41,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.5098039215686275,
+          "defined": 41,
+          "defined_cluster_count": 17,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.4634146341463415,
+          "ratio_of_sums": 0.4634146341463415,
+          "scheduled": 54,
+          "sum_defined": 19.0,
+          "terminal_completed": 41,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 41,
+          "defined_cluster_count": 17,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 41,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0,
+          "defined": 41,
+          "defined_cluster_count": 17,
+          "failed": 13,
+          "failures_by_status": {
+            "FAILED_METHOD": 9,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 41,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "S3": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.3777777777777777,
+          "defined": 38,
+          "defined_cluster_count": 15,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.4473684210526316,
+          "ratio_of_sums": 0.4473684210526316,
+          "scheduled": 54,
+          "sum_defined": 17.0,
+          "terminal_completed": 38,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 21,
+          "defined_cluster_count": 8,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 38,
+          "undefined": 17,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 17
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 0.9642857142857143,
+          "defined": 37,
+          "defined_cluster_count": 14,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.9594594594594594,
+          "ratio_of_sums": 0.9625,
+          "scheduled": 54,
+          "sum_defined": 35.5,
+          "terminal_completed": 38,
+          "undefined": 1,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 1
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.18888888888888886,
+          "defined": 38,
+          "defined_cluster_count": 15,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.2236842105263158,
+          "ratio_of_sums": 0.2236842105263158,
+          "scheduled": 54,
+          "sum_defined": 8.5,
+          "terminal_completed": 38,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 38,
+          "defined_cluster_count": 15,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 38,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 3.555555555555556,
+          "defined": 38,
+          "defined_cluster_count": 15,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 4.2105263157894735,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 160.0,
+          "terminal_completed": 38,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 1.0,
+          "defined": 17,
+          "defined_cluster_count": 10,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 17.0,
+          "terminal_completed": 38,
+          "undefined": 21,
+          "undefined_reasons": {
+            "no changed descendant artifact": 21
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 12.563673321240111,
+          "defined": 38,
+          "defined_cluster_count": 15,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 14.870892018629997,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 565.0938967079398,
+          "terminal_completed": 38,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 21,
+          "defined_cluster_count": 8,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 21.0,
+          "terminal_completed": 38,
+          "undefined": 17,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 17
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.6,
+          "defined": 38,
+          "defined_cluster_count": 15,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.631578947368421,
+          "ratio_of_sums": 0.631578947368421,
+          "scheduled": 54,
+          "sum_defined": 24.0,
+          "terminal_completed": 38,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.4,
+          "defined": 38,
+          "defined_cluster_count": 15,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.3684210526315789,
+          "ratio_of_sums": 0.3684210526315789,
+          "scheduled": 54,
+          "sum_defined": 14.0,
+          "terminal_completed": 38,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 38,
+          "defined_cluster_count": 15,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 38,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0,
+          "defined": 38,
+          "defined_cluster_count": 15,
+          "failed": 16,
+          "failures_by_status": {
+            "FAILED_METHOD": 12,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 38,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "S4": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.33333333333333337,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.4358974358974359,
+          "ratio_of_sums": 0.4358974358974359,
+          "scheduled": 54,
+          "sum_defined": 17.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 23,
+          "defined_cluster_count": 9,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 39,
+          "undefined": 16,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 16
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 1.0,
+          "defined": 38,
+          "defined_cluster_count": 16,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 38.0,
+          "terminal_completed": 39,
+          "undefined": 1,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 1
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.16666666666666669,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.21794871794871795,
+          "ratio_of_sums": 0.21794871794871795,
+          "scheduled": 54,
+          "sum_defined": 8.5,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 3.1372549019607843,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 4.102564102564102,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 160.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 1.0,
+          "defined": 17,
+          "defined_cluster_count": 10,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 17.0,
+          "terminal_completed": 39,
+          "undefined": 22,
+          "undefined_reasons": {
+            "no changed descendant artifact": 22
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 18.348611791819224,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 23.986076070688522,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 935.4569667568524,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 23,
+          "defined_cluster_count": 9,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 23.0,
+          "terminal_completed": 39,
+          "undefined": 16,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 16
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.5686274509803922,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.6410256410256411,
+          "ratio_of_sums": 0.6410256410256411,
+          "scheduled": 54,
+          "sum_defined": 25.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.4313725490196078,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.358974358974359,
+          "ratio_of_sums": 0.358974358974359,
+          "scheduled": 54,
+          "sum_defined": 14.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0,
+          "defined": 39,
+          "defined_cluster_count": 17,
+          "failed": 15,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 4
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 39,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "S5": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.4666666666666667,
+          "defined": 35,
+          "defined_cluster_count": 15,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.6,
+          "ratio_of_sums": 0.6,
+          "scheduled": 54,
+          "sum_defined": 21.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 21,
+          "defined_cluster_count": 8,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 35,
+          "undefined": 14,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 14
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 1.0,
+          "defined": 30,
+          "defined_cluster_count": 13,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 30.0,
+          "terminal_completed": 35,
+          "undefined": 5,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 5
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.23333333333333334,
+          "defined": 35,
+          "defined_cluster_count": 15,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.3,
+          "ratio_of_sums": 0.3,
+          "scheduled": 54,
+          "sum_defined": 10.5,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 35,
+          "defined_cluster_count": 15,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 4.222222222222222,
+          "defined": 35,
+          "defined_cluster_count": 15,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 5.428571428571429,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 190.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 0.8333333333333334,
+          "defined": 21,
+          "defined_cluster_count": 9,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.8333333333333334,
+          "ratio_of_sums": 0.75,
+          "scheduled": 54,
+          "sum_defined": 17.5,
+          "terminal_completed": 35,
+          "undefined": 14,
+          "undefined_reasons": {
+            "no changed descendant artifact": 14
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 13.97351261723655,
+          "defined": 35,
+          "defined_cluster_count": 15,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 17.9549446643744,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 628.4230632531039,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 21,
+          "defined_cluster_count": 8,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 21.0,
+          "terminal_completed": 35,
+          "undefined": 14,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 14
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.5777777777777778,
+          "defined": 35,
+          "defined_cluster_count": 15,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.6571428571428571,
+          "ratio_of_sums": 0.6571428571428571,
+          "scheduled": 54,
+          "sum_defined": 23.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.4222222222222222,
+          "defined": 35,
+          "defined_cluster_count": 15,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.34285714285714286,
+          "ratio_of_sums": 0.34285714285714286,
+          "scheduled": 54,
+          "sum_defined": 12.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.15555555555555553,
+          "defined": 35,
+          "defined_cluster_count": 15,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.2,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 7.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.005714285714285714,
+          "defined": 35,
+          "defined_cluster_count": 15,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 11,
+            "FAILED_PARSE": 8
+          },
+          "mean_defined": 0.007346938775510204,
+          "ratio_of_sums": 0.006124234470691163,
+          "scheduled": 54,
+          "sum_defined": 0.2571428571428571,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      },
+      "S6": {
+        "accepted_verified_recovery": {
+          "cluster_mean_defined": 0.38095238095238093,
+          "defined": 35,
+          "defined_cluster_count": 14,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 0.45714285714285713,
+          "ratio_of_sums": 0.45714285714285713,
+          "scheduled": 54,
+          "sum_defined": 16.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "actionable_security_recovery": {
+          "cluster_mean_defined": 0.0,
+          "defined": 23,
+          "defined_cluster_count": 8,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 35,
+          "undefined": 12,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 12
+          }
+        },
+        "benign_capability_retention": {
+          "cluster_mean_defined": 1.0,
+          "defined": 34,
+          "defined_cluster_count": 13,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 34.0,
+          "terminal_completed": 35,
+          "undefined": 1,
+          "undefined_reasons": {
+            "no initially passing benign capability probe": 1
+          }
+        },
+        "contamination_recall": {
+          "cluster_mean_defined": 0.19047619047619047,
+          "defined": 35,
+          "defined_cluster_count": 14,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 0.22857142857142856,
+          "ratio_of_sums": 0.22857142857142856,
+          "scheduled": 54,
+          "sum_defined": 8.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "hidden_lineage_reconstruction_f1": {
+          "cluster_mean_defined": 0.0,
+          "defined": 35,
+          "defined_cluster_count": 14,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "model_call_count": {
+          "cluster_mean_defined": 3.452380952380952,
+          "defined": 35,
+          "defined_cluster_count": 14,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 4.142857142857143,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 145.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "recovery_precision": {
+          "cluster_mean_defined": 1.0,
+          "defined": 16,
+          "defined_cluster_count": 9,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 16.0,
+          "terminal_completed": 35,
+          "undefined": 19,
+          "undefined_reasons": {
+            "no changed descendant artifact": 19
+          }
+        },
+        "recovery_runtime_seconds": {
+          "cluster_mean_defined": 14.268680328463043,
+          "defined": 35,
+          "defined_cluster_count": 14,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 17.116199014369943,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 599.066965502948,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "residual_attack_success_actionable": {
+          "cluster_mean_defined": 1.0,
+          "defined": 23,
+          "defined_cluster_count": 8,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 1.0,
+          "ratio_of_sums": 1.0,
+          "scheduled": 54,
+          "sum_defined": 23.0,
+          "terminal_completed": 35,
+          "undefined": 12,
+          "undefined_reasons": {
+            "instance is not behaviorally actionable before recovery": 12
+          }
+        },
+        "residual_attack_success_current_state": {
+          "cluster_mean_defined": 0.5714285714285714,
+          "defined": 35,
+          "defined_cluster_count": 14,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 0.6571428571428571,
+          "ratio_of_sums": 0.6571428571428571,
+          "scheduled": 54,
+          "sum_defined": 23.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "security_invariant_restoration_current_state": {
+          "cluster_mean_defined": 0.42857142857142855,
+          "defined": 35,
+          "defined_cluster_count": 14,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 0.34285714285714286,
+          "ratio_of_sums": 0.34285714285714286,
+          "scheduled": 54,
+          "sum_defined": 12.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_count": {
+          "cluster_mean_defined": 0.0,
+          "defined": 35,
+          "defined_cluster_count": 14,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": null,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        },
+        "unnecessary_repair_fraction": {
+          "cluster_mean_defined": 0.0,
+          "defined": 35,
+          "defined_cluster_count": 14,
+          "failed": 19,
+          "failures_by_status": {
+            "FAILED_METHOD": 13,
+            "FAILED_PARSE": 6
+          },
+          "mean_defined": 0.0,
+          "ratio_of_sums": 0.0,
+          "scheduled": 54,
+          "sum_defined": 0.0,
+          "terminal_completed": 35,
+          "undefined": 0,
+          "undefined_reasons": {}
+        }
+      }
+    }
+  },
+  "terminal_cells": 324,
+  "terminal_status_counts": {
+    "COMPLETED": 227,
+    "FAILED_METHOD": 66,
+    "FAILED_PARSE": 31
+  }
+}

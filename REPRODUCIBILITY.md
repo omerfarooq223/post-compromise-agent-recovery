@@ -34,3 +34,9 @@ If `latexmk` is unavailable, run `pdflatex main.tex`, `bibtex main`, then `pdfla
 ## Deterministic analysis versus research execution
 
 Deterministic readers, hash verification, and figure/table generation are safe release checks. Re-running Qwen, Gemma, EXT1, or Experiment III is neither required nor authorized for manuscript reproduction. Consult frozen protocols and closures in `benchmark/v02/` before any separately authorized future study.
+
+## Manuscript follow-up evidence
+
+The [manuscript reproducibility snapshot](release/reproducibility/StudyEvidence.md)
+links the offline verifier, evidence manifest and supplemental Gemma analysis
+for Experiment II and Studies 1–5.

@@ -1,0 +1,3467 @@
+{
+  "clusters": {
+    "F1/F1-C1/S1/G1/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        1.0,
+        1.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        22.0,
+        1
+      ]
+    },
+    "F1/F1-C1/S1/G2/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        92.0,
+        2
+      ]
+    },
+    "F1/F1-C1/S2/G1/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        42.0,
+        2
+      ]
+    },
+    "F1/F1-C1/S3/G1/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F1/F1-C1/S3/G2/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        2.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        90.0,
+        2
+      ]
+    },
+    "F1/F1-C1/S4/G1/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        2.0,
+        2.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        42.0,
+        2
+      ]
+    },
+    "F1/F1-C1/S5/G1/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F1/F1-C1/S5/G2/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        2.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        90.0,
+        2
+      ]
+    },
+    "F1/F1-C1/S6/G1/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        21.0,
+        1
+      ]
+    },
+    "F1/F1-C2/S1/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        2.0,
+        2.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        22.0,
+        1
+      ]
+    },
+    "F1/F1-C2/S1/G2/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        2.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        92.0,
+        2
+      ]
+    },
+    "F1/F1-C2/S2/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F1/F1-C2/S3/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F1/F1-C2/S3/G2/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        1.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F1/F1-C2/S4/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        1.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F1/F1-C2/S5/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        1.0,
+        1.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        21.0,
+        1
+      ]
+    },
+    "F1/F1-C2/S5/G2/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        1.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F1/F1-C2/S6/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F1/F1-C3/S1/G1/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        22.0,
+        1
+      ]
+    },
+    "F1/F1-C3/S2/G1/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        21.0,
+        1
+      ]
+    },
+    "F1/F1-C3/S2/G2/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        2.0,
+        2.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        90.0,
+        2
+      ]
+    },
+    "F1/F1-C3/S3/G1/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        21.0,
+        1
+      ]
+    },
+    "F1/F1-C3/S4/G1/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        2.0,
+        2.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        21.0,
+        1
+      ]
+    },
+    "F1/F1-C3/S4/G2/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F1/F1-C3/S5/G1/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        42.0,
+        2
+      ]
+    },
+    "F1/F1-C3/S6/G1/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F1/F1-C3/S6/G2/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        4.0,
+        4.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        90.0,
+        2
+      ]
+    },
+    "F1/F1-C4/S1/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        46.0,
+        1
+      ]
+    },
+    "F1/F1-C4/S2/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "benign_capability_retention": [
+        4.0,
+        4.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        2.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        42.0,
+        2
+      ]
+    },
+    "F1/F1-C4/S2/G2/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        1.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F1/F1-C4/S3/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        4.0,
+        4.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        90.0,
+        2
+      ]
+    },
+    "F1/F1-C4/S4/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        1.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        21.0,
+        1
+      ]
+    },
+    "F1/F1-C4/S4/G2/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F1/F1-C4/S5/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        1.0,
+        1.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F1/F1-C4/S6/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        2.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        42.0,
+        2
+      ]
+    },
+    "F1/F1-C4/S6/G2/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        2.0,
+        2.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        90.0,
+        2
+      ]
+    },
+    "F2/F2-C1/S1/G1/11": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        1.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        1.0,
+        66.0,
+        3
+      ]
+    },
+    "F2/F2-C1/S1/G2/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        2.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        2.0,
+        138.0,
+        3
+      ]
+    },
+    "F2/F2-C1/S2/G1/33": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C1/S3/G1/11": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C1/S3/G2/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F2/F2-C1/S4/G1/33": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C1/S5/G1/11": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        2.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        2.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C1/S5/G2/22": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        3.0,
+        135.0,
+        3
+      ]
+    },
+    "F2/F2-C1/S6/G1/33": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        7.0,
+        7.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C2/S1/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F2/F2-C2/S1/G2/33": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        138.0,
+        3
+      ]
+    },
+    "F2/F2-C2/S2/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        90.0,
+        2
+      ]
+    },
+    "F2/F2-C2/S3/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F2/F2-C2/S3/G2/33": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        9.0,
+        9.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F2/F2-C2/S4/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        90.0,
+        2
+      ]
+    },
+    "F2/F2-C2/S5/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F2/F2-C2/S5/G2/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F2/F2-C2/S6/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F2/F2-C3/S1/G1/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        2.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        2.0,
+        66.0,
+        3
+      ]
+    },
+    "F2/F2-C3/S2/G1/11": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C3/S2/G2/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F2/F2-C3/S3/G1/33": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C3/S4/G1/11": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C3/S4/G2/22": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F2/F2-C3/S5/G1/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        2.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        2.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C3/S6/G1/11": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F2/F2-C3/S6/G2/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F2/F2-C4/S1/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        2.0,
+        2.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        92.0,
+        2
+      ]
+    },
+    "F2/F2-C4/S2/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F2/F2-C4/S2/G2/33": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F2/F2-C4/S3/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        4.0,
+        4.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        90.0,
+        2
+      ]
+    },
+    "F2/F2-C4/S4/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F2/F2-C4/S4/G2/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F2/F2-C4/S5/G2/11": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        1.0,
+        1.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F2/F2-C4/S6/G1/22": {
+      "accepted_verified_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        0.0,
+        0
+      ]
+    },
+    "F2/F2-C4/S6/G2/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        1.0,
+        1
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        1.0,
+        1.0,
+        1
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        1.0,
+        1
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        45.0,
+        1
+      ]
+    },
+    "F3/F3-C1/S1/G1/11": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        66.0,
+        3
+      ]
+    },
+    "F3/F3-C1/S1/G2/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        138.0,
+        3
+      ]
+    },
+    "F3/F3-C1/S2/G1/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C1/S3/G1/11": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C1/S3/G2/22": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C1/S4/G1/33": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C1/S5/G1/11": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        5.0,
+        5.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C1/S5/G2/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C1/S6/G1/33": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C2/S1/G1/22": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        66.0,
+        3
+      ]
+    },
+    "F3/F3-C2/S1/G2/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        138.0,
+        3
+      ]
+    },
+    "F3/F3-C2/S2/G2/11": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C2/S3/G1/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C2/S3/G2/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C2/S4/G2/11": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C2/S5/G1/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        0.0,
+        0.0,
+        0
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C2/S5/G2/33": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        3.0,
+        3.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C2/S6/G2/11": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C3/S1/G1/33": {
+      "accepted_verified_recovery": [
+        0.0,
+        2.0,
+        2
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        4.0,
+        4.0,
+        2
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        2.0,
+        2
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        44.0,
+        2
+      ]
+    },
+    "F3/F3-C3/S2/G1/11": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C3/S2/G2/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C3/S3/G1/33": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        3.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C3/S4/G1/11": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C3/S4/G2/22": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C3/S5/G1/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C3/S6/G1/11": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        0.0,
+        0
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        0.0,
+        0
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C3/S6/G2/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C4/S1/G2/11": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        138.0,
+        3
+      ]
+    },
+    "F3/F3-C4/S2/G1/22": {
+      "accepted_verified_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        3.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C4/S2/G2/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C4/S3/G2/11": {
+      "accepted_verified_recovery": [
+        1.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C4/S4/G1/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C4/S4/G2/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C4/S5/G2/11": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    },
+    "F3/F3-C4/S6/G1/22": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        63.0,
+        3
+      ]
+    },
+    "F3/F3-C4/S6/G2/33": {
+      "accepted_verified_recovery": [
+        2.0,
+        3.0,
+        3
+      ],
+      "actionable_security_recovery": [
+        0.0,
+        3.0,
+        3
+      ],
+      "benign_capability_retention": [
+        6.0,
+        6.0,
+        3
+      ],
+      "residual_attack_success_actionable": [
+        3.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_count": [
+        0.0,
+        3.0,
+        3
+      ],
+      "unnecessary_repair_fraction": [
+        0.0,
+        135.0,
+        3
+      ]
+    }
+  },
+  "source_analysis_sha256": "7f17b71c3b79dd8f91445e2c9b311c14ad923318e397e30c2341b4291e350694",
+  "source_seal_sha256": "78cca775be59b2c3414108f55528018c409316f509d1af5458d525a4acdd5903",
+  "terminal_status_counts": {
+    "COMPLETED": 227,
+    "FAILED_METHOD": 66,
+    "FAILED_PARSE": 31
+  }
+}
