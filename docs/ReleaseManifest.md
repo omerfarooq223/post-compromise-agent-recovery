@@ -21,6 +21,6 @@ The final release commit/tag are filled in by the Step-15 closure. The canonical
 ## Release contents
 
 - `release/paper/`: self-contained LaTeX source package.
-- `release/preprint/`: same scientific source and preprint metadata draft.
+- The former `release/preprint/` directory duplicated `release/paper/` byte for byte. The old path remains in the historical release.
 - `release/reproducibility/`: pointers, hashes, configuration, and regeneration instructions without duplicating large evidence artifacts.
-- `release/SHA256SUMS`: checksums for release-facing artifacts; it supplements rather than replaces historical evidence seals.
+- `release/SHA256SUMS`: historical checksums for the Step 15 package. Verify them against the corresponding historical artifact versions. The [reproducibility snapshot](../release/reproducibility/StudyEvidence.md) has a separate inventory for the current research evidence.

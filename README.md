@@ -35,3 +35,10 @@ Principal immutable checkpoints are the Experiment-II pre-results freeze, Qwen c
 ## Scope and limitations
 
 The study is a controlled synthetic benchmark over three task families and two local 4B-class runtimes. It does not reproduce PGSR or MemoRepair, establish reliable hidden-lineage reconstruction, or claim universal recovery. The manuscript explicitly reports retained parser/method failures, limited F3 actionability, model sensitivity, and the evidence-sealing limitation.
+
+## License
+
+The original project code is available under the [MIT License](LICENSE).
+The license grant applies to the project-owned code. The manuscript and
+preprint materials, third-party materials, and protected data are outside
+that grant. Third-party materials retain their respective terms.
