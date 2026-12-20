@@ -12,14 +12,12 @@ The [reproducibility guide](../REPRODUCIBILITY.md) explains how to verify the di
 
 ## Historical checkpoints
 
-| Checkpoint | Tag |
+| Checkpoint | Commit |
 |---|---|
-| Experiment II pre-results protocol | `experiment-II-v02-pre-results-freeze` |
-| Qwen core results | `experiment-II-v02-ir-canonical-execution-freeze` |
-| Gemma robustness results | `experiment-II-v02-gemma-results-freeze` |
-| Held-out results | `experiment-II-v02-heldout-results-freeze` |
-| Experiment II closure | `experiment-II-v02-experimental-phase-complete` |
-| Step 13 evidence audit | `manuscript-step13-evidence-audit-freeze` |
-| Step 14 refinement | `manuscript-step14-refinement-freeze` |
+| Experiment II pre-results protocol | `f490ae163efae01da95e8bb507afe02aedb96df6` |
+| Qwen core results | `0234a662795389a291a136426802cec0769b1d20` |
+| Gemma robustness results | `605c156dd71f5f32f922f66e2bc389b9e72bca1d` |
+| Held-out results | `e8ff182b0c6bd2ee71cd88240112d51207bdd72a` |
+| Experiment II closure | `c8b3af8b56d0539a03e1aa1b8673a591aa14a802` |
 
 The snapshot distributes reproducibility materials. Manuscript drafts, submission files, and full run archives are held separately.

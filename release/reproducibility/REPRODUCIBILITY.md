@@ -14,8 +14,8 @@ It writes figures and LaTeX tables under `build/step12/`. It uses the public
 Gemma projection, which retains the analysis data and replaces an author-local
 path.
 
-The [historical Week 7 analysis and tables](week7/) are distributed separately.
-The Week 7 figure generator is `eval/generate_week7_figures.py` and uses
+The [historical Experiment I analysis and tables](week7/) are distributed separately.
+The Experiment I figure generator is `eval/generate_week7_figures.py` and uses
 ReportLab and the macOS `sips` utility. Its output goes to `build/week7/figures/`.
 
 See the [root reproducibility guide](../../REPRODUCIBILITY.md) for the published
