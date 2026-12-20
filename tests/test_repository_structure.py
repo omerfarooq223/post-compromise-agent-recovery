@@ -33,7 +33,3 @@ def test_required_directories_exist() -> None:
 def test_python_packages_are_importable() -> None:
     for package in PYTHON_PACKAGES:
         assert import_module(package)
-
-
-def test_research_contract_is_present() -> None:
-    assert (ROOT / "research_contract.md").is_file()

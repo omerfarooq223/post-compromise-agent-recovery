@@ -12,6 +12,5 @@ Studies 1–5 are separate, completed evaluations. They examine IR parameter sen
 
 - The paper cites the [v1.0.0 reproducibility snapshot](https://github.com/omerfarooq223/post-compromise-agent-recovery/tree/v1.0.0). See the [release manifest](docs/ReleaseManifest.md) and [reproducibility guide](REPRODUCIBILITY.md) for verification and access details.
 - Browse the [benchmark configurations](configs/), [evaluation code](eval/), and [regression tests](tests/). The [run inventory](release/reproducibility/evidence/manifest.json) lists the released analyses, evidence seals, and source run IDs.
-- [AGENTS.md](AGENTS.md) gives current repository instructions. The [research contract](research_contract.md) records the original scope and amendments. The completed follow-ups use separately frozen protocols.
 
 The release licenses project-owned code under [MIT](LICENSE). The manuscript, third-party materials, and protected data remain outside that grant.
