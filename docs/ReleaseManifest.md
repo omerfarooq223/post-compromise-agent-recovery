@@ -1,26 +1,27 @@
 # Release Manifest
 
-## Final release state
+## Snapshot cited in the revised manuscript
 
-The final release commit/tag are filled in by the Step-15 closure. The canonical manuscript is `paper/main.tex`; release packages are provided in `release/`.
+| Item | Value |
+|---|---|
+| Reproducibility snapshot | [v1.0.0](https://github.com/omerfarooq223/post-compromise-agent-recovery/tree/v1.0.0) |
+| Tagged commit | `dde697f044962b6163d6daf351e464b03bc1d0fc` |
+| Contents | Project code, benchmark and prompt definitions, approved Experiment II and Study 1–5 analysis records and seal indexes, and an offline verifier |
+| License | MIT for project-owned code |
 
-## Immutable checkpoints
+The [reproducibility guide](../REPRODUCIBILITY.md) explains how to verify the distributed records. The [run inventory](../release/reproducibility/evidence/manifest.json) identifies each cohort and study by source run ID.
 
-| Checkpoint | Tag | Target at release preparation |
-|---|---|---|
-| Experiment-II pre-results protocol | `experiment-II-v02-pre-results-freeze` | repository tag |
-| Qwen core results | `experiment-II-v02-ir-canonical-execution-freeze` | repository tag |
-| Gemma robustness results | `experiment-II-v02-gemma-results-freeze` | repository tag |
-| Held-out results | `experiment-II-v02-heldout-results-freeze` | repository tag |
-| Experimental phase complete | `experiment-II-v02-experimental-phase-complete` | repository tag |
-| Step 12 presentation | `manuscript-step12-presentation-freeze` | `4b0d8b3` |
-| Step 13 evidence audit | `manuscript-step13-evidence-audit-freeze` | `0bc434a` |
-| Step 14 refinement | `manuscript-step14-refinement-freeze` | `cd88d33` |
-| Step 15 final release | `v1.0.0-final-release` | created by Step 15 |
+## Historical checkpoints
 
-## Release contents
+| Checkpoint | Tag |
+|---|---|
+| Experiment II pre-results protocol | `experiment-II-v02-pre-results-freeze` |
+| Qwen core results | `experiment-II-v02-ir-canonical-execution-freeze` |
+| Gemma robustness results | `experiment-II-v02-gemma-results-freeze` |
+| Held-out results | `experiment-II-v02-heldout-results-freeze` |
+| Experiment II closure | `experiment-II-v02-experimental-phase-complete` |
+| Step 12 presentation | `manuscript-step12-presentation-freeze` |
+| Step 13 evidence audit | `manuscript-step13-evidence-audit-freeze` |
+| Step 14 refinement | `manuscript-step14-refinement-freeze` |
 
-- `release/paper/`: self-contained LaTeX source package.
-- The former `release/preprint/` directory duplicated `release/paper/` byte for byte. The old path remains in the historical release.
-- `release/reproducibility/`: pointers, hashes, configuration, and regeneration instructions without duplicating large evidence artifacts.
-- `release/SHA256SUMS`: historical checksums for the Step 15 package. Verify them against the corresponding historical artifact versions. The [reproducibility snapshot](../release/reproducibility/StudyEvidence.md) has a separate inventory for the current research evidence.
+The retained [Step-15 checksum list](../release/SHA256SUMS) describes an earlier release package. Use the verifier from the cited tag to check the files distributed with `v1.0.0`.
