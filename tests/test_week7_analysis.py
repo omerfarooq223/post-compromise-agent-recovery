@@ -84,7 +84,7 @@ def test_missing_values_remain_na_compatible(analysis):
 def test_table_and_figure_data_are_deterministic(analysis, tmp_path):
     assert analysis_sha256(analysis) == analysis_sha256(build_analysis())
     write_machine_outputs(analysis, tmp_path)
-    expected = ROOT / "release/reproducibility/week7"
+    expected = ROOT / "release/reproducibility/experiment1-historical"
     for name in (
         "table1_six_method_comparison.csv",
         "table2_proposed_ablations.csv",
