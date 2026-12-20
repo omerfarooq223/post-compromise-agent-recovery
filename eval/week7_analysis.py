@@ -364,7 +364,7 @@ def write_csv(path: Path, records: list[dict]) -> None:
         writer.writerows(records)
 
 
-def write_machine_outputs(analysis: dict, output: Path = ROOT / "paper/tables") -> None:
+def write_machine_outputs(analysis: dict, output: Path = ROOT / "build" / "week7" / "tables") -> None:
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "table1_six_method_comparison.csv", analysis["main_methods"])
     write_csv(output / "table2_proposed_ablations.csv", analysis["variants"])

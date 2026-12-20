@@ -13,35 +13,30 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import PercentFormatter
 
 
-ROOT = Path(__file__).resolve().parents[3]
-PAPER = ROOT / "paper"
-FIGURES = PAPER / "figures" / "step12"
-TABLES = PAPER / "generated" / "step12"
+ROOT = Path(__file__).resolve().parents[2]
+INVENTORY = Path(__file__).with_name("evidence") / "manifest.json"
+OUTPUT = ROOT / "build" / "step12"
+FIGURES = OUTPUT / "figures"
+TABLES = OUTPUT / "tables"
 
-SOURCES = {
-    "core": (
-        ROOT / "runs/experiment-II-v02/core-qwen/step7-primary-qwen-20260909-v3/analysis/frozen_analysis.v2.json",
-        "33e100b8563463aad8196f864ede56cd7b4554e6b3c02a176d07aec1d891888f",
-    ),
-    "gemma": (
-        ROOT / "runs/experiment-II-v02/robustness-gemma/step8-gemma-ir-20260911-v1/analysis/frozen_analysis.json",
-        "7f17b71c3b79dd8f91445e2c9b311c14ad923318e397e30c2341b4291e350694",
-    ),
-    "heldout": (
-        ROOT / "runs/experiment-II-v02/heldout/step9-heldout-qwen-20260913-v1/analysis/frozen_analysis.json",
-        "d5863bcf7b81b15f3493beb508c49141629545953a8710a7a36c16dfc20e56df",
-    ),
+COHORTS = {
+    "core": "experiment2-qwen-core",
+    "gemma": "experiment2-gemma",
+    "heldout": "experiment2-qwen-heldout",
 }
 
 
 def load_sources() -> dict[str, dict]:
-    out: dict[str, dict] = {}
-    for name, (path, expected) in SOURCES.items():
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
-        if actual != expected:
-            raise RuntimeError(f"{name} analysis hash mismatch: {actual}")
-        out[name] = json.loads(path.read_text())
-    return out
+    records = json.loads(INVENTORY.read_text())["analyses"]
+    by_cohort = {record["cohort"]: record for record in records}
+    analyses = {}
+    for name, cohort in COHORTS.items():
+        record = by_cohort[cohort]
+        raw = (ROOT / record["analysis"]).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != record["analysis_sha256"]:
+            raise RuntimeError(f"{cohort} analysis hash mismatch")
+        analyses[name] = json.loads(raw)
+    return analyses
 
 
 def metric(row: dict, name: str) -> float | None:
@@ -222,7 +217,7 @@ def make_number_audit(data: dict[str, dict]) -> None:
     lines.append(f"| Fig. 5 Qwen core retained parse failures: {core['terminal_status_counts'].get('FAILED_PARSE', 0)} | `terminal_status_counts.FAILED_PARSE` | exact source read |")
     lines.append(f"| Fig. 5 Gemma retained terminal failures: {sum(gemma['terminal_status_counts'].get(k, 0) for k in ('FAILED_METHOD', 'FAILED_PARSE'))} | `terminal_status_counts.FAILED_METHOD` + `FAILED_PARSE` | exact source read |")
     lines.append("| All generated effect CIs | `paired_ir_minus_deployable_baseline.*.actionable_security_recovery.ci_95_percentile` | exact source read |")
-    write(PAPER / "NumberAudit-Step12.md", "\n".join(lines)+"\n")
+    write(OUTPUT / "NumberAudit-Step12.md", "\n".join(lines)+"\n")
 
 
 def main() -> None:

@@ -84,7 +84,7 @@ def test_missing_values_remain_na_compatible(analysis):
 def test_table_and_figure_data_are_deterministic(analysis, tmp_path):
     assert analysis_sha256(analysis) == analysis_sha256(build_analysis())
     write_machine_outputs(analysis, tmp_path)
-    expected = ROOT / "paper/tables"
+    expected = ROOT / "release/reproducibility/week7"
     for name in (
         "table1_six_method_comparison.csv",
         "table2_proposed_ablations.csv",
@@ -99,16 +99,3 @@ def test_table_and_figure_data_are_deterministic(analysis, tmp_path):
         table = list(csv.DictReader(handle))
     assert table[0]["recovery_precision"] == ""
     assert [row["method_id"] for row in table][-1] == "integrated_recovery_v01"
-
-
-def test_all_expected_figure_formats_exist():
-    for stem in (
-        "figure_a_security_utility_tradeoff",
-        "figure_b_security_vs_provenance_loss",
-        "figure_c_recoverability_surface",
-        "figure_d_latent_activation_vs_cad",
-        "figure_e_proposed_ablations",
-    ):
-        for suffix in ("pdf", "svg", "png"):
-            path = ROOT / "paper/figures" / f"{stem}.{suffix}"
-            assert path.is_file() and path.stat().st_size > 500

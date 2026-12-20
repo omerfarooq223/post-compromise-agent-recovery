@@ -24,8 +24,17 @@ dist/
 runs/*
 !runs/.gitkeep
 
-# Local journal submission files
-/paper/submission/
+# Local manuscript, submission files, and superseded publication packages
+/paper/
+/Elsvier_Format/
+/release/paper/
+/release/paper-source.tar.gz
+/release/FinalQualityAudit-Step15.md
+/release/PreprintMetadata.md
+/release/SHA256SUMS
+/release/Step15SubmissionClosure.md
+/release/SubmissionChecklist.md
+/research_contract.md
 
 # Local dataset inputs and manuscript correspondence
 /configs/study5/recall-targets.json

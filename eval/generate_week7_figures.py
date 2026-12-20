@@ -18,8 +18,8 @@ from reportlab.lib.colors import HexColor, white
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "paper/tables/week7_analysis.json"
-OUTPUT = ROOT / "paper/figures"
+DATA = ROOT / "release/reproducibility/week7/week7_analysis.json"
+OUTPUT = ROOT / "build" / "week7" / "figures"
 WIDTH, HEIGHT = 720, 432
 INK = HexColor("#17212B")
 MUTED = HexColor("#66717E")
